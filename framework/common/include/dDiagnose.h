@@ -8,7 +8,7 @@ namespace leaf {
 enum DiagnoseStep
 {
     DIAGNOSE_MODULE_FILE = 1,   // ModuleLeafMenu.cro could not be loaded
-    DIAGNOSE_MODULE_BUFFER = 2, // no memory for .data and .bss
+    DIAGNOSE_MODULE_BUFFER = 2, // no memory for the module or its .data and .bss
     DIAGNOSE_MODULE_LOAD = 3,   // nn::ro refused the module (r2 tells why)
     DIAGNOSE_FONTS = 4,         // buttons pressed, but the fonts are not loaded
     DIAGNOSE_UI_MGR = 5,        // buttons pressed, but script::UiMgr is not there
@@ -17,6 +17,7 @@ enum DiagnoseStep
     DIAGNOSE_SETTINGS = 8,      // the settings could not be saved on the SD card
     DIAGNOSE_LAYOUT = 9,        // the layout of the menu or the textures of the game for it could not be loaded
     DIAGNOSE_MEMORY = 10,       // the heap of the layouts is too full for a text of the menu or the keyboard
+    DIAGNOSE_PROCESS_TABLE = 11, // no memory for the table of the processes
 };
 
 const unsigned int DIAGNOSE_MAGIC = 0x4C454146; // "LEAF"

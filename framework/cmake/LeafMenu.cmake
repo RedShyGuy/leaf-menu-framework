@@ -86,10 +86,10 @@ macro(leaf_add_title)
     target_link_options(${module} PRIVATE -nostdlib -nostartfiles -T "${script}" -Wl,--emit-relocs
         -Wl,--gc-sections -Wl,-u,nnroOnLoad_ -Wl,-u,nnroOnExit_ -Wl,-u,nnroOnUnresolved_)
     set(cro "${sd}/romfs/ModuleLeafMenu.cro")
-    # (what is free in the heap for modules in every place of the game, with a reserve)
+    # (OWN_MEMORY_SIZE in dModuleLoader.cpp)
     add_custom_command(OUTPUT "${cro}"
         COMMAND "${Python3_EXECUTABLE}" "${tools}/module.py" cro --version "${config}/version.json" --name ModuleLeafMenu
-                --max-size 0x12000 --input "$<TARGET_FILE:${module}>" --output "${cro}"
+                --max-size 0x40000 --input "$<TARGET_FILE:${module}>" --output "${cro}"
         DEPENDS ${module} "${config}/version.json" "${tools}/module.py" VERBATIM)
     list(APPEND files "${cro}")
 

@@ -1,4 +1,4 @@
-/* The place of the patch (the memory PATCH) comes from config/<title>/version.json, by tools/build/mkimports.py. */
+/* The place of the patch (the memory PATCH) comes from config/<title>/version.json, by framework/tools/module.py. */
 SECTIONS
 {
     .patch :

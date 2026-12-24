@@ -3,7 +3,7 @@
 
     module.py imports   gives the objects the addresses of the game functions they use
     module.py cro       makes ModuleLeafMenu.cro of the linked module
-    module.py ips       makes code.ips of the linked loader and the hooks
+    module.py ips       makes code.ips of the linked loader, the hooks and the changes
 
 The build calls it (cmake/LeafMenu.cmake).
 """
@@ -30,6 +30,8 @@ class Version:
         patch = data['patch']
         self.patch_address, self.patch_size = int(patch['address'], 16), int(patch['size'], 16)
         self.hooks = [(int(hook['address'], 16), hook['target']) for hook in data['hooks']]
+        # single words of code.bin that get another value
+        self.changes = [(int(change['address'], 16), int(change['value'], 16)) for change in data['changes']]
 
     def is_code(self, address):
         begin, end = self.segments[0]
@@ -294,9 +296,10 @@ class Module:
 def make_cro(args):
     module = Module(args.input, Version(args.version))
     cro = module.build(args.name)
-    total = len(cro) + module.size[BSS]
+    # (what the loader needs: the file and behind it .data and .bss)
+    total = len(cro) + align(module.size[DATA], 8) + module.size[BSS] + FUNCTION_LIST_SIZE
     if total > args.max_size:
-        sys.exit(f'the module needs 0x{total:X} bytes, more than the 0x{args.max_size:X} the game has room for')
+        sys.exit(f'the module needs 0x{total:X} bytes, more than the 0x{args.max_size:X} of its memory')
     with open(args.output, 'wb') as file:
         file.write(cro)
     print(f'{args.name}: 0x{total:X} of 0x{args.max_size:X} bytes')
@@ -333,6 +336,7 @@ def make_ips(args):
         if not target:
             sys.exit(f'{name} is not in the loader')
         changes.append((address, struct.pack('<I', branch_link(address, target.value))))
+    changes += [(address, struct.pack('<I', value)) for address, value in version.changes]
     with open(args.output, 'wb') as file:
         file.write(b'PATCH' + b''.join(record(*change) for change in sorted(changes)) + b'EOF')
 

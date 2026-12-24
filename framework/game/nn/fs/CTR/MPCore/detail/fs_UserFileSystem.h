@@ -14,6 +14,7 @@ class UserFileSystem
 public:
     static nn::Result TryOpenFile(void** file, const wchar_t* path, u32 mode);
     static nn::Result TryCreateDirectory(const wchar_t* path);
+    static nn::Result TryReadFile(s32* readSize, void* file, s64 offset, void* buffer, size_t size);
     static void CloseFile(void* file);
 };
 } // namespace nn::fs::CTR::MPCore::detail

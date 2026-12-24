@@ -2,6 +2,7 @@
 
 #include "menu/dBsLeafMenuMgr.h"
 #include "menu/dBsLeafMenu.h"
+#include "sead/seadHeap.h"
 
 namespace leaf {
 namespace game {
@@ -27,19 +28,27 @@ const ProcessClass s_Classes[] = {
 const s32 CLASS_NUM = sizeof(s_Classes) / sizeof(s_Classes[0]);
 static_assert(CLASS_NUM == PROC_LEAF_END - PROC_LEAF_BEGIN, "a process class without a table entry");
 
-ProcessInfo s_Infos[PROC_LEAF_END];
-ProcessFactory s_Factories[PROC_LEAF_END];
+struct ProcessTable
+{
+    ProcessInfo infos[PROC_LEAF_END];
+    ProcessFactory factories[PROC_LEAF_END];
+};
 } // namespace
 
-void InstallProcessTable()
+bool InstallProcessTable(sead::Heap* heap)
 {
-    std::memcpy(s_Infos, ProcessManager::s_pInfos, PROC_LEAF_BEGIN * sizeof(ProcessInfo));
-    std::memcpy(s_Factories, ProcessManager::s_pFactories, PROC_LEAF_BEGIN * sizeof(ProcessFactory));
-    for (s32 i = 0; i < CLASS_NUM; i++) {
-        s_Infos[s_Classes[i].info.index] = s_Classes[i].info;
-        s_Factories[s_Classes[i].info.index] = s_Classes[i].factory;
+    ProcessTable* table = static_cast<ProcessTable*>(heap->tryAlloc(sizeof(ProcessTable), alignof(ProcessTable)));
+    if (table == NULL) {
+        return false;
     }
-    ProcessManager::SetTables(s_Infos, s_Factories, PROC_LEAF_END);
+    std::memcpy(table->infos, ProcessManager::s_pInfos, PROC_LEAF_BEGIN * sizeof(ProcessInfo));
+    std::memcpy(table->factories, ProcessManager::s_pFactories, PROC_LEAF_BEGIN * sizeof(ProcessFactory));
+    for (s32 i = 0; i < CLASS_NUM; i++) {
+        table->infos[s_Classes[i].info.index] = s_Classes[i].info;
+        table->factories[s_Classes[i].info.index] = s_Classes[i].factory;
+    }
+    ProcessManager::SetTables(table->infos, table->factories, PROC_LEAF_END);
+    return true;
 }
 } // namespace game
 } // namespace leaf

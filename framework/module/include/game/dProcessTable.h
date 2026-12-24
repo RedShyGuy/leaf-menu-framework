@@ -3,6 +3,10 @@
 #include "types.h"
 #include "oml/framework/dProcessManager.h"
 
+namespace sead {
+class Heap;
+} // namespace sead
+
 namespace leaf {
 namespace game {
 // the process classes of the module: their indices follow those of the game
@@ -15,7 +19,8 @@ enum ProcName
 };
 
 // Replaces the process tables of the game with copies that also have the process classes of the module, so
-// ProcessManager::CreateProcess makes them like any other process.
-void InstallProcessTable();
+// ProcessManager::CreateProcess makes them like any other process. The copies stay in heap until the game ends: they are too
+// large for the memory of the module. False when there is no room.
+bool InstallProcessTable(sead::Heap* heap);
 } // namespace game
 } // namespace leaf

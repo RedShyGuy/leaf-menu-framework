@@ -33,12 +33,14 @@
 002F7880 _ZN19ButtonActionControlC1Ev # ButtonActionControl::ButtonActionControl()
 002F7A30 _ZN19ButtonActionControlD1Ev # ButtonActionControl::~ButtonActionControl()
 0013AE38 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem11TryOpenFileEPPvPKwj # nn::fs::CTR::MPCore::detail::UserFileSystem::TryOpenFile(void**, wchar_t const*, unsigned int)
+00140530 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem11TryReadFileEPiPvxS6_j # nn::fs::CTR::MPCore::detail::UserFileSystem::TryReadFile(int*, void*, long long, void*, unsigned int)
 003467F8 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem18TryCreateDirectoryEPKw # nn::fs::CTR::MPCore::detail::UserFileSystem::TryCreateDirectory(wchar_t const*)
 00130254 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem9CloseFileEPv # nn::fs::CTR::MPCore::detail::UserFileSystem::CloseFile(void*)
 0013E6CC _ZN2nn2fs6detail8FileBase7TryReadEPiPvj # nn::fs::detail::FileBase::TryRead(int*, void*, unsigned int)
 0013E754 _ZN2nn2fs6detail8FileBase8TryWriteEPiPKvjb # nn::fs::detail::FileBase::TryWrite(int*, void const*, unsigned int, bool)
 00136240 _ZN2nn2fs7UnmountEPKc # nn::fs::Unmount(char const*)
 003485D0 _ZN2nn2fs9MountSdmcEPKc # nn::fs::MountSdmc(char const*)
+0034B5F4 _ZN2nn2os6detail28AllocateFromMemoryBlockSpaceEPNS0_15MemoryBlockBaseEj # nn::os::detail::AllocateFromMemoryBlockSpace(nn::os::MemoryBlockBase*, unsigned int)
 0034B908 _ZN2nn2ro6Module11GetSizeInfoEPNS0_8SizeInfoEPKv # nn::ro::Module::GetSizeInfo(nn::ro::SizeInfo*, void const*)
 0034BAB4 _ZN2nn2ro6Module12DoInitializeEv # nn::ro::Module::DoInitialize()
 0034B7AC _ZN2nn2ro6Module4LoadEPKvjPvjbjj # nn::ro::Module::Load(void const*, unsigned int, void*, unsigned int, bool, unsigned int, unsigned int)
@@ -222,6 +224,7 @@
 00903C58 _ZTVN6script8WordCPtrE # vtable for script::WordCPtr
 002FFAA4 _ZdlPv # operator delete(void*)
 002FD268 _ZnwjPN4sead4HeapEi # operator new(unsigned int, sead::Heap*, int)
+001328C4 _ZnwjPN4sead4HeapEiRKSt9nothrow_t # operator new(unsigned int, sead::Heap*, int, std::nothrow_t const&)
 002F9DD0 __aeabi_idiv # __aeabi_idiv
 002F8600 __aeabi_memcpy # __aeabi_memcpy
 00ACE6E0 g_TouchState # g_TouchState
