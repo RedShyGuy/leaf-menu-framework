@@ -1,0 +1,232 @@
+# Addresses in code.bin of JPN 1.5. A line is: address, name in the object files, # name in C++.
+0088163A PROC_BS_SKB # PROC_BS_SKB
+003013F4 _Z14GetRegionIndexv # GetRegionIndex()
+005D3A28 _Z9GetRegionv # GetRegion()
+00304A44 _ZN10Controller6IsHoldEj # Controller::IsHold(unsigned int)
+00520D4C _ZN10Controller6IsTrigEj # Controller::IsTrig(unsigned int)
+00299910 _ZN15CommonScrollBar10InitializeERK20ScrollBarDescription # CommonScrollBar::Initialize(ScrollBarDescription const&)
+002983BC _ZN15CommonScrollBar10SetItemNumEjb # CommonScrollBar::SetItemNum(unsigned int, bool)
+002987A8 _ZN15CommonScrollBar6ScrollEi # CommonScrollBar::Scroll(int)
+00299C34 _ZN15CommonScrollBar7ProcessEv # CommonScrollBar::Process()
+00298018 _ZN15CommonScrollBar9SetParentEPN2nw3lyt4PaneE # CommonScrollBar::SetParent(nw::lyt::Pane*)
+00299FE8 _ZN15CommonScrollBarC1EPv # CommonScrollBar::CommonScrollBar(void*)
+0029A1C0 _ZN15CommonScrollBarD1Ev # CommonScrollBar::~CommonScrollBar()
+002B6EC0 _ZN16ButtonActionNode10InitializeERKNS_4InfoE # ButtonActionNode::Initialize(ButtonActionNode::Info const&)
+0071C338 _ZN16ButtonActionNode11PlayOkSoundEv # ButtonActionNode::PlayOkSound()
+002B71D8 _ZN16ButtonActionNode11ResetSelectEv # ButtonActionNode::ResetSelect()
+002B7244 _ZN16ButtonActionNode11TouchSelectEbb # ButtonActionNode::TouchSelect(bool, bool)
+002B7128 _ZN16ButtonActionNode6SelectEbb # ButtonActionNode::Select(bool, bool)
+0071C1AC _ZN16ButtonActionNode9PlaySoundEv # ButtonActionNode::PlaySound()
+002B72A0 _ZN16ButtonActionNodeC1Ev # ButtonActionNode::ButtonActionNode()
+002B72A0 _ZN16ButtonActionNodeC2Ev # ButtonActionNode::ButtonActionNode()
+002B73B8 _ZN16ButtonActionNodeD2Ev # ButtonActionNode::~ButtonActionNode()
+002F7448 _ZN19ButtonActionControl10InitializeERKNS_11DescriptionEPKc # ButtonActionControl::Initialize(ButtonActionControl::Description const&, char const*)
+002F71C8 _ZN19ButtonActionControl13SelectByIndexEi # ButtonActionControl::SelectByIndex(int)
+002F6E78 _ZN19ButtonActionControl14UnselectActiveEv # ButtonActionControl::UnselectActive()
+002F6694 _ZN19ButtonActionControl15State_SelectingEv # ButtonActionControl::State_Selecting()
+002F6EF0 _ZN19ButtonActionControl16InitializeCursorEb # ButtonActionControl::InitializeCursor(bool)
+002F71A8 _ZN19ButtonActionControl17DisableHandCursorEv # ButtonActionControl::DisableHandCursor()
+002F72C4 _ZN19ButtonActionControl5ResetEv # ButtonActionControl::Reset()
+002F7744 _ZN19ButtonActionControl6UpdateEv # ButtonActionControl::Update()
+002F7A08 _ZN19ButtonActionControl7AddNodeEP16ButtonActionNodeb # ButtonActionControl::AddNode(ButtonActionNode*, bool)
+002F6D94 _ZN19ButtonActionControl9SetCursorEb # ButtonActionControl::SetCursor(bool)
+002F7B04 _ZN19ButtonActionControlC1Ev # ButtonActionControl::ButtonActionControl()
+002F7C68 _ZN19ButtonActionControlD1Ev # ButtonActionControl::~ButtonActionControl()
+0013AE38 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem11TryOpenFileEPPvPKwj # nn::fs::CTR::MPCore::detail::UserFileSystem::TryOpenFile(void**, wchar_t const*, unsigned int)
+00346934 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem18TryCreateDirectoryEPKw # nn::fs::CTR::MPCore::detail::UserFileSystem::TryCreateDirectory(wchar_t const*)
+00130254 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem9CloseFileEPv # nn::fs::CTR::MPCore::detail::UserFileSystem::CloseFile(void*)
+0013E6CC _ZN2nn2fs6detail8FileBase7TryReadEPiPvj # nn::fs::detail::FileBase::TryRead(int*, void*, unsigned int)
+0013E754 _ZN2nn2fs6detail8FileBase8TryWriteEPiPKvjb # nn::fs::detail::FileBase::TryWrite(int*, void const*, unsigned int, bool)
+00136240 _ZN2nn2fs7UnmountEPKc # nn::fs::Unmount(char const*)
+0034870C _ZN2nn2fs9MountSdmcEPKc # nn::fs::MountSdmc(char const*)
+0034BA44 _ZN2nn2ro6Module11GetSizeInfoEPNS0_8SizeInfoEPKv # nn::ro::Module::GetSizeInfo(nn::ro::SizeInfo*, void const*)
+0034BBF0 _ZN2nn2ro6Module12DoInitializeEv # nn::ro::Module::DoInitialize()
+0034B8E8 _ZN2nn2ro6Module4LoadEPKvjPvjbjj # nn::ro::Module::Load(void const*, unsigned int, void*, unsigned int, bool, unsigned int, unsigned int)
+0013EEE8 _ZN2nw2ut8internal12LinkListImpl6insertENS2_8iteratorEPNS0_12LinkListNodeE # nw::ut::internal::LinkListImpl::insert(nw::ut::internal::LinkListImpl::iterator, nw::ut::LinkListNode*)
+004B4A18 _ZN2nw3lyt16ResourceAccessor11LoadTextureEPKc # nw::lyt::ResourceAccessor::LoadTexture(char const*)
+004B4AB4 _ZN2nw3lyt16ResourceAccessor8LoadFontEPKc # nw::lyt::ResourceAccessor::LoadFont(char const*)
+001322A4 _ZN2nw3lyt16ResourceAccessorC2Ev # nw::lyt::ResourceAccessor::ResourceAccessor()
+004B4B64 _ZN2nw3lyt16ResourceAccessorD2Ev # nw::lyt::ResourceAccessor::~ResourceAccessor()
+004B5844 _ZN2nw3lyt19ArcResourceAccessor10GetTextureEPKc # nw::lyt::ArcResourceAccessor::GetTexture(char const*)
+004B3FD4 _ZN2nw3lyt19ArcResourceAccessor10RegistFontEPKcPKNS_4font4FontE # nw::lyt::ArcResourceAccessor::RegistFont(char const*, nw::font::Font const*)
+004B58AC _ZN2nw3lyt19ArcResourceAccessor11GetResourceEjPKcPj # nw::lyt::ArcResourceAccessor::GetResource(unsigned int, char const*, unsigned int*)
+004B5900 _ZN2nw3lyt19ArcResourceAccessor6AttachEPvPKc # nw::lyt::ArcResourceAccessor::Attach(void*, char const*)
+004B5964 _ZN2nw3lyt19ArcResourceAccessor7GetFontEPKc # nw::lyt::ArcResourceAccessor::GetFont(char const*)
+00137B04 _ZN2nw3lyt6Layout18UnbindAllAnimationEv # nw::lyt::Layout::UnbindAllAnimation()
+004BB888 _ZN2nw3lyt8Material12GetTexSRTAryEv # nw::lyt::Material::GetTexSRTAry()
+0050B3F4 _ZN3lyt9AnmObject10ApplyFrameEf # lyt::AnmObject::ApplyFrame(float)
+0096F2B0 _ZN3oml9framework14ProcessManager12s_pFactoriesE # oml::framework::ProcessManager::s_pFactories
+0051EC58 _ZN3oml9framework14ProcessManager13CreateProcessEtPNS0_7ProcessEjh # oml::framework::ProcessManager::CreateProcess(unsigned short, oml::framework::Process*, unsigned int, unsigned char)
+0051EC24 _ZN3oml9framework14ProcessManager13CreateProcessEtjh # oml::framework::ProcessManager::CreateProcess(unsigned short, unsigned int, unsigned char)
+0051EE40 _ZN3oml9framework14ProcessManager3GetEv # oml::framework::ProcessManager::Get()
+0096F2AC _ZN3oml9framework14ProcessManager8s_pInfosE # oml::framework::ProcessManager::s_pInfos
+0051FD5C _ZN3oml9framework14ProcessManager9SetTablesEPKNS0_11ProcessInfoEPKNS0_14ProcessFactoryEi # oml::framework::ProcessManager::SetTables(oml::framework::ProcessInfo const*, oml::framework::ProcessFactory const*, int)
+00520A4C _ZN3oml9framework7Process17ProcessDrawResultENS0_6ResultE # oml::framework::Process::ProcessDrawResult(oml::framework::Result)
+00520A14 _ZN3oml9framework7Process4DrawEv # oml::framework::Process::Draw()
+00523B24 _ZN3oml9framework7Process7DestroyEPS1_ # oml::framework::Process::Destroy(oml::framework::Process*)
+00520074 _ZN3oml9framework7Process8OnNotifyEv # oml::framework::Process::OnNotify()
+0051F4C0 _ZN3oml9framework7Process8StopSelfEv # oml::framework::Process::StopSelf()
+00520A9C _ZN3oml9framework7ProcessC2Ev # oml::framework::Process::Process()
+00520AF0 _ZN3oml9framework7ProcessD2Ev # oml::framework::Process::~Process()
+00313AD8 _ZN3oml9framework7ProcessdlEPv # oml::framework::Process::operator delete(void*)
+00528DBC _ZN3oml9framework7ProcessnwEj # oml::framework::Process::operator new(unsigned int)
+009580E1 _ZN3sys12g_IsFinishedE # sys::g_IsFinished
+00958108 _ZN3sys13g_pTextBufferE # sys::g_pTextBuffer
+009580E3 _ZN3sys14g_KeyboardKindE # sys::g_KeyboardKind
+00958100 _ZN3sys14g_pInitialTextE # sys::g_pInitialText
+009580E2 _ZN3sys15g_IsBufferOwnedE # sys::g_IsBufferOwned
+00AD0140 _ZN3sys15g_KeyboardParamE # sys::g_KeyboardParam
+007474A8 _ZN4Base11GetTypeMaskEv # Base::GetTypeMask()
+00520078 _ZN4Base16HandleCalcResultEN3oml9framework6ResultE # Base::HandleCalcResult(oml::framework::Result)
+0051FF7C _ZN4Base24HandleFinalizationResultEN3oml9framework6ResultE # Base::HandleFinalizationResult(oml::framework::Result)
+0051FF74 _ZN4Base26HandleInitializationResultEN3oml9framework6ResultE # Base::HandleInitializationResult(oml::framework::Result)
+00316E7C _ZN4demo10CheckOrderENS_7OrderIDEb # demo::CheckOrder(demo::OrderID, bool)
+0052B678 _ZN4demo14EndPlayerThinkEv # demo::EndPlayerThink()
+0052AFFC _ZN4demo20MakeOrderPlayerThinkEh # demo::MakeOrderPlayerThink(unsigned char)
+0094C9C8 _ZN4font3Mgr11s_pInstanceE # font::Mgr::s_pInstance
+0096F2F8 _ZN4sead13FileDeviceMgr11s_pInstanceE # sead::FileDeviceMgr::s_pInstance
+002FFA50 _ZN4sead13FileDeviceMgr6unloadEPh # sead::FileDeviceMgr::unload(unsigned char*)
+008C420C _ZN4sead14SafeStringBaseIcE10s_NullCharE # sead::SafeStringBase<char>::s_NullChar
+00136460 _ZN4sead15CriticalSection4lockEv # sead::CriticalSection::lock()
+00138D30 _ZN4sead15CriticalSection6unlockEv # sead::CriticalSection::unlock()
+0081056C _ZN4sead15FixedSafeStringILi17EEC1Ev # sead::FixedSafeString<17>::FixedSafeString()
+008107A0 _ZN4sead15FixedSafeStringILi32EEC1Ev # sead::FixedSafeString<32>::FixedSafeString()
+008108E8 _ZN4sead15FixedSafeStringILi64EEC1Ev # sead::FixedSafeString<64>::FixedSafeString()
+0030F514 _ZN4sead22BufferedSafeStringBaseIcE6formatEPKcz # sead::BufferedSafeStringBase<char>::format(char const*, ...)
+0096F350 _ZN4sead7HeapMgr11s_pInstanceE # sead::HeapMgr::s_pInstance
+0012CD44 _ZN4sead7HeapMgr15setCurrentHeap_EPNS_4HeapE # sead::HeapMgr::setCurrentHeap_(sead::Heap*)
+00569170 _ZN4ssys2ma3lyt12GetAllocatorEv # ssys::ma::lyt::GetAllocator()
+0096FC2C _ZN4ssys2ma3lyt15ArcResAccReader18s_DefaultAlignmentE # ssys::ma::lyt::ArcResAccReader::s_DefaultAlignment
+0096FC30 _ZN4ssys2ma3lyt15ArcResAccReader18s_DefaultChunkSizeE # ssys::ma::lyt::ArcResAccReader::s_DefaultChunkSize
+00133A0C _ZN4ssys2ma3lyt15ArcResAccReader5ClearEv # ssys::ma::lyt::ArcResAccReader::Clear()
+00567310 _ZN4ssys2ma3lyt15ArcResAccReaderD1Ev # ssys::ma::lyt::ArcResAccReader::~ArcResAccReader()
+005691E4 _ZN4ssys2ma3lyt18GetDeviceAllocatorEv # ssys::ma::lyt::GetDeviceAllocator()
+00567EA0 _ZN4ssys2ma3lyt6Layout11FindTextBoxEPKc # ssys::ma::lyt::Layout::FindTextBox(char const*)
+005685A4 _ZN4ssys2ma3lyt6Layout5BuildEPKcPKNS1_15ArcResAccReaderEj # ssys::ma::lyt::Layout::Build(char const*, ssys::ma::lyt::ArcResAccReader const*, unsigned int)
+00568030 _ZN4ssys2ma3lyt6Layout7AnimateEv # ssys::ma::lyt::Layout::Animate()
+00567BAC _ZN4ssys2ma3lyt6Layout8FindPaneEPKc # ssys::ma::lyt::Layout::FindPane(char const*)
+00568ED8 _ZN4ssys2ma3lyt9ArcResAccC2Ev # ssys::ma::lyt::ArcResAcc::ArcResAcc()
+0096FC38 _ZN4ssys2ma3lyt9LayoutMgr11s_pInstanceE # ssys::ma::lyt::LayoutMgr::s_pInstance
+0056928C _ZN4ssys2ma3lyt9LayoutMgr8RegisterEPNS1_6Base2DEb # ssys::ma::lyt::LayoutMgr::Register(ssys::ma::lyt::Base2D*, bool)
+0012623C _ZN4ssys2ma8FileData4LoadEPKcPN4sead4HeapEi # ssys::ma::FileData::Load(char const*, sead::Heap*, int)
+00569DBC _ZN4ssys2ma9LoadSplit4ReadERKN4sead14SafeStringBaseIcEEPNS2_4HeapEjj # ssys::ma::LoadSplit::Read(sead::SafeStringBase<char> const&, sead::Heap*, unsigned int, unsigned int)
+00ACF6B0 _ZN4time13s_CurrentDateE # time::s_CurrentDate
+0094A654 _ZN5BsSkb11s_pInstanceE # BsSkb::s_pInstance
+0012653C _ZN6LayoutC1Ev # Layout::Layout()
+005BEB4C _ZN6LayoutD1Ev # Layout::~Layout()
+005CDAE4 _ZN6applet10ErrEulaMgr14IsInputBlockedEv # applet::ErrEulaMgr::IsInputBlocked()
+005F6238 _ZN6script12NumberFormat6FormatEPNS_5IWordEiihh # script::NumberFormat::Format(script::IWord*, int, int, unsigned char, unsigned char)
+005F65C4 _ZN6script12NumberFormatC1Ev # script::NumberFormat::NumberFormat()
+005E231C _ZN6script12RenderGarden10CommitTextEv # script::RenderGarden::CommitText()
+005E2020 _ZN6script12RenderGarden12SetTextBoxesEPN2nw3lyt7TextBoxES4_ # script::RenderGarden::SetTextBoxes(nw::lyt::TextBox*, nw::lyt::TextBox*)
+005E21D8 _ZN6script12RenderGarden7SetTextEPKNS_5IWordE # script::RenderGarden::SetText(script::IWord const*)
+005E24B0 _ZN6script12RenderGardenC1Ej # script::RenderGarden::RenderGarden(unsigned int)
+005E24B0 _ZN6script12RenderGardenC2Ej # script::RenderGarden::RenderGarden(unsigned int)
+005E251C _ZN6script12RenderGardenD2Ev # script::RenderGarden::~RenderGarden()
+005D6074 _ZN6script13RenderRubySet10CommitTextEv # script::RenderRubySet::CommitText()
+005D5D08 _ZN6script13RenderRubySet12SetTextBoxesEPN2nw3lyt7TextBoxES4_S4_S4_ # script::RenderRubySet::SetTextBoxes(nw::lyt::TextBox*, nw::lyt::TextBox*, nw::lyt::TextBox*, nw::lyt::TextBox*)
+005D600C _ZN6script13RenderRubySet7SetTextEPKNS_5IWordE # script::RenderRubySet::SetText(script::IWord const*)
+005D62F8 _ZN6script13RenderRubySetC2Ejj # script::RenderRubySet::RenderRubySet(unsigned int, unsigned int)
+005D6388 _ZN6script13RenderRubySetD2Ev # script::RenderRubySet::~RenderRubySet()
+0088A9A0 _ZN6script14WORD_NULL_CHARE # script::WORD_NULL_CHAR
+005D6DD8 _ZN6script3Tag6GetTagEPKPKw # script::Tag::GetTag(wchar_t const* const*)
+005E9430 _ZN6script4Chip12MeasureWidthEPKN2nw3lyt7TextBoxEPKPKwS9_ # script::Chip::MeasureWidth(nw::lyt::TextBox const*, wchar_t const* const*, wchar_t const* const*)
+00957EE4 _ZN6script5UiMgr11s_pInstanceE # script::UiMgr::s_pInstance
+005E9B24 _ZN6script5UiMgr15ReadWordByLabelEPNS_5IWordEPKcS4_j # script::UiMgr::ReadWordByLabel(script::IWord*, char const*, char const*, unsigned int)
+005F04BC _ZN6script6Loader9LoadSplitD1Ev # script::Loader::LoadSplit::~LoadSplit()
+005F04C0 _ZN6script6LoaderC1Eb # script::Loader::Loader(bool)
+00957ED4 _ZN6script6StrMgr11s_pInstanceE # script::StrMgr::s_pInstance
+0075A588 _ZN6script6StrMgr5Table4FindEPKc # script::StrMgr::Table::Find(char const*)
+0081CA1C _ZN6script7WordFixILj20EEC1Ev # script::WordFix<20u>::WordFix()
+0081CB38 _ZN6script7WordFixILj21EEC1Ev # script::WordFix<21u>::WordFix()
+005FC02C _ZN6script7WordPtr4CopyERKNS_5IWordE # script::WordPtr::Copy(script::IWord const&)
+005FC238 _ZN6script7WordPtr4FillEwj # script::WordPtr::Fill(wchar_t, unsigned int)
+005FC2AC _ZN6script7WordPtr5ClearEv # script::WordPtr::Clear()
+005FBEA8 _ZN6script7WordPtr6AppendERKNS_5IWordE # script::WordPtr::Append(script::IWord const&)
+005FC31C _ZN6script7WordPtr7GetWordEv # script::WordPtr::GetWord()
+00308204 _ZN6script7WordPtrC1EPwj # script::WordPtr::WordPtr(wchar_t*, unsigned int)
+00308204 _ZN6script7WordPtrC2EPwj # script::WordPtr::WordPtr(wchar_t*, unsigned int)
+00308314 _ZN6script7WordPtrD1Ev # script::WordPtr::~WordPtr()
+00308314 _ZN6script7WordPtrD2Ev # script::WordPtr::~WordPtr()
+0088B1BC _ZN6script8TalkFile17s_RegionLanguagesE # script::TalkFile::s_RegionLanguages
+005FD328 _ZN6script8WordCPtrD1Ev # script::WordCPtr::~WordCPtr()
+005F3F64 _ZN6script8WordInfo5ResetEv # script::WordInfo::Reset()
+005F3F84 _ZN6script8WordInfoC1Ev # script::WordInfo::WordInfo()
+005F3F14 _ZN6script8WordInfoaSERKS0_ # script::WordInfo::operator=(script::WordInfo const&)
+0060B95C _ZN7Caution10InitializeEv # Caution::Initialize()
+00528CE8 _ZN7ProcMgr6CreateE8ProcNamej8ProcType # ProcMgr::Create(ProcName, unsigned int, ProcType)
+00949718 _ZN8BsMenuBg11s_pInstanceE # BsMenuBg::s_pInstance
+00693EE8 _ZN8BsMenuBg8ChangeBgEl # BsMenuBg::ChangeBg(long)
+0094CCB4 _ZN8HeapInit10s_pDLLHeapE # HeapInit::s_pDLLHeap
+006A9EA8 _ZN8MenuBase12FUN_006ab3d8Ev # MenuBase::FUN_006ab3d8()
+006A9EB0 _ZN8MenuBase12FUN_006ab3e0Eb # MenuBase::FUN_006ab3e0(bool)
+006A9EBC _ZN8MenuBase12FUN_006ab3ecEv # MenuBase::FUN_006ab3ec()
+006A9EC4 _ZN8MenuBase12FUN_006ab3f4Eb # MenuBase::FUN_006ab3f4(bool)
+006A9ECC _ZN8MenuBase12FUN_006ab3fcEb # MenuBase::FUN_006ab3fc(bool)
+006A9F10 _ZN8MenuBase12FUN_006ab440Ev # MenuBase::FUN_006ab440()
+006A9F20 _ZN8MenuBase12FUN_006ab450Ev # MenuBase::FUN_006ab450()
+007662D0 _ZN8MenuBase12FUN_00767b30Ev # MenuBase::FUN_00767b30()
+006A9EAC _ZN8MenuBase16HandleCalcResultEN3oml9framework6ResultE # MenuBase::HandleCalcResult(oml::framework::Result)
+006A9E70 _ZN8MenuBase24HandleFinalizationResultEN3oml9framework6ResultE # MenuBase::HandleFinalizationResult(oml::framework::Result)
+006A9E6C _ZN8MenuBase26HandleInitializationResultEN3oml9framework6ResultE # MenuBase::HandleInitializationResult(oml::framework::Result)
+006A9EB8 _ZN8MenuBase7OnCloseEv # MenuBase::OnClose()
+006A9F78 _ZN8MenuBaseC2Ev # MenuBase::MenuBase()
+006A9FD8 _ZN8MenuBaseD2Ev # MenuBase::~MenuBase()
+0058C7D4 _ZN8SoundMgr9PlaySoundE4SeIDf # SoundMgr::PlaySound(SeID, float)
+00949C30 _ZN9BsMenuMap10s_IsLoadedE # BsMenuMap::s_IsLoaded
+006D1A84 _ZN9BsMenuMgr10Func6D32A0Ev # BsMenuMgr::Func6D32A0()
+00949D4C _ZN9BsMenuMgr11s_pInstanceE # BsMenuMgr::s_pInstance
+00949D29 _ZN9BsMenuMgr14s_RoomMgrStateE # BsMenuMgr::s_RoomMgrState
+00949D24 _ZN9BsMenuMgr15s_Unknown950D24E # BsMenuMgr::s_Unknown950D24
+00949D25 _ZN9BsMenuMgr15s_Unknown950D25E # BsMenuMgr::s_Unknown950D25
+005C343C _ZN9BsMenuMgr16CanOpenMenuThinkEv # BsMenuMgr::CanOpenMenuThink()
+006D3978 _ZN9BsMenuMgr6IsIdleEv # BsMenuMgr::IsIdle()
+006D33F0 _ZN9BsMenuMgr9IsPressedEm # BsMenuMgr::IsPressed(unsigned long)
+00949D68 _ZN9BsMenuTab7s_FlagsE # BsMenuTab::s_Flags
+006F4F98 _ZN9TenkeyPad11ReadArchiveEv # TenkeyPad::ReadArchive()
+006F4BFC _ZN9TenkeyPad4DrawEv # TenkeyPad::Draw()
+006F4C18 _ZN9TenkeyPad5SetupEv # TenkeyPad::Setup()
+006F4E60 _ZN9TenkeyPad6UpdateEv # TenkeyPad::Update()
+006F49F0 _ZN9TenkeyPad7DisableEv # TenkeyPad::Disable()
+006F519C _ZN9TenkeyPad7StartInEv # TenkeyPad::StartIn()
+006F4E40 _ZN9TenkeyPad8FinalizeEv # TenkeyPad::Finalize()
+006F5210 _ZN9TenkeyPad8StartOutEv # TenkeyPad::StartOut()
+006F4A08 _ZN9TenkeyPad8State_InEv # TenkeyPad::State_In()
+006F4AD8 _ZN9TenkeyPad9State_OutEv # TenkeyPad::State_Out()
+006F5318 _ZN9TenkeyPadD1Ev # TenkeyPad::~TenkeyPad()
+0071C330 _ZNK16ButtonActionNode11IsActivatedEv # ButtonActionNode::IsActivated() const
+0071C2EC _ZNK16ButtonActionNode13IsCursorHoverEv # ButtonActionNode::IsCursorHover() const
+0071C294 _ZNK16ButtonActionNode7IsTouchEv # ButtonActionNode::IsTouch() const
+00722C34 _ZNK19ButtonActionControl14IsSelectOkDoneEv # ButtonActionControl::IsSelectOkDone() const
+0072294C _ZNK19ButtonActionControl15GetPressedIndexEv # ButtonActionControl::GetPressedIndex() const
+00528D80 _ZNK4Base11CanFinalizeEv # Base::CanFinalize() const
+00528D6C _ZNK4Base13CanInitializeEv # Base::CanInitialize() const
+00528CD4 _ZNK4Base7CanCalcEv # Base::CanCalc() const
+00528D58 _ZNK4Base7CanDrawEv # Base::CanDraw() const
+00747528 _ZNK4font3Mgr11GetFontNameENS_6FontIDE # font::Mgr::GetFontName(font::FontID) const
+0052D6A8 _ZNK4font3Mgr7GetFontENS_6FontIDE # font::Mgr::GetFont(font::FontID) const
+003046A0 _ZNK4sead7HeapMgr14getCurrentHeapEv # sead::HeapMgr::getCurrentHeap() const
+0056A11C _ZNK4ssys2ma9LoadSplit11IsSucceededEv # ssys::ma::LoadSplit::IsSucceeded() const
+0075B064 _ZNK6script5IWord4IsSvEv # script::IWord::IsSv() const
+0075C400 _ZNK6script7WordPtr7GetSizeEv # script::WordPtr::GetSize() const
+0075C418 _ZNK6script7WordPtr7GetWordEv # script::WordPtr::GetWord() const
+006A9F64 _ZNK8MenuBase11CanFinalizeEv # MenuBase::CanFinalize() const
+006A9F30 _ZNK8MenuBase13CanInitializeEv # MenuBase::CanInitialize() const
+006A9E94 _ZNK8MenuBase7CanCalcEv # MenuBase::CanCalc() const
+008F181C _ZTV4Base # vtable for Base
+008F3B10 _ZTV9TenkeyPad # vtable for TenkeyPad
+008FE190 _ZTVN4sead10FileHandleE # vtable for sead::FileHandle
+009005CC _ZTVN4ssys2ma3lyt15ArcResAccReaderE # vtable for ssys::ma::lyt::ArcResAccReader
+00900624 _ZTVN4ssys2ma3lyt9AnimationE # vtable for ssys::ma::lyt::Animation
+009006B4 _ZTVN4ssys2ma9LoadSplitE # vtable for ssys::ma::LoadSplit
+00904CEC _ZTVN6script8WordCPtrE # vtable for script::WordCPtr
+002FFA58 _ZdlPv # operator delete(void*)
+002FD0CC _ZnwjPN4sead4HeapEi # operator new(unsigned int, sead::Heap*, int)
+002F9E3C __aeabi_idiv # __aeabi_idiv
+002F858C __aeabi_memcpy # __aeabi_memcpy
+00ACF6E0 g_TouchState # g_TouchState
+009778D8 g_Unknown97E8E0 # nn::hid: SELECT is not reported as START
+00986508 g_Unknown98D508 # g_Unknown98D508
+00100D29 memcmp # memcmp
+00151134 memset # memset
+001358F8 nndbgPanic # nndbgPanic

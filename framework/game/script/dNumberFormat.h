@@ -1,0 +1,46 @@
+#pragma once
+
+#include "types.h"
+#include "script/dWordPtr.h"
+#include "sead/seadBufferedSafeStringBase.h"
+
+namespace script {
+class IWord;
+
+// Numbers as text for inserted words: right or left aligned with spaces or zeros, thousands separators by region,
+// decimal places, hexadecimal groups. All formatters share one buffer of 19 characters.
+class NumberFormat
+{
+public:
+    // the alignment and padding of Format; the odd modes add thousands separators
+    enum PadMode
+    {
+        PAD_NONE = 0,
+        PAD_NONE_SEPARATED = 1,
+        PAD_SPACE_RIGHT = 2,      // spaces after the number
+        PAD_SPACE_RIGHT_SEPARATED = 3,
+        PAD_SPACE_LEFT = 4,       // spaces before the number
+        PAD_SPACE_LEFT_SEPARATED = 5,
+        PAD_ZERO_LEFT = 6,        // zeros before the number
+        PAD_ZERO_LEFT_SEPARATED = 7,
+        PAD_ZERO_RIGHT = 8,       // zeros after the number (decimal places)
+        PAD_BY_REGION = 10        // separated in the Americas and Europe, otherwise none
+    };
+
+    // the thousands separator of Format
+    enum Separator
+    {
+        SEPARATOR_COMMA = 0,
+        SEPARATOR_PERIOD = 1,
+        SEPARATOR_SPACE = 2,
+        SEPARATOR_BY_REGION = 4
+    };
+
+    NumberFormat();
+    // the number with a width of 1..10 (otherwise the word is emptied), padding and separators
+    void Format(IWord* pDst, s32 value, s32 width, u8 padMode, u8 separator);
+    sead::BufferedSafeStringBase<wchar_t> m_String; // 0x00 on the buffer
+    WordPtr m_Word;                                 // 0x0C on the buffer
+};
+ASSERT_SIZE(NumberFormat, 0x18);
+} // namespace script

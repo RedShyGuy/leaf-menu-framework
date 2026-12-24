@@ -1,0 +1,37 @@
+{
+    "Version": {
+        "en": "v@VERSION@",
+        "es": "v@VERSION@",
+        "fr": "v@VERSION@",
+        "it": "v@VERSION@",
+        "de": "v@VERSION@",
+        "ja": "v@VERSION@",
+        "ko": "v@VERSION@"
+    },
+    "Off": {"en": "Off", "es": "No", "fr": "Non", "it": "No", "de": "Aus", "ja": "オフ", "ko": "끔"},
+    "On": {"en": "On", "es": "Sí", "fr": "Oui", "it": "Sì", "de": "An", "ja": "オン", "ko": "켬"},
+    "Start": {"en": "Start", "es": "Iniciar", "fr": "Lancer", "it": "Avvia", "de": "Start", "ja": "スタート", "ko": "시작"},
+    "Close": {"en": "Close", "es": "Cerrar", "fr": "Fermer", "it": "Chiudi", "de": "Schließen", "ja": "とじる", "ko": "닫기"},
+    "Back": {"en": "Back", "es": "Volver", "fr": "Retour", "it": "Indietro", "de": "Zurück", "ja": "もどる", "ko": "뒤로"},
+    "Ok": {"en": "OK", "es": "Aceptar", "fr": "OK", "it": "OK", "de": "OK", "ja": "OK", "ko": "확인"},
+    "Cancel": {"en": "Cancel", "es": "Cancelar", "fr": "Annuler", "it": "Annulla", "de": "Abbrechen", "ja": "やめる", "ko": "취소"},
+    "NoUndo": {
+        "en": "You cannot undo this.",
+        "es": "No se puede deshacer.",
+        "fr": "C'est définitif.",
+        "it": "È definitivo.",
+        "de": "Das ist endgültig.",
+        "ja": "もとには もどせません。",
+        "ko": "되돌릴 수 없습니다."
+    },
+    "Max": {"en": "Max.", "es": "Máx.", "fr": "Max.", "it": "Max.", "de": "Max.", "ja": "さいだい", "ko": "최대"},
+    "NotSaved_Text": {
+        "en": "Your changes could not be\nsaved. They are gone when\nyou close the game. Is the\nSD card full or locked?",
+        "es": "No se pudo guardar.\nPerderás tus cambios al\ncerrar el juego. ¿Está llena\no bloqueada la tarjeta SD?",
+        "fr": "Rien n'a été enregistré. Tes\nchoix seront perdus en\nquittant le jeu. Carte SD\npleine ou verrouillée ?",
+        "it": "Salvataggio non riuscito.\nChiudendo il gioco perderai\nle modifiche. La scheda SD\nè piena o bloccata?",
+        "de": "Speichern ging nicht. Beim\nBeenden des Spiels ist alles\nweg. Ist die SD-Karte voll\noder gesperrt?",
+        "ja": "セーブ できませんでした。\nSDカードの あきと ロックを\nたしかめてください。",
+        "ko": "저장하지 못했습니다.\n게임을 끄면 사라집니다.\nSD 카드가 가득 찼거나\n잠겨 있지 않나요?"
+    }
+}

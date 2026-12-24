@@ -1,0 +1,23 @@
+{
+    "size": [400, 240],
+    "font": "Garden_msg_size16",
+    "pill": {"cap": "im_cmn_crl_W10_00", "fill": "im_cmn_base_00"},
+    "materials": {
+        "edge": {"texture": "my_cmn_ballon_XXL", "black": "6AEADB00", "white": "6AEADBFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
+        "paper": {"texture": "my_cmn_ballon_XXL", "black": "F3E0A200", "white": "F3E0A2FF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
+        "light": {"texture": "my_cmn_ballon_XXL", "black": "FFFFFF00", "white": "FFFFFFFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
+        "line": {"texture": "im_cmn_base_00", "white": "E1B978FF"}
+    },
+    "panes": [
+        {"name": "N_window", "children": [
+            {"type": "picture", "name": "P_edge", "material": "edge", "size": [388, 230]},
+            {"type": "picture", "name": "P_paper", "material": "paper", "size": [364, 220]},
+            {"type": "picture", "name": "P_light", "material": "light", "size": [364, 220], "gradient": ["FFFFFFC8", "FFFFFF00"]},
+            {"type": "text", "name": "T_name", "pos": [0, 66], "size": [270, 34], "align": "center", "font_size": [19.5, 26], "color": "E15A00"},
+            {"type": "picture", "name": "P_line", "material": "line", "pos": [0, 46], "size": [240, 2]},
+            {"type": "text", "name": "T_text", "pos": [0, -22], "size": [312, 120], "align": "center", "font_size": [18, 24], "line_space": 2, "color": "5A1E00", "children": [
+                {"type": "text", "name": "R_text", "pos": [0, 13], "size": [312, 120], "align": "center", "font": "Garden_ruby", "font_size": [7, 7], "char_space": 1, "line_space": 23, "color": "5A1E00"}
+            ]}
+        ]}
+    ]
+}

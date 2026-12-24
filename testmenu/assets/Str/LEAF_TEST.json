@@ -1,0 +1,440 @@
+{
+    "Title": {
+        "en": "Test Menu with a title that is too long for its place",
+        "es": "Menú de prueba con un título demasiado largo",
+        "fr": "Menu de test avec un titre bien trop long pour sa place",
+        "it": "Menu di prova con un titolo troppo lungo per il suo posto",
+        "de": "Testmenü mit einem Titel, der viel zu lang für seinen Platz ist",
+        "ja": "テストメニュー この だいめいは ながすぎて はいりきりません",
+        "ko": "테스트 메뉴 이 제목은 너무 길어서 자리에 다 들어가지 않습니다"
+    },
+    "Values": {"en": "Values", "es": "Valores", "fr": "Valeurs", "it": "Valori", "de": "Werte", "ja": "せってい", "ko": "값"},
+    "Values_Help": {
+        "en": "Lines with a value: a switch,\na choice, a number, texts.\nThey are saved on the\nSD card.",
+        "es": "Líneas con un valor: sí o no,\nopciones, un número,\ntextos. Se guardan en la\ntarjeta SD.",
+        "fr": "Des lignes avec une valeur :\noui ou non, un choix, un\nnombre, des textes. Tout est\ngardé sur la carte SD.",
+        "it": "Righe con un valore: sì o no,\nuna scelta, un numero, testi.\nSi salvano sulla scheda SD.",
+        "de": "Zeilen mit einem Wert: ein\nSchalter, eine Auswahl, eine\nZahl, Texte. Gespeichert\nwird auf der SD-Karte.",
+        "ja": "スイッチ、えらぶもの、[数|かず]、\n[文字|もじ]の [行|ぎょう]です。\nSDカードに セーブされます。",
+        "ko": "값이 있는 줄입니다.\n스위치, 선택, 숫자, 글.\nSD 카드에 저장됩니다."
+    },
+    "Switch": {"en": "Switch", "es": "Sí o no", "fr": "Oui ou non", "it": "Sì o no", "de": "Schalter", "ja": "スイッチ", "ko": "스위치"},
+    "Switch_Help": {
+        "en": "Turns on and off.",
+        "es": "Se activa y se desactiva.",
+        "fr": "S'active et se désactive.",
+        "it": "Si attiva e si disattiva.",
+        "de": "Geht an und aus.",
+        "ja": "オンと オフを きりかえます。",
+        "ko": "켜고 끕니다."
+    },
+    "Choice": {"en": "Choice", "es": "Opciones", "fr": "Choix", "it": "Scelta", "de": "Auswahl", "ja": "えらぶ", "ko": "선택"},
+    "Choice_Help": {
+        "en": "Pick one of ten fruits\nfrom a list.",
+        "es": "Elige una de diez frutas\nde una lista.",
+        "fr": "Choisis un des dix fruits\ndans une liste.",
+        "it": "Scegli uno di dieci frutti\nda una lista.",
+        "de": "Wähle eine von zehn\nFrüchten aus einer Liste.",
+        "ja": "10この くだものから\n1つ えらびます。",
+        "ko": "열 가지 과일 중에서\n하나를 고릅니다."
+    },
+    "Fruit_Apple": {"en": "Apple", "es": "Manzana", "fr": "Pomme", "it": "Mela", "de": "Apfel", "ja": "リンゴ", "ko": "사과"},
+    "Fruit_Orange": {"en": "Orange", "es": "Naranja", "fr": "Orange", "it": "Arancia", "de": "Orange", "ja": "オレンジ", "ko": "오렌지"},
+    "Fruit_Pear": {"en": "Pear", "es": "Pera", "fr": "Poire", "it": "Pera", "de": "Birne", "ja": "ナシ", "ko": "배"},
+    "Fruit_Peach": {"en": "Peach", "es": "Melocotón", "fr": "Pêche", "it": "Pesca", "de": "Pfirsich", "ja": "モモ", "ko": "복숭아"},
+    "Fruit_Cherry": {"en": "Cherry", "es": "Cereza", "fr": "Cerise", "it": "Ciliegia", "de": "Kirsche", "ja": "サクランボ", "ko": "체리"},
+    "Fruit_Lemon": {"en": "Lemon", "es": "Limón", "fr": "Citron", "it": "Limone", "de": "Zitrone", "ja": "レモン", "ko": "레몬"},
+    "Fruit_Banana": {"en": "Banana", "es": "Plátano", "fr": "Banane", "it": "Banana", "de": "Banane", "ja": "バナナ", "ko": "바나나"},
+    "Fruit_Lychee": {"en": "Lychee", "es": "Lichi", "fr": "Litchi", "it": "Litchi", "de": "Litschi", "ja": "ライチ", "ko": "리치"},
+    "Fruit_Durian": {"en": "Durian", "es": "Durián", "fr": "Durian", "it": "Durian", "de": "Durian", "ja": "ドリアン", "ko": "두리안"},
+    "Fruit_Coconut": {"en": "Coconut", "es": "Coco", "fr": "Noix de coco", "it": "Cocco", "de": "Kokosnuss", "ja": "ヤシのみ", "ko": "코코넛"},
+    "Number": {"en": "Number", "es": "Número", "fr": "Nombre", "it": "Numero", "de": "Zahl", "ja": "すうじ", "ko": "숫자"},
+    "Number_Help": {
+        "en": "Enter a number\nfrom 0 to 100.",
+        "es": "Escribe un número\ndel 0 al 100.",
+        "fr": "Entre un nombre\nde 0 à 100.",
+        "it": "Inserisci un numero\nda 0 a 100.",
+        "de": "Gib eine Zahl\nvon 0 bis 100 ein.",
+        "ja": "0から 100までの [数|かず]を\nいれてください。",
+        "ko": "0부터 100까지의\n숫자를 넣으세요."
+    },
+    "Texts": {"en": "Texts", "es": "Textos", "fr": "Textes", "it": "Testi", "de": "Texte", "ja": "もじ", "ko": "글"},
+    "Texts_Help": {
+        "en": "Texts you type on the\nkeyboard. Each has its own\ntitle and picture there.",
+        "es": "Textos que escribes con el\nteclado. Cada uno tiene su\ntítulo y su imagen.",
+        "fr": "Des textes à taper au\nclavier. Chacun a son titre\net son image.",
+        "it": "Testi da scrivere con la\ntastiera. Ognuno ha il suo\ntitolo e la sua immagine.",
+        "de": "Texte, die du mit der Tastatur\nschreibst. Jeder hat dort\nseinen Titel und sein Bild.",
+        "ja": "キーボードで いれる [文字|もじ]です。\nだいめいと えが べつべつです。",
+        "ko": "키보드로 쓰는 글입니다.\n각각 제목과 그림이\n있습니다."
+    },
+    "Name": {"en": "Name", "es": "Nombre", "fr": "Nom", "it": "Nome", "de": "Name", "ja": "なまえ", "ko": "이름"},
+    "Name_Title": {
+        "en": "What's your name?",
+        "es": "¿Cómo te llamas?",
+        "fr": "Comment t'appelles-tu ?",
+        "it": "Come ti chiami?",
+        "de": "Wie heißt du?",
+        "ja": "なまえは なんですか？",
+        "ko": "이름이 뭐예요?"
+    },
+    "Name_Help": {
+        "en": "Up to 8 letters. The name is\nonly shown here.",
+        "es": "Hasta 8 letras. El nombre\nsolo se muestra aquí.",
+        "fr": "8 lettres au plus. Le nom\nn'est affiché qu'ici.",
+        "it": "Fino a 8 lettere. Il nome\nappare solo qui.",
+        "de": "Bis zu 8 Buchstaben. Der Name\nwird nur hier gezeigt.",
+        "ja": "8[文字|もじ]までの [名前|なまえ]です。\nここだけに [出|で]ます。",
+        "ko": "8글자까지입니다.\n이름은 여기에만\n나옵니다."
+    },
+    "Message": {"en": "Message", "es": "Mensaje", "fr": "Message", "it": "Messaggio", "de": "Nachricht", "ja": "メッセージ", "ko": "메시지"},
+    "Message_Title": {
+        "en": "Write a message!",
+        "es": "¡Escribe un mensaje!",
+        "fr": "Écris un message !",
+        "it": "Scrivi un messaggio!",
+        "de": "Schreib eine Nachricht!",
+        "ja": "メッセージを かいてね！",
+        "ko": "메시지를 써 주세요!"
+    },
+    "Message_Help": {
+        "en": "Up to 20 letters, the most\nthat are possible.",
+        "es": "Hasta 20 letras, el máximo\nposible.",
+        "fr": "20 lettres au plus, c'est le\nmaximum.",
+        "it": "Fino a 20 lettere, il massimo\npossibile.",
+        "de": "Bis zu 20 Buchstaben, mehr\ngeht nicht.",
+        "ja": "いちばん ながい もじです。\n12[文字|もじ]まで いれられます。",
+        "ko": "가장 긴 글입니다.\n12글자까지 쓸 수\n있습니다."
+    },
+    "Code": {"en": "Code", "es": "Código", "fr": "Code", "it": "Codice", "de": "Code", "ja": "コード", "ko": "코드"},
+    "Code_Title": {
+        "en": "Enter a code with a title that is too long",
+        "es": "Escribe un código, con un título muy largo",
+        "fr": "Entre un code, avec un titre bien trop long",
+        "it": "Inserisci un codice, con un titolo troppo lungo",
+        "de": "Gib einen Code ein, mit einem viel zu langen Titel",
+        "ja": "コードを いれてください この だいめいは ながすぎます",
+        "ko": "코드를 넣으세요 이 제목은 너무 길어서 잘립니다"
+    },
+    "Code_Help": {
+        "en": "Up to 4 letters. The title of\nthe keyboard is too long and\nhas to be cut.",
+        "es": "Hasta 4 letras. El título del\nteclado es demasiado largo\ny hay que cortarlo.",
+        "fr": "4 lettres au plus. Le titre\ndu clavier est trop long et\ndoit être coupé.",
+        "it": "Fino a 4 lettere. Il titolo\ndella tastiera è troppo lungo\ne viene tagliato.",
+        "de": "Bis zu 4 Buchstaben. Der Titel\nder Tastatur ist zu lang und\nwird gekürzt.",
+        "ja": "4[文字|もじ]までです。\nキーボードの だいめいが\nながすぎて きられます。",
+        "ko": "4글자까지입니다.\n키보드 제목이 너무 길어서\n잘립니다."
+    },
+    "PlainText": {"en": "Nickname", "es": "Apodo", "fr": "Surnom", "it": "Soprannome", "de": "Spitzname", "ja": "あだな", "ko": "별명"},
+    "PlainText_Help": {
+        "en": "This text has no title and\nno picture of its own: the\nkeyboard shows its name and\nthe green pencil.",
+        "es": "Este texto no tiene título ni\ndibujo propios: el teclado\nmuestra su nombre y el lápiz\nverde.",
+        "fr": "Ce texte n'a ni titre ni image\nà lui : le clavier montre son\nnom et le crayon vert.",
+        "it": "Questo testo non ha titolo né\nimmagine: la tastiera mostra\nil suo nome e la matita verde.",
+        "de": "Dieser Text hat keinen eigenen\nTitel und kein eigenes Bild:\nDie Tastatur zeigt seinen Namen\nund den grünen Stift.",
+        "ja": "だいめいも えも ありません。\nキーボードには この [名前|なまえ]と\nみどりの えんぴつが [出|で]ます。",
+        "ko": "제목과 그림이 없는\n글입니다. 키보드에 이름과\n초록색 연필이 나옵니다."
+    },
+    "ResetSettings": {"en": "Reset", "es": "Restablecer", "fr": "Réinitialiser", "it": "Ripristina", "de": "Zurücksetzen", "ja": "リセット", "ko": "초기화"},
+    "ResetSettings_Help": {
+        "en": "Sets everything on this\npage back.",
+        "es": "Restablece todo lo de\nesta página.",
+        "fr": "Remet toute cette page\nà zéro.",
+        "it": "Ripristina tutto in questa\npagina.",
+        "de": "Setzt alles auf dieser\nSeite zurück.",
+        "ja": "このページを ぜんぶ\nもとに もどします。",
+        "ko": "이 페이지를 모두\n처음으로 되돌립니다."
+    },
+    "ResetSettings_Ask": {
+        "en": "Everything on this page goes\nback to how it was at first.",
+        "es": "Todo lo de esta página\nvuelve a estar como al\nprincipio.",
+        "fr": "Toute cette page redevient\ncomme au début.",
+        "it": "Tutto in questa pagina torna\ncome all'inizio.",
+        "de": "Alles auf dieser Seite wird\nwieder wie am Anfang.",
+        "ja": "このページが ぜんぶ\nさいしょに もどります。",
+        "ko": "이 페이지가 모두\n처음 상태로 돌아갑니다."
+    },
+    "ResetSettings_Done": {
+        "en": "Everything on this page\nis set back.",
+        "es": "Todo lo de esta página\nestá restablecido.",
+        "fr": "Toute cette page a été\nremise à zéro.",
+        "it": "Tutto in questa pagina\nè stato ripristinato.",
+        "de": "Alles auf dieser Seite\nist zurückgesetzt.",
+        "ja": "このページを ぜんぶ\nもとに もどしました。",
+        "ko": "이 페이지를 모두\n되돌렸습니다."
+    },
+    "Functions": {"en": "Functions", "es": "Funciones", "fr": "Fonctions", "it": "Funzioni", "de": "Funktionen", "ja": "きのう", "ko": "기능"},
+    "Functions_Help": {
+        "en": "Lines that do something:\nonce, or all the time while\nthey are on.",
+        "es": "Líneas que hacen algo: una\nvez, o siempre mientras\nestán activadas.",
+        "fr": "Des lignes qui agissent : une\nfois, ou sans arrêt tant\nqu'elles sont activées.",
+        "it": "Righe che fanno qualcosa: una\nvolta, o sempre finché sono\nattive.",
+        "de": "Zeilen, die etwas tun: einmal,\noder ständig, solange sie\nan sind.",
+        "ja": "おすと なにかを する [行|ぎょう]です。\n1かい、または オンの あいだ\nずっと うごきます。",
+        "ko": "무언가를 하는 줄입니다.\n한 번, 또는 켜져 있는\n동안 계속합니다."
+    },
+    "Messages": {"en": "Messages", "es": "Avisos", "fr": "Messages", "it": "Avvisi", "de": "Meldungen", "ja": "おしらせ", "ko": "알림"},
+    "Messages_Help": {
+        "en": "The bubbles that a button can\nshow. They stay until you\npress OK.",
+        "es": "Los avisos que puede mostrar\nun botón. Se quedan hasta\nque pulses Aceptar.",
+        "fr": "Les bulles qu'un bouton peut\nafficher. Elles restent jusqu'à\nce que tu appuies sur OK.",
+        "it": "I messaggi che un pulsante può\nmostrare. Restano finché non\npremi OK.",
+        "de": "Die Blasen, die ein Knopf\nzeigen kann. Sie bleiben, bis\ndu auf OK drückst.",
+        "ja": "ボタンで [出|で]る おしらせです。\nOKを おすまで きえません。",
+        "ko": "버튼이 보여 주는\n알림입니다. 확인을 누를\n때까지 남아 있습니다."
+    },
+    "ShowInfo": {"en": "Info", "es": "Información", "fr": "Info", "it": "Info", "de": "Info", "ja": "おしらせ", "ko": "정보"},
+    "ShowInfo_Help": {
+        "en": "Blue: tells what has\nhappened.",
+        "es": "Azul: cuenta lo que ha\npasado.",
+        "fr": "Bleu : dit ce qui s'est\npassé.",
+        "it": "Blu: dice cosa è successo.",
+        "de": "Blau: sagt, was passiert ist.",
+        "ja": "[青|あお]：なにが あったかを\nおしえます。",
+        "ko": "파랑: 무슨 일이\n있었는지 알려 줍니다."
+    },
+    "ShowInfo_Done": {
+        "en": "It works! This text comes\nfrom the button.",
+        "es": "¡Funciona! Este texto viene\ndel botón.",
+        "fr": "Ça marche ! Ce texte vient\ndu bouton.",
+        "it": "Funziona! Questo testo viene\ndal pulsante.",
+        "de": "Es klappt! Dieser Text kommt\nvon dem Knopf.",
+        "ja": "うまく いきました！\nボタンからの [文字|もじ]です。",
+        "ko": "잘됩니다! 이 글은\n버튼에서 나왔습니다."
+    },
+    "ShowWarning": {"en": "Warning", "es": "Advertencia", "fr": "Attention", "it": "Attenzione", "de": "Warnung", "ja": "ちゅうい", "ko": "주의"},
+    "ShowWarning_Help": {
+        "en": "Yellow: something did not\nwork, but nothing is broken.",
+        "es": "Amarillo: algo no ha\nfuncionado, pero no se ha\nroto nada.",
+        "fr": "Jaune : quelque chose n'a pas\nmarché, mais rien n'est cassé.",
+        "it": "Giallo: qualcosa non è riuscito,\nma non si è rotto niente.",
+        "de": "Gelb: Etwas ging nicht, aber\nes ist nichts kaputt.",
+        "ja": "[黄|き]いろ：できなかったけれど、\nなにも こわれていません。",
+        "ko": "노랑: 하지 못했지만\n고장 난 것은 없습니다."
+    },
+    "ShowWarning_Done": {
+        "en": "Your pockets are full.\nMake some room first!",
+        "es": "Tus bolsillos están llenos.\n¡Haz sitio primero!",
+        "fr": "Tes poches sont pleines.\nFais d'abord de la place !",
+        "it": "Hai le tasche piene.\nPrima fai un po' di spazio!",
+        "de": "Deine Taschen sind voll.\nMach erst etwas Platz!",
+        "ja": "ポケットが いっぱいです。\nさきに あけてください！",
+        "ko": "주머니가 가득 찼습니다.\n먼저 자리를 비우세요!"
+    },
+    "ShowError": {"en": "Error", "es": "Error", "fr": "Erreur", "it": "Errore", "de": "Fehler", "ja": "エラー", "ko": "오류"},
+    "ShowError_Help": {
+        "en": "Red: something went wrong,\nand you should know it.",
+        "es": "Rojo: algo ha salido mal y\ndeberías saberlo.",
+        "fr": "Rouge : un problème est\narrivé et tu dois le savoir.",
+        "it": "Rosso: qualcosa è andato storto\ne dovresti saperlo.",
+        "de": "Rot: Etwas ist schiefgegangen,\nund du solltest es wissen.",
+        "ja": "[赤|あか]：もんだいが おきたことを\nつたえます。",
+        "ko": "빨강: 문제가 생겨서\n꼭 알려야 합니다."
+    },
+    "ShowError_Done": {
+        "en": "Something went wrong!\n(Only a test: nothing is\nbroken.)",
+        "es": "¡Algo ha salido mal!\n(Solo es una prueba: no se\nha roto nada.)",
+        "fr": "Un problème est arrivé !\n(C'est un test : rien n'est\ncassé.)",
+        "it": "Qualcosa è andato storto!\n(È solo una prova: non si è\nrotto niente.)",
+        "de": "Etwas ist schiefgegangen!\n(Nur ein Test: Es ist nichts\nkaputt.)",
+        "ja": "もんだいが おきました！\n（テストです。なにも\nこわれていません。）",
+        "ko": "문제가 생겼습니다!\n(테스트입니다. 고장 난\n것은 없습니다.)"
+    },
+    "FakeSaveError": {
+        "en": "Fake Save Error",
+        "es": "Fallo simulado",
+        "fr": "Fausse erreur",
+        "it": "Errore finto",
+        "de": "Falscher Fehler",
+        "ja": "うそのエラー",
+        "ko": "가짜 오류"
+    },
+    "FakeSaveError_Help": {
+        "en": "Shows the message that comes\nwhen the SD card cannot be\nwritten. Nothing is broken.",
+        "es": "Muestra el aviso que sale si\nno se puede guardar en la\ntarjeta SD. No se rompe nada.",
+        "fr": "Affiche le message qui vient\nquand la carte SD refuse\nd'enregistrer. Rien n'est cassé.",
+        "it": "Mostra il messaggio che appare\nse la scheda SD non funziona.\nNon si rompe niente.",
+        "de": "Zeigt die Meldung, die kommt,\nwenn die SD-Karte nicht geht.\nEs ist nichts kaputt.",
+        "ja": "SDカードに かけないときの\nおしらせを [出|だ]します。\nなにも こわれません。",
+        "ko": "SD 카드에 저장하지 못할\n때의 알림을 보여 줍니다.\n고장 나지 않습니다."
+    },
+    "CountFrames": {"en": "Count", "es": "Contar", "fr": "Compter", "it": "Conta", "de": "Zählen", "ja": "かぞえる", "ko": "세기"},
+    "CountFrames_Help": {
+        "en": "While this is on, the line\nbelow counts up, also with a\nclosed menu.",
+        "es": "Mientras está activado, la\nlínea de abajo va contando,\ntambién con el menú cerrado.",
+        "fr": "Tant que c'est activé, la\nligne du dessous compte,\nmême avec le menu fermé.",
+        "it": "Finché è attivo, la riga sotto\nconta, anche a menu chiuso.",
+        "de": "Solange das an ist, zählt die\nZeile darunter hoch, auch bei\ngeschlossenem Menü.",
+        "ja": "オンの あいだ、[下|した]の [数|かず]が\nふえます。メニューを とじても\nつづきます。",
+        "ko": "켜져 있는 동안 아래 줄의\n숫자가 늘어납니다. 메뉴를\n닫아도 계속됩니다."
+    },
+    "Frames": {"en": "Counted", "es": "Contado", "fr": "Compté", "it": "Contati", "de": "Gezählt", "ja": "かぞえた", "ko": "센 수"},
+    "Frames_Help": {
+        "en": "About 30 more every second.\nOpen this page again to see\nthe new number.",
+        "es": "Unos 30 más cada segundo.\nAbre esta página otra vez\npara ver el nuevo número.",
+        "fr": "Environ 30 de plus par\nseconde. Rouvre cette page\npour voir le nouveau nombre.",
+        "it": "Circa 30 in più al secondo.\nRiapri questa pagina per\nvedere il nuovo numero.",
+        "de": "Etwa 30 mehr pro Sekunde.\nÖffne diese Seite noch einmal,\num die neue Zahl zu sehen.",
+        "ja": "1びょうに 30くらい ふえます。\nページを ひらきなおすと\n[新|あたら]しい [数|かず]が [見|み]えます。",
+        "ko": "1초에 30쯤 늘어납니다.\n페이지를 다시 열면\n새 숫자가 보입니다."
+    },
+    "Changes": {"en": "Changes", "es": "Cambios", "fr": "Changements", "it": "Modifiche", "de": "Änderungen", "ja": "へんこう", "ko": "변경"},
+    "Changes_Help": {
+        "en": "How often you have changed\nsomething under Values.",
+        "es": "Cuántas veces has cambiado\nalgo en Valores.",
+        "fr": "Combien de fois tu as changé\nquelque chose dans Valeurs.",
+        "it": "Quante volte hai cambiato\nqualcosa in Valori.",
+        "de": "Wie oft du etwas unter Werte\ngeändert hast.",
+        "ja": "「せってい」を かえた\nかいすうです。",
+        "ko": "「값」에서 바꾼\n횟수입니다."
+    },
+    "ResetCounters": {
+        "en": "Back to 0",
+        "es": "Volver a 0",
+        "fr": "Remettre à 0",
+        "it": "Torna a 0",
+        "de": "Zurück auf 0",
+        "ja": "0にもどす",
+        "ko": "0으로"
+    },
+    "ResetCounters_Help": {
+        "en": "Both numbers above start\nagain at 0.",
+        "es": "Los dos números de arriba\nvuelven a 0.",
+        "fr": "Les deux nombres du dessus\nreviennent à 0.",
+        "it": "I due numeri sopra ripartono\nda 0.",
+        "de": "Beide Zahlen darüber fangen\nwieder bei 0 an.",
+        "ja": "[上|うえ]の 2つの [数|かず]を\n0に もどします。",
+        "ko": "위의 두 숫자를\n0으로 되돌립니다."
+    },
+    "List": {"en": "Long List", "es": "Lista larga", "fr": "Longue liste", "it": "Lista lunga", "de": "Lange Liste", "ja": "ながいリスト", "ko": "긴 목록"},
+    "List_Help": {
+        "en": "12 lines, to try scrolling.",
+        "es": "12 líneas para probar el\ndesplazamiento.",
+        "fr": "12 lignes pour essayer\nle défilement.",
+        "it": "12 righe per provare lo\nscorrimento.",
+        "de": "12 Zeilen, um das Scrollen\nauszuprobieren.",
+        "ja": "スクロールを ためす\n12[行|ぎょう]です。",
+        "ko": "스크롤을 해 보기 위한\n12줄입니다."
+    },
+    "Line_01": {"en": "Line 1", "es": "Línea 1", "fr": "Ligne 1", "it": "Riga 1", "de": "Zeile 1", "ja": "1ぎょうめ", "ko": "1번째 줄"},
+    "Line_02": {"en": "Line 2", "es": "Línea 2", "fr": "Ligne 2", "it": "Riga 2", "de": "Zeile 2", "ja": "2ぎょうめ", "ko": "2번째 줄"},
+    "Line_03": {"en": "Line 3", "es": "Línea 3", "fr": "Ligne 3", "it": "Riga 3", "de": "Zeile 3", "ja": "3ぎょうめ", "ko": "3번째 줄"},
+    "Line_04": {"en": "Line 4", "es": "Línea 4", "fr": "Ligne 4", "it": "Riga 4", "de": "Zeile 4", "ja": "4ぎょうめ", "ko": "4번째 줄"},
+    "Line_05": {"en": "Line 5", "es": "Línea 5", "fr": "Ligne 5", "it": "Riga 5", "de": "Zeile 5", "ja": "5ぎょうめ", "ko": "5번째 줄"},
+    "Line_06": {"en": "Line 6", "es": "Línea 6", "fr": "Ligne 6", "it": "Riga 6", "de": "Zeile 6", "ja": "6ぎょうめ", "ko": "6번째 줄"},
+    "Line_07": {"en": "Line 7", "es": "Línea 7", "fr": "Ligne 7", "it": "Riga 7", "de": "Zeile 7", "ja": "7ぎょうめ", "ko": "7번째 줄"},
+    "Line_08": {"en": "Line 8", "es": "Línea 8", "fr": "Ligne 8", "it": "Riga 8", "de": "Zeile 8", "ja": "8ぎょうめ", "ko": "8번째 줄"},
+    "Line_09": {"en": "Line 9", "es": "Línea 9", "fr": "Ligne 9", "it": "Riga 9", "de": "Zeile 9", "ja": "9ぎょうめ", "ko": "9번째 줄"},
+    "Line_10": {"en": "Line 10", "es": "Línea 10", "fr": "Ligne 10", "it": "Riga 10", "de": "Zeile 10", "ja": "10ぎょうめ", "ko": "10번째 줄"},
+    "Line_11": {"en": "Line 11", "es": "Línea 11", "fr": "Ligne 11", "it": "Riga 11", "de": "Zeile 11", "ja": "11ぎょうめ", "ko": "11번째 줄"},
+    "Line_12": {"en": "Line 12", "es": "Línea 12", "fr": "Ligne 12", "it": "Riga 12", "de": "Zeile 12", "ja": "12ぎょうめ", "ko": "12번째 줄"},
+    "Level_2": {"en": "Folder 1", "es": "Carpeta 1", "fr": "Dossier 1", "it": "Cartella 1", "de": "Ordner 1", "ja": "フォルダ 1", "ko": "폴더 1"},
+    "Level_3": {"en": "Folder 2", "es": "Carpeta 2", "fr": "Dossier 2", "it": "Cartella 2", "de": "Ordner 2", "ja": "フォルダ 2", "ko": "폴더 2"},
+    "Level_4": {"en": "Folder 3", "es": "Carpeta 3", "fr": "Dossier 3", "it": "Cartella 3", "de": "Ordner 3", "ja": "フォルダ 3", "ko": "폴더 3"},
+    "Level_5": {"en": "Folder 4", "es": "Carpeta 4", "fr": "Dossier 4", "it": "Cartella 4", "de": "Ordner 4", "ja": "フォルダ 4", "ko": "폴더 4"},
+    "Level_6": {"en": "Folder 5", "es": "Carpeta 5", "fr": "Dossier 5", "it": "Cartella 5", "de": "Ordner 5", "ja": "フォルダ 5", "ko": "폴더 5"},
+    "Level_7": {"en": "Folder 6", "es": "Carpeta 6", "fr": "Dossier 6", "it": "Cartella 6", "de": "Ordner 6", "ja": "フォルダ 6", "ko": "폴더 6"},
+    "Levels_Help": {
+        "en": "Folders inside folders.\nBack takes you up again,\none by one.",
+        "es": "Carpetas dentro de carpetas.\nCon Volver subes de una\nen una.",
+        "fr": "Des dossiers dans des\ndossiers. Retour te fait\nremonter un par un.",
+        "it": "Cartelle dentro cartelle. Con\nIndietro risali una alla volta.",
+        "de": "Ordner in Ordnern. Mit Zurück\nkommst du einzeln wieder nach\noben.",
+        "ja": "フォルダの [中|なか]の フォルダです。\n「もどる」で 1つずつ もどります。",
+        "ko": "폴더 안의 폴더입니다.\n「뒤로」를 누르면 하나씩\n올라갑니다."
+    },
+    "Deepest": {"en": "The End", "es": "El final", "fr": "La fin", "it": "La fine", "de": "Das Ende", "ja": "おわり", "ko": "끝"},
+    "Long": {"en": "Long Texts", "es": "Textos largos", "fr": "Textes longs", "it": "Testi lunghi", "de": "Lange Texte", "ja": "ながいもじ", "ko": "긴 글"},
+    "Long_Help": {
+        "en": "Texts and numbers that\nhardly fit in their place.",
+        "es": "Textos y números que casi\nno caben en su sitio.",
+        "fr": "Des textes et des nombres\nqui tiennent à peine.",
+        "it": "Testi e numeri che ci stanno\nappena.",
+        "de": "Texte und Zahlen, die kaum an\nihren Platz passen.",
+        "ja": "ぎりぎりの ながさの\n[文字|もじ]と [数|かず]です。",
+        "ko": "자리에 겨우 들어가는\n글과 숫자입니다."
+    },
+    "LongName": {
+        "en": "A switch with a name that is too long",
+        "es": "Un interruptor con un nombre muy largo",
+        "fr": "Un bouton dont le nom est bien trop long",
+        "it": "Un interruttore con un nome troppo lungo",
+        "de": "Ein Schalter mit einem viel zu langen Namen",
+        "ja": "とても とても ながい なまえの スイッチ",
+        "ko": "이름이 아주아주 길어서 다 안 보이는 스위치"
+    },
+    "LongName_Help": {
+        "en": "This first line is quite long\nThe second line of four\nThe third line of four\nThe fourth line of four",
+        "es": "La primera línea es bien larga\nLa segunda línea de cuatro\nLa tercera línea de cuatro\nLa cuarta línea de cuatro",
+        "fr": "La première ligne est longue\nLa deuxième ligne sur quatre\nLa troisième ligne sur quatre\nLa quatrième ligne sur quatre",
+        "it": "La prima riga è bella lunga\nLa seconda riga di quattro\nLa terza riga di quattro\nLa quarta riga di quattro",
+        "de": "Die erste Zeile ist recht lang\nDie zweite Zeile von vier\nDie dritte Zeile von vier\nDie vierte Zeile von vier",
+        "ja": "1[行|ぎょう]めは すこし [長|なが]いです\n2[行|ぎょう]めの [文字|もじ]です\n3[行|ぎょう]めの [文字|もじ]です",
+        "ko": "첫 번째 줄은 조금 깁니다\n네 줄 중 두 번째 줄\n네 줄 중 세 번째 줄\n네 줄 중 네 번째 줄"
+    },
+    "LongFolder": {
+        "en": "Another folder with a name that is much too long for its place",
+        "es": "Una carpeta con un nombre muy, muy largo que no cabe aquí",
+        "fr": "Encore un dossier avec un nom beaucoup trop long pour sa place",
+        "it": "Un'altra cartella con un nome davvero troppo lungo per il suo posto",
+        "de": "Noch ein Ordner mit einem Namen, der viel zu lang für seinen Platz ist",
+        "ja": "なまえが ながすぎて ここには ぜんぶ はいりきらない フォルダ",
+        "ko": "이름이 너무 길어서 여기에 다 들어가지 않는 또 하나의 폴더"
+    },
+    "LongFolder_Help": {
+        "en": "This help text is much too long on purpose.\nThe menu has to break its lines again, make the letters a little narrower and stop after four lines, because there is no more room in this bubble. Nobody should ever see this last sentence on the screen of the console.",
+        "es": "Este texto de ayuda es demasiado largo a propósito.\nEl menú tiene que repartir las líneas, estrechar un poco las letras y parar después de cuatro líneas, porque en esta burbuja no hay más sitio. Nadie debería ver nunca esta última frase en la pantalla de la consola.",
+        "fr": "Ce texte d'aide est beaucoup trop long, et c'est voulu.\nLe menu doit couper les lignes, serrer un peu les lettres et s'arrêter après quatre lignes, car il n'y a plus de place dans cette bulle. Personne ne devrait jamais voir cette dernière phrase sur l'écran de la console.",
+        "it": "Questo testo di aiuto è troppo lungo, ed è fatto apposta.\nIl menu deve dividere di nuovo le righe, stringere un po' le lettere e fermarsi dopo quattro righe, perché in questa nuvoletta non c'è più posto. Nessuno dovrebbe mai vedere quest'ultima frase sullo schermo.",
+        "de": "Dieser Hilfetext ist absichtlich viel zu lang.\nDas Menü muss die Zeilen neu umbrechen, die Buchstaben etwas schmaler machen und nach vier Zeilen aufhören, weil in dieser Blase kein Platz mehr ist. Diesen letzten Satz sollte auf dem Bildschirm niemand sehen.",
+        "ja": "この せつめいは わざと とても [長|なが]く なっています。\nメニューは [行|ぎょう]を わけなおし、[文字|もじ]を すこし ほそくして、さいごの [行|ぎょう]で とめなければ なりません。ふきだしには もう ばしょが ありません。この [文字|もじ]は だれにも [見|み]えない はずです。",
+        "ko": "이 도움말은 일부러 아주 길게 썼습니다.\n메뉴는 줄을 다시 나누고, 글자를 조금 좁히고, 네 줄에서 멈춰야 합니다. 이 말풍선에는 자리가 더 없기 때문입니다. 이 마지막 문장은 화면에서 아무도 볼 수 없어야 합니다. 정말로 보이면 안 됩니다."
+    },
+    "LargeNumber": {
+        "en": "A number with a long name",
+        "es": "Número con un nombre largo",
+        "fr": "Un nombre au nom plus long",
+        "it": "Un numero dal nome lungo",
+        "de": "Eine Zahl mit langem Namen",
+        "ja": "なまえの ながい すうじ",
+        "ko": "이름이 긴 숫자"
+    },
+    "LargeNumber_Help": {
+        "en": "The largest number that\nyou can enter.",
+        "es": "El número más grande que\npuedes escribir.",
+        "fr": "Le plus grand nombre que\ntu peux entrer.",
+        "it": "Il numero più grande che puoi\ninserire.",
+        "de": "Die größte Zahl, die du\neingeben kannst.",
+        "ja": "いれられる いちばん\n[大|おお]きな [数|かず]です。",
+        "ko": "넣을 수 있는 가장\n큰 숫자입니다."
+    },
+    "LongChoice": {"en": "Choice", "es": "Opciones", "fr": "Choix", "it": "Scelta", "de": "Auswahl", "ja": "えらぶ", "ko": "선택"},
+    "LongChoice_Help": {
+        "en": "Pick a value whose text is\nmuch too long.",
+        "es": "Elige un valor con un texto\ndemasiado largo.",
+        "fr": "Choisis une valeur dont le\ntexte est bien trop long.",
+        "it": "Scegli un valore con un testo\ntroppo lungo.",
+        "de": "Wähle einen Wert mit einem\nviel zu langen Text.",
+        "ja": "ながすぎる [文字|もじ]の\nものを えらびます。",
+        "ko": "글이 너무 긴 값을\n고릅니다."
+    },
+    "LongValue_1": {"en": "Short", "es": "Corto", "fr": "Court", "it": "Corto", "de": "Kurz", "ja": "みじかい", "ko": "짧음"},
+    "LongValue_2": {
+        "en": "A value that is a bit longer",
+        "es": "Un valor un poco más largo",
+        "fr": "Une valeur un peu plus longue",
+        "it": "Un valore un po' più lungo",
+        "de": "Ein etwas längerer Wert",
+        "ja": "すこし ながい もじ",
+        "ko": "조금 더 긴 값"
+    },
+    "LongValue_3": {
+        "en": "A value that is much too long for every line of this menu",
+        "es": "Un valor demasiado largo para cualquier línea de este menú",
+        "fr": "Une valeur beaucoup trop longue pour les lignes de ce menu",
+        "it": "Un valore troppo lungo per qualsiasi riga di questo menu",
+        "de": "Ein Wert, der viel zu lang für jede Zeile dieses Menüs ist",
+        "ja": "どの ぎょうにも はいりきらない とても ながい もじ",
+        "ko": "이 메뉴의 어느 줄에도 들어가지 않는 아주 긴 값"
+    }
+}

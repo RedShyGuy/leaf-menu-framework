@@ -1,0 +1,9 @@
+{
+    "name": "JPN WA",
+    "languages": ["ja"],
+    "segments": [["0x00100000", "0x00837FF0"], ["0x00838000", "0x0093DF94"], ["0x0093E000", "0x00AF1694"]],
+    "patch": {"address": "0x007A6D74", "size": "0x178", "replaces": "glBlendEquationSeparate, which nothing calls: Luma3DS and the end of the code leave no room"},
+    "hooks": [
+        {"address": "0x001B6FDC", "original": "0xEB11525E", "target": "LeafMenuLoader", "comment": "SystemTask::enter: bl Caution::Initialize"}
+    ]
+}

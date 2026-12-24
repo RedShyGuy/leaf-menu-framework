@@ -1,0 +1,9 @@
+{
+    "name": "EUR WA",
+    "languages": ["en", "es", "fr", "it", "de"],
+    "segments": [["0x00100000", "0x00838880"], ["0x00839000", "0x00944B64"], ["0x00945000", "0x00AF8694"]],
+    "patch": {"address": "0x00838E00", "size": "0x200"},
+    "hooks": [
+        {"address": "0x001B70A0", "original": "0xEB11537D", "target": "LeafMenuLoader", "comment": "SystemTask::enter: bl Caution::Initialize"}
+    ]
+}
