@@ -13,6 +13,7 @@ import argparse
 import collections
 import hashlib
 import json
+import pathlib
 import struct
 import sys
 
@@ -39,6 +40,9 @@ class Version:
         self.hooks = [(int(hook['address'], 16), hook['target']) for hook in data['hooks']]
         # single words of code.bin that get another value
         self.changes = [(int(change['address'], 16), int(change['value'], 16)) for change in data['changes']]
+
+        # the name of the folder
+        self.title_id = pathlib.Path(path).resolve().parent.name
 
     def is_code(self, address):
         begin, end = self.segments[0]
@@ -136,6 +140,8 @@ class Elf:
 LINKER_SYMBOLS = {'__init_array_start', '__init_array_end'}
 # leaf/dHook.h
 HOOK_PREFIX = 'LeafHook_'
+# dUpdatePack.h
+TITLE_ID = 'LeafTitleId'
 
 
 def make_imports(args):
@@ -150,7 +156,7 @@ def make_imports(args):
         for symbol in Elf(path).symbols:
             (needed if symbol.section == SHN_UNDEF else defined).add(symbol.name)
     needed = sorted(needed - defined - LINKER_SYMBOLS - {''})
-    missing = [symbol for symbol in needed if symbol not in known and symbol not in slots]
+    missing = [symbol for symbol in needed if symbol not in known and symbol not in slots and symbol != TITLE_ID]
     if missing:
         sys.exit(f'{version.name}: these need an address in symbols.txt (README.md, "Functions of the game"):\n    '
                  + '\n    '.join(missing))
@@ -164,6 +170,10 @@ def make_imports(args):
             # (a plain number: the word lies behind the segments, so it cannot be imported)
             lines += [f'.section .rodata.{symbol}, "a", %progbits', '.align 2', f'.global {symbol}', f'{symbol}:',
                       f'    .word 0x{slots[symbol]:08X}', '']
+            continue
+        if symbol == TITLE_ID:
+            lines += [f'.section .rodata.{symbol}, "a", %progbits', f'.global {symbol}', f'{symbol}:',
+                      f'    .asciz "{version.title_id}"', '']
             continue
         address = known[symbol]
         if args.format == 'loader':

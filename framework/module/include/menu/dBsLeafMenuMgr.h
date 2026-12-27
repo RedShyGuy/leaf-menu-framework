@@ -19,6 +19,7 @@ public:
     BsLeafMenuMgr() : m_State(STATE_IDLE), m_pEntry(NULL), m_pTextEntry(NULL), m_CloseFunction(NULL), m_IsReady(false), m_IsBuilding(false), m_IsStageEnded(false), m_Timer(0) {}
 
     virtual oml::framework::Result Initialize();
+    virtual oml::framework::Result Finalize();
     virtual oml::framework::Result Calc();
 
 private:

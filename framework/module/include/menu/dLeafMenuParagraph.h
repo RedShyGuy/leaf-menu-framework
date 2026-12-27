@@ -19,6 +19,10 @@ public:
     // (before Set)
     void SetLineMax(s32 lineMax) { m_LineMax = lineMax; }
     void Set(const char* file, const char* label);
+    // word: with its rubies (ReadTextWithRuby), at most READ_LENGTH - 1 letters; it is changed
+    void SetWord(script::IWord* word);
+
+    static const u32 READ_LENGTH = 401;
 
 private:
     static const u32 LENGTH = 200; // (with the end)

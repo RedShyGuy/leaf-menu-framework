@@ -6,8 +6,8 @@
 namespace leaf {
 namespace menu {
 LeafMenuDialog::LeafMenuDialog(ButtonActionControl* control, LeafMenuCursor* cursor, LeafMenuButton* buttons, s32 first)
-    : m_pControl(control), m_pCursor(cursor), m_pButtons(buttons), m_First(first), m_Next(NULL), m_IsQuestion(false),
-      m_HasCursor(false)
+    : m_pControl(control), m_pCursor(cursor), m_pButtons(buttons), m_First(first), m_Next(NULL),
+      m_Pressed(BUTTON_NUM), m_IsQuestion(false), m_HasCursor(false)
 {
 }
 
@@ -25,10 +25,24 @@ void LeafMenuDialog::SetupButtons(::Layout* layout)
 
 void LeafMenuDialog::Open(const char* file, const Message& message, bool canUndo)
 {
-    m_IsQuestion = message.kind == Message::KIND_QUESTION;
     m_Next = message.next;
-    m_HasCursor = BsMenuMgr::s_pInstance->m_HandMode != 0;
     m_Message.Open(file, message, canUndo);
+    Begin(message.kind == Message::KIND_QUESTION);
+}
+
+void LeafMenuDialog::Open(const LeafMenuMessage::Page& page, u32 okInput)
+{
+    m_Next = NULL;
+    m_Message.Open(page);
+    GetButton(BUTTON_OK).SetInput(okInput);
+    Begin(page.okLabel == NULL);
+}
+
+void LeafMenuDialog::Begin(bool isQuestion)
+{
+    m_IsQuestion = isQuestion;
+    m_Pressed = BUTTON_NUM;
+    m_HasCursor = BsMenuMgr::s_pInstance->m_HandMode != 0;
     if (m_IsQuestion) {
         m_pCursor->BeginSideways();
     }
@@ -77,9 +91,22 @@ void LeafMenuDialog::Decide(s32 button)
     if (button == BUTTON_NO) {
         m_Next = NULL;
     }
+    m_Pressed = static_cast<Button>(button);
+    Close();
+}
+
+void LeafMenuDialog::Close()
+{
     m_IsQuestion = false;
     m_pCursor->SetEnabled(false);
     m_Message.Close();
+}
+
+LeafMenuDialog::Button LeafMenuDialog::TakePressed()
+{
+    const Button button = m_Pressed;
+    m_Pressed = BUTTON_NUM;
+    return button;
 }
 
 Message::Next LeafMenuDialog::TakeNext()

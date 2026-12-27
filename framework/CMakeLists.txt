@@ -2,11 +2,12 @@
 # and of the code of a project (README.md).
 cmake_minimum_required(VERSION 3.21)
 # the version of the framework (git tag v<version>). A project asks for the one it needs with leaf_require_framework.
-project(leaf-menu-framework VERSION 0.1.0 LANGUAGES CXX ASM)
+project(leaf-menu-framework VERSION 1.0.0 LANGUAGES C CXX ASM)
 set_property(GLOBAL PROPERTY LEAF_FRAMEWORK_VERSION ${PROJECT_VERSION})
 
 file(GLOB titles RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/config" CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/config/*")
 set(LEAF_TITLES "${titles}" CACHE STRING "Title IDs of the versions of the game to build for (folders in config)")
+set(LEAF_SIGNING_KEY "" CACHE FILEPATH "Private key (.pem) for the files of a release (leaf_add_menu with UPDATE_REPOSITORY)")
 option(LEAF_DIAGNOSE "Stop the game with a crash dump when a step of the mod fails (common/include/dDiagnose.h)" OFF)
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -34,7 +35,13 @@ target_include_directories(framework_common INTERFACE common/include)
 target_compile_definitions(framework_common INTERFACE $<$<BOOL:${LEAF_DIAGNOSE}>:LEAF_DIAGNOSE>)
 
 file(GLOB_RECURSE MODULE_SOURCES CONFIGURE_DEPENDS module/src/*.cpp)
-add_library(framework_objects OBJECT ${MODULE_SOURCES})
+# (BearSSL: the encryption of the updates; only a menu with updates gets it)
+file(GLOB BEARSSL_SOURCES CONFIGURE_DEPENDS bearssl/src/*.c)
+set_source_files_properties(${BEARSSL_SOURCES} PROPERTIES COMPILE_OPTIONS
+    "-Os;-ffunction-sections;-fdata-sections;-fshort-enums;-fshort-wchar;-fno-asynchronous-unwind-tables")
+add_library(framework_objects OBJECT ${MODULE_SOURCES} ${BEARSSL_SOURCES})
+target_include_directories(framework_objects SYSTEM PRIVATE bearssl/inc)
+target_include_directories(framework_objects PRIVATE $<$<COMPILE_LANGUAGE:C>:${CMAKE_CURRENT_SOURCE_DIR}/bearssl/src>)
 target_link_libraries(framework_objects PRIVATE leaf_api framework_common)
 target_include_directories(framework_objects PRIVATE module/include)
 

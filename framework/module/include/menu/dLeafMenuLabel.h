@@ -38,5 +38,13 @@ constexpr const char* LABEL_PAINT = "Paint";
 constexpr const char* LABEL_VERSION_NUMBER = "VersionNumber"; // (on the title screen)
 constexpr const char* LABEL_PLUGIN = "Plugin_Text";
 constexpr const char* LABEL_NOT_SAVED = "NotSaved_Text";
+constexpr const char* LABEL_UPDATE_FOUND = "UpdateFound_Text"; // (the updates of the project, on the title screen)
+constexpr const char* LABEL_UPDATE_NOTE = "UpdateNote";
+constexpr const char* LABEL_UPDATE_LOADING = "UpdateLoading_Text";
+constexpr const char* LABEL_UPDATE_DONE = "UpdateDone_Text";
+constexpr const char* LABEL_UPDATE_FAILED = "UpdateFailed_Text";
+constexpr const char* LABEL_LATER = "Later";
+constexpr const char* LABEL_INSTALL = "Install";
+constexpr const char* LABEL_PERCENT = "Percent";
 } // namespace menu
 } // namespace leaf

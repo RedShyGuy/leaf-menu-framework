@@ -16,6 +16,9 @@ void ReadText(script::IWord* word, const char* file, const char* label);
 // the layouts, and when that is full the text is just missing. So every text has only the room it needs.
 void SetupTextBox(script::RenderGarden* render, nw::lyt::TextBox* textBox);
 
+// (with the separators of the region, as the window of the Bells)
+void FormatNumber(script::IWord* word, s32 value);
+
 // letters of the font of the game that are pictures
 enum Symbol : char16
 {

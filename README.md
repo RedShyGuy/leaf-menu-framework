@@ -5,8 +5,6 @@ windows, fonts, sounds and keyboard, so it looks like a part of it.
 
 You write a list of entries and what they do. The framework does the rest, up to the finished .zip for the SD card.
 
-**Work in progress:** there is no release yet.
-
 ## What it can do
 
 | building block | the player sees |
@@ -26,6 +24,7 @@ You write a list of entries and what they do. The framework does the rest, up to
 - **All 8 versions of the game** in one .zip: America, Europe, Japan and Korea, each with update 1.5 and as *Welcome amiibo*
 - **The title screen shows** that the menu is there: its name and version, below left
 - **A message at the start** advises against another plugin (.3gx) that runs at the same time
+- **Updates itself**, if you want: the menu finds your new release on GitHub and installs it
 - **Works everywhere** the game lets you open a menu, also online
 - **Easy to install:** unpack the .zip to the SD card and turn on *Enable game patching* in Luma3DS
 
@@ -39,7 +38,7 @@ cmake --preset default
 cmake --build --preset default
 ```
 
-This makes the test menu, `build/default/leaf-testmenu-0.1.0.zip`. It has every building block once and changes nothing in the
+This makes the test menu, `build/default/leaf-testmenu-1.0.0.zip`. It has every building block once and changes nothing in the
 game. In the game, **SELECT** opens the menu, or the window with pictures again if everything was closed from there.
 
 If a menu does not start, build with the preset `diagnose` instead of `default`: the game then stops with a crash dump at the
@@ -55,7 +54,7 @@ Make a folder with these three files. (Or copy [testmenu](testmenu) and look at 
 cmake_minimum_required(VERSION 3.24)
 
 # the framework: from the folder beside this one, or else its release from GitHub
-set(LEAF_FRAMEWORK_VERSION 0.1.0)
+set(LEAF_FRAMEWORK_VERSION 1.0.0)
 set(LEAF_FRAMEWORK "${CMAKE_CURRENT_SOURCE_DIR}/../leaf-menu-framework")
 if(NOT EXISTS "${LEAF_FRAMEWORK}")
     include(FetchContent)
@@ -137,6 +136,33 @@ Everything an entry can do is explained in [dEntry.h](framework/api/include/leaf
 - Add new settings at the end of the structure. 0 should mean "as in the original game".
 - Only one menu can be on the SD card at a time.
 
+## Updates
+
+Your menu can look for a new release on GitHub when the title screen comes. It asks the player, downloads the files and restarts
+the game. The files are signed, so nobody but you can make an update for your menu.
+
+1. Make a key once, **outside of your repository**:
+
+   ```
+   openssl genrsa -out private.pem 2048
+   openssl rsa -in private.pem -pubout -out update_key.pem
+   ```
+
+   `update_key.pem` belongs to your project. Never give `private.pem` to anybody, and keep a copy of it: without it, the menus out
+   there take no update any more.
+2. Tell `leaf_add_menu` about it. The repository has to be public, and the version needs three numbers.
+
+   ```cmake
+   UPDATE_REPOSITORY you/my-menu
+   UPDATE_KEY config/update_key.pem
+   ```
+3. For a release, raise the version and build with `-DLEAF_SIGNING_KEY=<path of private.pem>`. This makes the folder `release` in the
+   build folder. Create a release with the tag `v<version>` on GitHub and add **all** files of the folder to it.
+
+[dUpdate.h](framework/api/include/leaf/dUpdate.h) has a switch for your menu that turns the search off. An update puts the new files
+in their place, but it does not delete files that your menu no longer has. The updates need about 36 KB of the 256 KB for the
+menu; without `UPDATE_REPOSITORY` they take nothing.
+
 ## Functions of the game
 
 To change something in the game, call its functions:
@@ -170,7 +196,8 @@ A wrong address crashes the game, so check each one. To build for one version on
 | `framework/game` | headers of the game, only what is needed |
 | `framework/config` | what differs between the versions of the game |
 | `framework/assets` | texts and windows of the menu |
-| `framework/tools` | two scripts the build uses: `module.py` for the code, `assets.py` for texts and windows |
+| `framework/bearssl` | the parts of [BearSSL](https://bearssl.org) for the updates (MIT license) |
+| `framework/tools` | scripts the build uses: `module.py` for the code, `assets.py` for texts and windows, `update.py` for updates |
 | `testmenu` | the test menu |
 
 No file of Nintendo is in this repository or in the .zip.

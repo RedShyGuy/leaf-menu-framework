@@ -12,6 +12,7 @@ struct MenuSettings
     // (0 is how it starts)
     u8 isInfoHidden;  // no texts about the entries on the upper screen
     u8 isPluginKnown; // the player has been told of the plugin that is loaded beside the menu
+    u8 isUpdateIgnored; // it does not look for updates
 };
 extern MenuSettings g_MenuSettings;
 

@@ -63,6 +63,21 @@ void LeafMenuMessage::Open(const char* file, const Message& message, bool canUnd
     }
 }
 
+void LeafMenuMessage::Open(const Page& page)
+{
+    m_Text.SetLineMax(page.lineMax);
+    m_Text.SetWord(page.text);
+    pane::SetVisible(*m_pLayout, "T_msg_undo", false);
+    m_pLayout->FindPane("T_msg")->SetTranslate(nn::math::VEC3(0.0f, page.textY, 0.0f));
+    if (page.okLabel != NULL) {
+        m_Ok.Set(MESSAGE_FILE, page.okLabel);
+    } else {
+        m_No.Set(MESSAGE_FILE, page.noLabel);
+        m_Yes.Set(MESSAGE_FILE, page.yesLabel, 0.0f, YES_WIDTH);
+    }
+    Show(page.kind);
+}
+
 void LeafMenuMessage::Show(Message::Kind kind)
 {
     for (s32 i = 0; i < Message::KIND_NUM; i++) {

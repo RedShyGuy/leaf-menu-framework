@@ -6,6 +6,7 @@
 #include "menu/dBsLeafMenuMgr.h"
 #include "menu/dBsLeafPainter.h"
 #include "menu/dBsLeafTitle.h"
+#include "menu/dBsLeafUpdate.h"
 #include "sead/seadHeap.h"
 
 namespace leaf {
@@ -39,6 +40,8 @@ const ProcessClass s_Classes[] = {
      {&Process::Create<menu::BsLeafPainter>, &Process::Destroy}},
     {{PROC_BS_LEAF_TITLE, "BsLeafTitle", 0x1001, 0x1001},
      {&Process::Create<menu::BsLeafTitle>, &Process::Destroy}},
+    {{PROC_BS_LEAF_UPDATE, "BsLeafUpdate", 0x1001, 0x1001},
+     {&Process::Create<menu::BsLeafUpdate>, &Process::Destroy}},
 };
 const s32 CLASS_NUM = sizeof(s_Classes) / sizeof(s_Classes[0]);
 static_assert(CLASS_NUM == PROC_LEAF_END - PROC_LEAF_BEGIN, "a process class without a table entry");

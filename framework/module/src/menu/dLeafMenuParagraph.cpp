@@ -13,8 +13,6 @@ namespace menu {
 namespace {
 // (wider than every line: the game breaks a line that is wider than its text box, also inside a word)
 const f32 BOX_WIDTH = 1000.0f;
-// what is read of a text that is too long
-const u32 READ_LENGTH = 401;
 // between lines with rubies
 const f32 RUBY_LINE_SPACE = 6.0f;
 // the most words with a ruby
@@ -116,15 +114,20 @@ void LeafMenuParagraph::Setup(nw::lyt::TextBox* textBox, nw::lyt::TextBox* rubyB
 
 void LeafMenuParagraph::Set(const char* file, const char* label)
 {
-    nw::lyt::TextBox* textBox = m_pText;
     script::WordFix<READ_LENGTH> word;
     ReadTextWithRuby(&word, file, label);
+    SetWord(&word);
+}
+
+void LeafMenuParagraph::SetWord(script::IWord* word)
+{
+    nw::lyt::TextBox* textBox = m_pText;
     textBox->SetFontSize(m_FontSize);
     // the lines as they are written
     s32 lineNum = 0;
     f32 width = 1.0f;
     bool hasRuby = false;
-    const char16* begin = word.m_Buffer;
+    const char16* begin = word->GetWord();
     for (const char16* c = begin;; c = tag::Next(c)) {
         hasRuby |= tag::IsTag(c);
         if (*c != '\n' && *c != 0) {
@@ -143,16 +146,16 @@ void LeafMenuParagraph::Set(const char* file, const char* label)
     f32 scale = width > m_Width ? m_Width / width : 1.0f;
     const f32 scaleMin = GetFitScaleMin(m_FontSize);
     const bool isFitting =
-        scale >= scaleMin && lineNum <= lineMax && static_cast<u32>(tag::GetLength(word.m_Buffer)) <= m_Main.m_Len;
+        scale >= scaleMin && lineNum <= lineMax && static_cast<u32>(tag::GetLength(word->GetWord())) <= m_Main.m_Len;
     if (!isFitting) {
         scale = scaleMin;
     }
     textBox->SetFontSize(nw::lyt::Size(m_FontSize.width * scale, m_FontSize.height));
     if (isFitting) {
-        SetText(&word);
+        SetText(word);
     } else {
         char16 text[LENGTH];
-        const s32 length = Break(word.m_Buffer, lineMax, text);
+        const s32 length = Break(word->GetWord(), lineMax, text);
         const script::WordCPtr broken(text, length + 1);
         SetText(&broken);
     }

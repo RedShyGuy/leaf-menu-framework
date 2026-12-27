@@ -128,5 +128,61 @@
         "de": "Speichern ging nicht. Beim\nBeenden des Spiels ist alles\nweg. Ist die SD-Karte voll\noder gesperrt?",
         "ja": "セーブ できませんでした。\nSDカードの あきと ロックを\nたしかめてください。",
         "ko": "저장하지 못했습니다.\n게임을 끄면 사라집니다.\nSD 카드가 가득 찼거나\n잠겨 있지 않나요?"
-    }
+    },
+    "UpdateFound_Text": {
+        "en": "@ is here!\nDo you want to get\nthe update now?",
+        "es": "¡Ya está aquí @!\n¿Quieres descargar\nla actualización ahora?",
+        "fr": "La mise à jour @\nest disponible !\nVeux-tu l'installer ?",
+        "it": "È uscito @!\nVuoi scaricare subito\nl'aggiornamento?",
+        "de": "@ ist da!\nMöchtest du das Update\njetzt laden?",
+        "ja": "@ が でました！\nいま ダウンロード しますか？",
+        "ko": "@ 업데이트가 나왔습니다!\n지금 받을까요?"
+    },
+    "UpdateNote": {
+        "en": "The game will restart after that.",
+        "es": "Después se reiniciará el juego.",
+        "fr": "Le jeu redémarrera ensuite.",
+        "it": "Poi il gioco si riavvierà.",
+        "de": "Danach startet das Spiel neu.",
+        "ja": "そのあと ゲームを さいきどうします。",
+        "ko": "받은 뒤 게임이 다시 시작됩니다."
+    },
+    "UpdateLoading_Text": {
+        "en": "Getting the update.\nPlease do not turn off\nthe console.",
+        "es": "Descargando la actualización.\nNo apagues la consola,\npor favor.",
+        "fr": "Téléchargement en cours.\nN'éteins pas la console,\ns'il te plaît.",
+        "it": "Scarico l'aggiornamento.\nNon spegnere la console,\nper favore.",
+        "de": "Das Update wird geladen.\nBitte schalte die Konsole\nnicht aus.",
+        "ja": "ダウンロードしています。\nでんげんを きらないで ください。",
+        "ko": "업데이트를 받는 중입니다.\n본체의 전원을 끄지 마세요."
+    },
+    "UpdateDone_Text": {
+        "en": "The update is ready!\nThe game will restart now.",
+        "es": "¡Actualización lista!\nEl juego se reiniciará ahora.",
+        "fr": "La mise à jour est prête !\nLe jeu va redémarrer.",
+        "it": "L'aggiornamento è pronto!\nOra il gioco si riavvierà.",
+        "de": "Das Update ist fertig!\nDas Spiel startet jetzt neu.",
+        "ja": "アップデートが おわりました！\nゲームを さいきどうします。",
+        "ko": "업데이트가 끝났습니다!\n게임을 다시 시작합니다."
+    },
+    "UpdateFailed_Text": {
+        "en": "The update did not work.\nYour menu has not changed.\nPlease try again later.",
+        "es": "No se pudo actualizar.\nTu menú no ha cambiado.\nInténtalo más tarde.",
+        "fr": "La mise à jour a échoué.\nTon menu n'a pas changé.\nRéessaie plus tard.",
+        "it": "Aggiornamento non riuscito.\nIl tuo menu non è cambiato.\nRiprova più tardi.",
+        "de": "Das Update hat nicht geklappt.\nDein Menü ist unverändert.\nVersuch es später noch einmal.",
+        "ja": "アップデート できませんでした。\nメニューは まえのままです。\nあとで もういちど ためしてください。",
+        "ko": "업데이트하지 못했습니다.\n메뉴는 그대로입니다.\n나중에 다시 시도해 주세요."
+    },
+    "Later": {"en": "Later", "es": "Más tarde", "fr": "Plus tard", "it": "Più tardi", "de": "Später", "ja": "あとで", "ko": "나중에"},
+    "Install": {
+        "en": "Get it",
+        "es": "Descargar",
+        "fr": "Installer",
+        "it": "Scarica",
+        "de": "Laden",
+        "ja": "ダウンロード",
+        "ko": "받기"
+    },
+    "Percent": {"en": "@%", "es": "@ %", "fr": "@ %", "it": "@%", "de": "@ %", "ja": "@%", "ko": "@%"}
 }

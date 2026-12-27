@@ -1,0 +1,19 @@
+{
+    "size": [320, 240],
+    "font": "Garden_msg_size16",
+    "pill": {"cap": "im_cmn_crl64_00", "fill": "im_cmn_base_00"},
+    "materials": {},
+    "panes": [
+        {"include": "message"},
+        {"name": "N_extra", "children": [
+            {"name": "N_progress", "pos": [0, -30], "children": [
+                {"type": "pill", "name": "N_bar", "size": [204, 20], "color": "C8A05F"},
+                {"name": "N_fill", "children": [
+                    {"type": "pill", "name": "N_barfill", "size": [198, 14], "gradient": ["6AEADB", "00C8C3"]}
+                ]},
+                {"type": "text", "name": "T_percent", "size": [200, 22], "align": "center", "font_size": [15, 20], "color": "5A1E00"}
+            ]},
+            {"type": "text", "name": "T_note", "pos": [0, -29], "size": [256, 26], "align": "center", "font_size": [16.8, 22.4], "color": "5A1E00"}
+        ]}
+    ]
+}

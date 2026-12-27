@@ -15,12 +15,25 @@ namespace menu {
 class LeafMenuMessage
 {
 public:
+    // a message of the framework itself, with the labels of MESSAGE_FILE
+    struct Page
+    {
+        Message::Kind kind;        // (only the look)
+        script::IWord* text;       // (with its rubies; it is changed)
+        f32 textY;
+        s32 lineMax;
+        const char* okLabel; // NULL: noLabel and yesLabel
+        const char* noLabel;
+        const char* yesLabel;
+    };
+
     LeafMenuMessage();
 
     // layout: the board (the bubble is over everything on it)
     void Setup(::Layout* layout);
     // a message or a question; file: that of the labels, canUndo: false: a line says that it cannot be undone
     void Open(const char* file, const Message& message, bool canUndo);
+    void Open(const Page& page);
     void Close();
     // call it in every frame from Open on, until it is away
     void Update();

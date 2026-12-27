@@ -4,7 +4,7 @@
 function(leaf_require_framework version)
     get_property(found GLOBAL PROPERTY LEAF_FRAMEWORK_VERSION)
     if(NOT version MATCHES "^([0-9]+)\\.([0-9]+)(\\.[0-9]+)?$")
-        message(FATAL_ERROR "leaf_require_framework(${version}): a version like 0.1.0 is needed")
+        message(FATAL_ERROR "leaf_require_framework(${version}): a version like 1.0.0 is needed")
     endif()
     if(CMAKE_MATCH_1 EQUAL 0)
         math(EXPR next "${CMAKE_MATCH_2} + 1")
@@ -25,12 +25,15 @@ endfunction()
 #     MESSAGES <.json ...>      the texts, made into Script/Str/<file name>.umsbt; @VERSION@ in them is the version
 #     [CONFIG <folder>]         <title>/symbols.txt in it: the addresses of the functions of the game that only the project
 #                               uses, for every version of the game; <title>/hooks.json: its hooks and changes of code.bin
+#     [UPDATE_REPOSITORY <owner/name>  the menu looks for a newer release there (GitHub) and can install it
+#      UPDATE_KEY <.pem>]              the public key of the releases; the private one is LEAF_SIGNING_KEY
 # )
 # Makes ModuleLeafMenu.cro of the framework and the sources for every version of the game (LEAF_TITLES), and
-# <name>-<version>.zip with all of them for the SD card in the build folder.
+# <name>-<version>.zip with all of them for the SD card in the build folder. With LEAF_SIGNING_KEY it also makes the folder
+# "release" with everything that belongs to a release on GitHub: the .zip and the signed files the menu downloads.
 # There is one module on the SD card, so only one menu can be installed at a time.
 function(leaf_add_menu name)
-    cmake_parse_arguments(PARSE_ARGV 1 ARG "" "VERSION;CONFIG" "SOURCES;INCLUDES;MESSAGES")
+    cmake_parse_arguments(PARSE_ARGV 1 ARG "" "VERSION;CONFIG;UPDATE_REPOSITORY;UPDATE_KEY" "SOURCES;INCLUDES;MESSAGES")
     if(ARG_UNPARSED_ARGUMENTS OR NOT ARG_VERSION OR NOT ARG_SOURCES OR NOT ARG_MESSAGES)
         message(FATAL_ERROR "leaf_add_menu(${name}): see framework/cmake/LeafMenu.cmake")
     endif()
@@ -45,6 +48,24 @@ function(leaf_add_menu name)
     if(ARG_CONFIG)
         get_filename_component(project_config "${ARG_CONFIG}" ABSOLUTE)
     endif()
+
+    # --- where the menu looks for updates
+    if(ARG_UPDATE_REPOSITORY AND NOT ARG_UPDATE_KEY)
+        message(FATAL_ERROR "leaf_add_menu(${name}): UPDATE_REPOSITORY needs UPDATE_KEY (README.md)")
+    endif()
+    set(update_options)
+    set(update_key)
+    if(ARG_UPDATE_REPOSITORY)
+        get_filename_component(update_key "${ARG_UPDATE_KEY}" ABSOLUTE)
+        set(update_options --repository "${ARG_UPDATE_REPOSITORY}" --key "${update_key}")
+    endif()
+    set(update_source "${CMAKE_CURRENT_BINARY_DIR}/${name}_update.cpp")
+    add_custom_command(OUTPUT "${update_source}"
+        COMMAND "${Python3_EXECUTABLE}" "${tools}/update.py" source --project-version "${ARG_VERSION}" ${update_options}
+                --output "${update_source}"
+        DEPENDS ${update_key} "${tools}/update.py" VERBATIM)
+    set_source_files_properties("${update_source}" PROPERTIES INCLUDE_DIRECTORIES "${framework}/module/include")
+    target_sources(${name}_objects PRIVATE "${update_source}")
 
     # --- the layouts: the same for every version too
     set(layout_folder "${CMAKE_CURRENT_BINARY_DIR}/layouts/${name}")
@@ -76,8 +97,35 @@ function(leaf_add_menu name)
         COMMAND "${CMAKE_COMMAND}" -E tar cf "${zip}" --format=zip luma
         WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/sd/${name}"
         DEPENDS ${files} VERBATIM)
-    add_custom_target(${name} ALL DEPENDS "${zip}")
+    set(outputs "${zip}")
+    if(ARG_UPDATE_REPOSITORY AND LEAF_SIGNING_KEY)
+        leaf_add_release()
+    endif()
+    add_custom_target(${name} ALL DEPENDS ${outputs})
 endfunction()
+
+# The files of a release on GitHub, in the folder "release", added to "outputs". Only a part of leaf_add_menu, with its
+# variables.
+macro(leaf_add_release)
+    set(release "${CMAKE_BINARY_DIR}/release")
+    file(MAKE_DIRECTORY "${release}")
+    set(output "${release}/${name}-${ARG_VERSION}${suffix}.zip")
+    add_custom_command(OUTPUT "${output}"
+        COMMAND "${CMAKE_COMMAND}" -E copy "${zip}" "${output}" DEPENDS "${zip}" VERBATIM)
+    list(APPEND outputs "${output}")
+    foreach(title IN LISTS LEAF_TITLES)
+        set(title_files ${files})
+        list(FILTER title_files INCLUDE REGEX "/luma/titles/${title}/")
+        # (the menu asks for this name: ReadPack in dUpdate.cpp)
+        set(output "${release}/update-${title}.bin")
+        add_custom_command(OUTPUT "${output}"
+            COMMAND "${Python3_EXECUTABLE}" "${tools}/update.py" pack --project-version "${ARG_VERSION}" --key "${update_key}"
+                    --signing-key "${LEAF_SIGNING_KEY}" --folder "${CMAKE_BINARY_DIR}/sd/${name}/luma/titles/${title}"
+                    --output "${output}" ${title_files}
+            DEPENDS ${title_files} "${update_key}" "${LEAF_SIGNING_KEY}" "${tools}/update.py" VERBATIM)
+        list(APPEND outputs "${output}")
+    endforeach()
+endmacro()
 
 # One version of the game (title): its files in luma/titles/<title>, added to "files". Only a part of leaf_add_menu, with its
 # variables.

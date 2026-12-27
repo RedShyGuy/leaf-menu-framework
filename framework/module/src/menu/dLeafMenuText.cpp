@@ -31,14 +31,14 @@ f32 CalcFitScale(const nw::lyt::TextBox* textBox, const script::IWord& word)
     return width > textBox->m_Size.width ? textBox->m_Size.width / width : 1.0f;
 }
 
-// (with the separators of the region, as the window of the Bells)
+} // namespace
+
 void FormatNumber(script::IWord* word, s32 value)
 {
     script::NumberFormat format;
     format.Format(word, value, NUMBER_WIDTH, script::NumberFormat::PAD_BY_REGION,
                   script::NumberFormat::SEPARATOR_BY_REGION);
 }
-} // namespace
 
 bool IsRubyRegion()
 {

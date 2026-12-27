@@ -29,13 +29,20 @@ public:
 
     // a message or a question (LeafMenuMessage::Open)
     void Open(const char* file, const Message& message, bool canUndo);
+    // The same for a message of the framework itself; TakePressed tells the button. okInput: the keys of the OK button
+    void Open(const LeafMenuMessage::Page& page, u32 okInput);
+    // it goes away without a button
+    void Close();
     // every frame while it is open; true: it is away, and the owner turns its own buttons on again
     bool Update();
     // the function that comes next, after OK or yes (NULL: none), only once
     Message::Next TakeNext();
+    // the button that was pressed last (BUTTON_NUM: none), only once
+    Button TakePressed();
 
 private:
     LeafMenuButton& GetButton(Button button) { return m_pButtons[m_First + button]; }
+    void Begin(bool isQuestion);
     void Decide(s32 button);
 
     ButtonActionControl* m_pControl;
@@ -44,6 +51,7 @@ private:
     s32 m_First;
     LeafMenuMessage m_Message;
     Message::Next m_Next;
+    Button m_Pressed;
     bool m_IsQuestion;
     bool m_HasCursor; // it was opened with the A button
 };

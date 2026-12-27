@@ -31,7 +31,9 @@ const u32 CMD_CACHE_SIZE = 0x4000;
 // the version of the game, in opng_titl_00.bclyt: the text and the picture around it
 const char* const VERSION_PANE = "T_ver_00";
 const char* const VERSION_PICTURE = "P_ver";
-const u8 ALPHA_FULL = 0xFF;
+// "Press A", in the same layout: hidden until the title screen waits, then it grows from nothing and pulses a little
+const char* const WAIT_PANE = "T_tex_00";
+const f32 WAIT_SCALE_MIN = 0.9f;
 
 // USA WA sets the text of its version, but then hides it when it makes the title screen (its text is wrong too: "Ver. 1.0",
 // version.json corrects it)
@@ -51,11 +53,22 @@ void ShowVersion(ssys::ma::lyt::Layout* layout)
         layout->Animate();
     }
 }
+
+// (0: it or a pane above it is hidden)
+u8 GetShownAlpha(const nw::lyt::Pane* text)
+{
+    for (const nw::lyt::Pane* pane = text; pane != NULL; pane = pane->m_pParent) {
+        if ((pane->m_Flag & nw::lyt::Pane::FLAG_VISIBLE) == 0) {
+            return 0;
+        }
+    }
+    return text->m_GlbAlpha;
+}
 } // namespace
 
 BsLeafTitle* BsLeafTitle::s_pInstance = NULL;
 
-BsLeafTitle::BsLeafTitle() : m_Alpha(0), m_IsReady(false)
+BsLeafTitle::BsLeafTitle() : m_Alpha(0), m_IsReady(false), m_IsWaiting(false)
 {
     s_pInstance = this;
 }
@@ -114,6 +127,7 @@ oml::framework::Result BsLeafTitle::Calc()
 
 oml::framework::Result BsLeafTitle::Draw()
 {
+    m_IsWaiting = IsWaiting();
     if (!m_IsReady) {
         return oml::framework::RESULT_SUCCESS;
     }
@@ -141,26 +155,36 @@ void BsLeafTitle::SetName()
     m_Name.SetLongWord(&name);
 }
 
-u8 BsLeafTitle::GetVersionAlpha()
+nw::lyt::Pane* BsLeafTitle::FindText(const char* name, ::ssys::ma::lyt::Layout** layout)
 {
     // (the title screen has just put its layouts there)
     const ssys::st::ListNode* node = ssys::ma::lyt::LayoutMgr::Get()->m_DrawListB.m_pFirst;
     for (; node != NULL; node = node->m_pNext) {
-        ::ssys::ma::lyt::Layout* layout =
-            const_cast<ssys::ma::lyt::Layout*>(static_cast<const ssys::ma::lyt::Layout*>(node));
-        const nw::lyt::Pane* version = layout->FindPane(VERSION_PANE);
-        if (version == NULL) {
-            continue;
+        *layout = const_cast<ssys::ma::lyt::Layout*>(static_cast<const ssys::ma::lyt::Layout*>(node));
+        nw::lyt::Pane* pane = (*layout)->FindPane(name);
+        if (pane != NULL) {
+            return pane;
         }
-        ShowVersion(layout);
-        for (const nw::lyt::Pane* pane = version; pane != NULL; pane = pane->m_pParent) {
-            if ((pane->m_Flag & nw::lyt::Pane::FLAG_VISIBLE) == 0) {
-                return 0;
-            }
-        }
-        return version->m_GlbAlpha;
     }
-    return 0;
+    return NULL;
+}
+
+u8 BsLeafTitle::GetVersionAlpha()
+{
+    ::ssys::ma::lyt::Layout* layout;
+    const nw::lyt::Pane* version = FindText(VERSION_PANE, &layout);
+    if (version == NULL) {
+        return 0;
+    }
+    ShowVersion(layout);
+    return GetShownAlpha(version);
+}
+
+bool BsLeafTitle::IsWaiting()
+{
+    ::ssys::ma::lyt::Layout* layout;
+    const nw::lyt::Pane* text = FindText(WAIT_PANE, &layout);
+    return text != NULL && GetShownAlpha(text) == ALPHA_FULL && text->m_Scale.x >= WAIT_SCALE_MIN;
 }
 
 void BsLeafTitle::WarnOfPlugin()

@@ -13,6 +13,7 @@
 #include "menu/dBsLeafMenu.h"
 #include "menu/dBsLeafPainter.h"
 #include "menu/dBsLeafTitle.h"
+#include "menu/dBsLeafUpdate.h"
 #include "menu/dLeafMenuEntry.h"
 #include "menu/dLeafMenuInput.h"
 #include "menu/dLeafMenuKeyboard.h"
@@ -23,6 +24,7 @@
 #include "settings/dSettings.h"
 #include "ssys/ma/dAllocator.h"
 #include "ssys/ma/lyt/lyt_Api.h"
+#include "update/dUpdate.h"
 
 namespace leaf {
 namespace menu {
@@ -144,6 +146,10 @@ void BsLeafMenuMgr::UpdateIdle()
     }
     if (m_IsReady) {
         BsLeafTitle::Update();
+        if (update::GetState() == update::STATE_FOUND && BsLeafTitle::IsShown() && BsLeafUpdate::s_pInstance == NULL &&
+            !game::IsStageEnding() && !CreateWindow(game::PROC_BS_LEAF_UPDATE)) {
+            update::Decline();
+        }
     }
     if (!IsOpenTrig()) {
         return;
@@ -273,11 +279,18 @@ oml::framework::Result BsLeafMenuMgr::Initialize()
     return oml::framework::RESULT_SUCCESS;
 }
 
+oml::framework::Result BsLeafMenuMgr::Finalize()
+{
+    update::End();
+    return oml::framework::RESULT_SUCCESS;
+}
+
 oml::framework::Result BsLeafMenuMgr::Calc()
 {
     if (GetPlugin().onFrame != NULL) {
         GetPlugin().onFrame();
     }
+    update::Update();
     entry::UpdateFolder(GetPlugin().root);
     entry::UpdateFolder(GetPlugin().protection);
     // (kept: the next place may be there before the end of the menu is seen)
