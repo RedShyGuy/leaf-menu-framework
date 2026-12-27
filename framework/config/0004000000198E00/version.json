@@ -10,6 +10,7 @@
         {"address": "0x0011CA98", "original": "0x031B8000", "value": "0x03178000", "comment": "the heap in the device memory: 0x40000 less"},
         {"address": "0x0011CC50", "original": "0x031B8000", "value": "0x03178000", "comment": "nninitStartUp: the size of the device memory, 0x40000 less"},
         {"address": "0x0011CBD8", "original": "0xE240096E", "value": "0xE240095E", "comment": "nninitStartUp, New 3DS: sub r0, r0, #0x178000, the normal memory gets the 0x40000"},
-        {"address": "0x0011CC00", "original": "0xE240096E", "value": "0xE240095E", "comment": "nninitStartUp, Old 3DS: the same"}
+        {"address": "0x0011CC00", "original": "0xE240096E", "value": "0xE240095E", "comment": "nninitStartUp, Old 3DS: the same"},
+        {"address": "0x00881AFC", "original": "0x00000030", "value": "0x00000035", "comment": "the title screen: \"Ver. 1.0\" becomes \"Ver. 1.5\" as in all other versions"}
     ]
 }

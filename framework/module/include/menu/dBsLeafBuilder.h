@@ -11,8 +11,8 @@
 namespace leaf {
 namespace menu {
 // The window for building with the things of a catalog (CatalogBuilder): the square puts things there, takes them away or copies
-// them. The picture of the thing opens the catalog to pick another one. The thing, the size and the place stay for the next
-// window. Replacing is off again when everything was closed.
+// them. The picture of the thing opens the catalog to pick another one. The thing and the size stay for the next window. Replacing
+// is off again when everything was closed.
 class BsLeafBuilder : public BsLeafSquare
 {
 public:

@@ -2,6 +2,7 @@
 
 #include "Bs/dBsMenuMgr.h"
 #include "dRomFile.h"
+#include "menu/dBsLeafCatalog.h"
 #include "menu/dLeafMenuEntry.h"
 #include "menu/dLeafMenuLabel.h"
 #include "nw/lyt/lyt_Pane.h"
@@ -64,7 +65,7 @@ bool BsLeafBuilder::UpdatePictures()
 
 void BsLeafBuilder::BeginPlace()
 {
-    GetBuilder().begin();
+    GetBuilder().begin(BsLeafCatalog::IsPicking());
 }
 
 void BsLeafBuilder::EndPlace()

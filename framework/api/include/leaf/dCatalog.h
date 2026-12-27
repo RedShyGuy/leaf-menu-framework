@@ -81,8 +81,9 @@ struct CatalogBuilder
 
     // why building does not work here (NULL: it works)
     Message (*check)();
-    // the window opens and closes (end: also when the place ends)
-    void (*begin)();
+    // the window opens and closes (end: also when the place ends). isBack: the player only picked another thing in the catalog
+    // and goes on building, so the square should still be where it was
+    void (*begin)(bool isBack);
     void (*end)();
     // in every frame while the window is open: shows the square. size: its units in both directions (1, 3 or 5), item: what
     // would be put there, isReplacing: the player wants to replace what is there

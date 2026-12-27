@@ -28,9 +28,29 @@ const char* const LAYOUT_NAME = "leaf_title.bclyt";
 const char* const TEXTURE_ARCHIVES[game::LayoutFile::TEXTURE_ARCHIVE_MAX] = {};
 // the memory of the drawing commands
 const u32 CMD_CACHE_SIZE = 0x4000;
-// the version of the game, in opng_titl_00.bclyt
+// the version of the game, in opng_titl_00.bclyt: the text and the picture around it
 const char* const VERSION_PANE = "T_ver_00";
+const char* const VERSION_PICTURE = "P_ver";
 const u8 ALPHA_FULL = 0xFF;
+
+// USA WA sets the text of its version, but then hides it when it makes the title screen (its text is wrong too: "Ver. 1.0",
+// version.json corrects it)
+void ShowVersion(ssys::ma::lyt::Layout* layout)
+{
+    const char* const names[] = {VERSION_PICTURE, VERSION_PANE};
+    bool isChanged = false;
+    for (u32 i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
+        nw::lyt::Pane* pane = layout->FindPane(names[i]);
+        if (pane != NULL && (pane->m_Flag & nw::lyt::Pane::FLAG_VISIBLE) == 0) {
+            pane->m_Flag |= nw::lyt::Pane::FLAG_VISIBLE;
+            isChanged = true;
+        }
+    }
+    if (isChanged) {
+        // (the matrices and the alpha of hidden panes are not calculated)
+        layout->Animate();
+    }
+}
 } // namespace
 
 BsLeafTitle* BsLeafTitle::s_pInstance = NULL;
@@ -132,6 +152,7 @@ u8 BsLeafTitle::GetVersionAlpha()
         if (version == NULL) {
             continue;
         }
+        ShowVersion(layout);
         for (const nw::lyt::Pane* pane = version; pane != NULL; pane = pane->m_pParent) {
             if ((pane->m_Flag & nw::lyt::Pane::FLAG_VISIBLE) == 0) {
                 return 0;

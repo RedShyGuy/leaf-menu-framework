@@ -9,7 +9,7 @@
 namespace leaf {
 namespace menu {
 // The window for painting the ground of a place (Painter): the square paints with the value that is on, or takes that of the
-// ground. The value, the size and the place stay for the next window.
+// ground. The value and the size stay for the next window.
 class BsLeafPainter : public BsLeafSquare
 {
 public:
