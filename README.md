@@ -157,3 +157,5 @@ A wrong address crashes the game, so check each one. To build for one version on
 | `testmenu` | the test menu |
 
 No file of Nintendo is in this repository or in the .zip.
+
+*Developed with AI **assistance**. Designed, thoroughly reviewed and tested by me.*
