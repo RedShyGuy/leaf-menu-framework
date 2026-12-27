@@ -1,7 +1,9 @@
 # The framework: the loader in code.bin, the module with the menu, and the function leaf_add_menu that makes a mod of it
 # and of the code of a project (README.md).
 cmake_minimum_required(VERSION 3.21)
+# the version of the framework (git tag v<version>). A project asks for the one it needs with leaf_require_framework.
 project(leaf-menu-framework VERSION 0.1.0 LANGUAGES CXX ASM)
+set_property(GLOBAL PROPERTY LEAF_FRAMEWORK_VERSION ${PROJECT_VERSION})
 
 file(GLOB titles RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/config" CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/config/*")
 set(LEAF_TITLES "${titles}" CACHE STRING "Title IDs of the versions of the game to build for (folders in config)")

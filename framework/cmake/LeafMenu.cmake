@@ -1,3 +1,23 @@
+# leaf_require_framework(<version>)
+# Stops when this framework does not fit to a project that was made with the given version: it has to be the same or a newer
+# one with the same first number (below 1.0: with the same first two numbers), because the next one may change the interface.
+function(leaf_require_framework version)
+    get_property(found GLOBAL PROPERTY LEAF_FRAMEWORK_VERSION)
+    if(NOT version MATCHES "^([0-9]+)\\.([0-9]+)(\\.[0-9]+)?$")
+        message(FATAL_ERROR "leaf_require_framework(${version}): a version like 0.1.0 is needed")
+    endif()
+    if(CMAKE_MATCH_1 EQUAL 0)
+        math(EXPR next "${CMAKE_MATCH_2} + 1")
+        set(next "0.${next}")
+    else()
+        math(EXPR next "${CMAKE_MATCH_1} + 1")
+    endif()
+    if(found VERSION_LESS version OR NOT found VERSION_LESS next)
+        get_filename_component(folder "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../.." ABSOLUTE)
+        message(FATAL_ERROR "${CMAKE_PROJECT_NAME} needs leaf-menu-framework ${version} (below ${next}), but ${folder} has ${found}")
+    endif()
+endfunction()
+
 # leaf_add_menu(<name>
 #     VERSION <version>
 #     SOURCES <.cpp ...>        one of them defines leaf::GetPlugin (leaf/dPlugin.h)

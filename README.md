@@ -31,7 +31,7 @@ You write a list of entries and what they do. The framework does the rest, up to
 
 ## Build
 
-You need [devkitARM](https://devkitpro.org), [CMake](https://cmake.org) 3.21 or newer, [Ninja](https://ninja-build.org) and
+You need [devkitARM](https://devkitpro.org), [CMake](https://cmake.org) 3.24 or newer, [Ninja](https://ninja-build.org) and
 [Python](https://www.python.org) 3. No file of the game is needed.
 
 ```
@@ -52,12 +52,23 @@ Make a folder with these three files. (Or copy [testmenu](testmenu) and look at 
 `CMakeLists.txt`
 
 ```cmake
-cmake_minimum_required(VERSION 3.21)
-set(LEAF "path/to/leaf-menu-framework/framework")
-set(CMAKE_TOOLCHAIN_FILE "${LEAF}/cmake/toolchains/devkitarm.cmake")
+cmake_minimum_required(VERSION 3.24)
+
+# the framework: from the folder beside this one, or else its release from GitHub
+set(LEAF_FRAMEWORK_VERSION 0.1.0)
+set(LEAF_FRAMEWORK "${CMAKE_CURRENT_SOURCE_DIR}/../leaf-menu-framework")
+if(NOT EXISTS "${LEAF_FRAMEWORK}")
+    include(FetchContent)
+    FetchContent_Declare(leaf_framework SOURCE_SUBDIR none
+        URL "https://github.com/RedShyGuy/leaf-menu-framework/archive/refs/tags/v${LEAF_FRAMEWORK_VERSION}.zip")
+    FetchContent_MakeAvailable(leaf_framework)
+    set(LEAF_FRAMEWORK "${leaf_framework_SOURCE_DIR}")
+endif()
+set(CMAKE_TOOLCHAIN_FILE "${LEAF_FRAMEWORK}/framework/cmake/toolchains/devkitarm.cmake")
 project(my-menu VERSION 1.0.0 LANGUAGES CXX ASM)
 
-add_subdirectory("${LEAF}" framework)
+add_subdirectory("${LEAF_FRAMEWORK}/framework" framework)
+leaf_require_framework(${LEAF_FRAMEWORK_VERSION})
 leaf_add_menu(my-menu
     VERSION ${PROJECT_VERSION}
     SOURCES src/dMyMenu.cpp
@@ -108,6 +119,12 @@ const leaf::Plugin& leaf::GetPlugin() { return PLUGIN; }
 ```
 
 Then build it: `cmake -S . -B build -G Ninja` and `cmake --build build`. The result is `build/my-menu-1.0.0.zip`.
+
+You do not have to download the framework yourself: CMake gets the release you name in `LEAF_FRAMEWORK_VERSION`. If the
+repository lies beside your project, that folder is used instead, and `leaf_require_framework` checks that its version fits.
+
+Versions: the last number goes up for fixes, the middle one for new features. Below 1.0 the middle one can also mean that a menu
+has to be adapted, from 1.0 on only the first one does.
 
 Everything an entry can do is explained in [dEntry.h](framework/api/include/leaf/dEntry.h),
 [dCatalog.h](framework/api/include/leaf/dCatalog.h), [dPainter.h](framework/api/include/leaf/dPainter.h) and [dPlugin.h](framework/api/include/leaf/dPlugin.h).
