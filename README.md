@@ -5,8 +5,6 @@ windows, fonts, sounds and keyboard, so it looks like a part of it.
 
 You write a list of entries and what they do. The framework does the rest, up to the finished .zip for the SD card.
 
-**Work in progress:** there is no release yet.
-
 ## What it can do
 
 | building block | the player sees |
