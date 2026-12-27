@@ -258,6 +258,27 @@
         "ja": "SDカードに かけないときの\nおしらせを [出|だ]します。\nなにも こわれません。",
         "ko": "SD 카드에 저장하지 못할\n때의 알림을 보여 줍니다.\n고장 나지 않습니다."
     },
+    "Chain": {"en": "Steps", "es": "Pasos", "fr": "Étapes", "it": "Passaggi", "de": "Schritte", "ja": "つづき", "ko": "단계"},
+    "Chain_Verb": {"en": "Try It", "es": "Probar", "fr": "Essayer", "it": "Prova", "de": "Testen", "ja": "ためす", "ko": "해 보기"},
+    "Chain_Help": {
+        "en": "A question, a list and a\ntalk with Isabelle. Then the\nmenu closes, and Changes\ncounts one more.",
+        "es": "Una pregunta, una lista y\nuna charla con Canela. Luego\nel menú se cierra y sube la\ncuenta de cambios.",
+        "fr": "Une question, une liste et\nMarie qui parle. Puis le menu\nse ferme et un changement\nde plus est compté.",
+        "it": "Una domanda, una lista e\nFuffi che parla. Poi il menu\nsi chiude e conta un\ncambiamento in più.",
+        "de": "Eine Frage, eine Liste und\nein Gespräch mit Melinda.\nDanach schließt sich das Menü\nund zählt eine Änderung.",
+        "ja": "しつもん、リスト、しずえの\nはなしの あと、メニューが\nとじて、へんこうの かずが\nひとつ ふえます。",
+        "ko": "질문, 목록, 여울의 이야기가\n이어집니다. 그다음 메뉴가\n닫히고 변경 횟수가\n하나 늘어납니다."
+    },
+    "Chain_Ask": {
+        "en": "This is a question. Go on\nwith the list?",
+        "es": "Esto es una pregunta.\n¿Seguir con la lista?",
+        "fr": "Voici une question.\nContinuer avec la liste ?",
+        "it": "Questa è una domanda.\nContinuare con la lista?",
+        "de": "Das ist eine Frage.\nWeiter mit der Liste?",
+        "ja": "これは しつもんです。\nリストに すすみますか？",
+        "ko": "질문입니다.\n목록으로 넘어갈까요?"
+    },
+    "Chain_Pick": {"en": "Pick a Fruit", "es": "Elegir fruta", "fr": "Choisir", "it": "Scegli", "de": "Obst wählen", "ja": "えらぶ", "ko": "고르기"},
     "CountFrames": {"en": "Count", "es": "Contar", "fr": "Compter", "it": "Conta", "de": "Zählen", "ja": "かぞえる", "ko": "세기"},
     "CountFrames_Help": {
         "en": "While this is on, the line\nbelow counts up, also with a\nclosed menu.",
@@ -306,6 +327,50 @@
         "ja": "[上|うえ]の 2つの [数|かず]を\n0に もどします。",
         "ko": "위의 두 숫자를\n0으로 되돌립니다."
     },
+    "Catalog": {"en": "Pictures", "es": "Imágenes", "fr": "Images", "it": "Immagini", "de": "Bilder", "ja": "え", "ko": "그림"},
+    "Catalog_Help": {
+        "en": "Things as pictures, in\ngroups and with a search.",
+        "es": "Cosas en imágenes, con\ngrupos y una búsqueda.",
+        "fr": "Des choses en images, avec\ndes groupes et une recherche.",
+        "it": "Cose in immagini, con\ngruppi e una ricerca.",
+        "de": "Dinge als Bilder, in Gruppen\nund mit einer Suche.",
+        "ja": "えで えらべます。\nグループと けんさくが\nあります。",
+        "ko": "그림으로 고릅니다.\n그룹과 검색이 있습니다."
+    },
+    "Catalog_Fruits": {"en": "Fruits", "es": "Frutas", "fr": "Fruits", "it": "Frutti", "de": "Früchte", "ja": "くだもの", "ko": "과일"},
+    "Catalog_Colors": {"en": "Colors", "es": "Colores", "fr": "Couleurs", "it": "Colori", "de": "Farben", "ja": "いろ", "ko": "색"},
+    "Catalog_Color": {"en": "A drawn color", "es": "Un color dibujado", "fr": "Une couleur dessinée", "it": "Un colore disegnato", "de": "Eine gemalte Farbe", "ja": "かいた いろ", "ko": "그린 색"},
+    "Catalog_Done": {
+        "en": "You picked a fruit!",
+        "es": "¡Has elegido una fruta!",
+        "fr": "Tu as choisi un fruit !",
+        "it": "Hai scelto un frutto!",
+        "de": "Du hast eine Frucht gewählt!",
+        "ja": "くだものを えらびました！",
+        "ko": "과일을 골랐습니다!"
+    },
+    "Painter": {"en": "Painting", "es": "Pintar", "fr": "Peinture", "it": "Pittura", "de": "Malen", "ja": "ぬりえ", "ko": "칠하기"},
+    "Painter_Help": {
+        "en": "A window that paints units\nwith a square. Here it only\npaints in its memory.",
+        "es": "Una ventana para pintar con\nun cuadrado. Aquí solo pinta\nen su memoria.",
+        "fr": "Une fenêtre pour peindre avec\nun carré. Ici, elle ne peint\nque dans sa mémoire.",
+        "it": "Una finestra per dipingere\ncon un quadrato. Qui dipinge\nsolo nella sua memoria.",
+        "de": "Ein Fenster zum Malen mit\neinem Quadrat. Hier malt es\nnur in seinem Speicher.",
+        "ja": "しかくで ぬる まどです。\nここでは メモリーに\nぬるだけです。",
+        "ko": "네모로 칠하는 창입니다.\n여기서는 메모리에만\n칠합니다."
+    },
+    "Painter_Nothing": {"en": "Nothing", "es": "Nada", "fr": "Rien", "it": "Niente", "de": "Nichts", "ja": "なし", "ko": "없음"},
+    "Painter_All": {"en": "Everything", "es": "Todo", "fr": "Tout", "it": "Tutto", "de": "Alles", "ja": "ぜんぶ", "ko": "전부"},
+    "Painter_All_Ask": {
+        "en": "Everything gets the\nselected value.",
+        "es": "Todo tendrá el valor\nelegido.",
+        "fr": "Tout aura la valeur\nchoisie.",
+        "it": "Tutto avrà il valore\nscelto.",
+        "de": "Alles bekommt den\ngewählten Wert.",
+        "ja": "ぜんぶ えらんだ\nものに なります。",
+        "ko": "전부 선택한 값으로\n바뀝니다."
+    },
+    "Painter_All_Yes": {"en": "Paint", "es": "Pintar", "fr": "Peindre", "it": "Dipingi", "de": "Malen", "ja": "ぬる", "ko": "칠하기"},
     "List": {"en": "Long List", "es": "Lista larga", "fr": "Longue liste", "it": "Lista lunga", "de": "Lange Liste", "ja": "ながいリスト", "ko": "긴 목록"},
     "List_Help": {
         "en": "12 lines, to try scrolling.",

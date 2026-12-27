@@ -1,7 +1,12 @@
 #include "menu/dLeafMenuEntry.h"
 
 #include "dDiagnose.h"
+#include "leaf/dPlugin.h"
+#include "menu/dLeafMenuSearch.h"
+#include "menu/dLeafMenuTag.h"
+#include "menu/dLeafMenuText.h"
 #include "script/dWordCPtr.h"
+#include "script/dWordFix.h"
 #include "script/dWordPtr.h"
 #include "settings/dSettings.h"
 
@@ -54,19 +59,23 @@ s32 GetValue(const Entry& entry)
 s32 GetChoice(const Entry& entry)
 {
     const s32 value = GetValue(entry);
-    return value >= 0 && value <= entry.max ? value : 0;
+    return value == CHOICE_NONE || (value >= 0 && value <= entry.max) ? value : 0;
 }
 
-void SetValue(const Entry& entry, s32 value)
+Message SetValue(const Entry& entry, s32 value)
 {
+    Message message = NULL;
     if (entry.flag != NULL) {
         *entry.flag = value;
     } else if (entry.number != NULL) {
         *entry.number = value;
     } else if (entry.set != NULL) {
         entry.set(value);
+    } else if (entry.setWithMessage != NULL) {
+        message = entry.setWithMessage(value);
     }
     Changed(entry);
+    return message;
 }
 
 void GetText(const Entry& entry, script::IWord* text)
@@ -91,9 +100,57 @@ void SetText(const Entry& entry, const script::IWord& text)
 
 Message Press(const Entry& entry)
 {
-    const Message message = entry.press != NULL ? entry.press() : NULL;
+    return Call(entry.press);
+}
+
+Message Call(Message::Next next)
+{
+    const Message message = next != NULL ? next() : NULL;
     SaveSettings();
     return message;
+}
+
+bool IsAllOn(const Entry& folder)
+{
+    for (s32 i = 0; i < folder.entryNum; i++) {
+        const Entry& entry = folder.entries[i];
+        if (entry.kind == Entry::KIND_SWITCH && GetValue(entry) == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+const Entry* FindDrawings(const Entry& folder)
+{
+    for (s32 i = 0; i < folder.entryNum; i++) {
+        const Entry& entry = folder.entries[i];
+        if (entry.kind == Entry::KIND_CATALOG && entry.catalog->draw != NULL) {
+            return &entry;
+        }
+        const Entry* found = entry.kind == Entry::KIND_FOLDER ? FindDrawings(entry) : NULL;
+        if (found != NULL) {
+            return found;
+        }
+    }
+    return NULL;
+}
+
+void ReadCatalogName(script::IWord* name, const Catalog& catalog, u16 item)
+{
+    name->Clear();
+    const CatalogName text = catalog.getName(item, name);
+    if (text.label != NULL) {
+        ReadText(name, GetPlugin().messageFile, text.label);
+    } else {
+        tag::Remove(name->GetWord());
+    }
+    if (text.ending != NULL) {
+        script::WordFix<CATALOG_NAME_LENGTH> ending;
+        ReadText(&ending, GetPlugin().messageFile, text.ending);
+        name->Append(ending);
+    }
+    Capitalize(name->GetWord());
 }
 
 void UpdateFolder(const Entry& folder)

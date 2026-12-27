@@ -10,6 +10,8 @@ namespace {
 // The graphics chip copies the textures with the next frames that are drawn (2 would do, the fast game speed can calculate
 // twice for each).
 const s32 COPY_FRAMES = 8;
+// the memory area of nngx for a texture that is not copied (ArcResourceAccessorVRAM)
+const u32 AREA_IN_PLACE = 0x02010000;
 
 void RegistFont(ssys::ma::lyt::ArcResAccReader* reader, font::FontID kind)
 {
@@ -74,6 +76,14 @@ bool LayoutFile::FreeTextureArchives()
     return true;
 }
 
+nw::lyt::TextureInfo LayoutFile::GetOwnTexture(const char* name)
+{
+    u32 size = 0;
+    ssys::ma::lyt::ArcResourceAccessorVRAM& accessor = m_Reader.m_ArcResourceAccessor;
+    const void* data = accessor.GetResource(nw::lyt::RESOURCE_TYPE_TEXTURE, name, &size);
+    return data != NULL ? accessor.LoadTextureImage(data, size, AREA_IN_PLACE) : nw::lyt::TextureInfo();
+}
+
 void* LayoutFile::GetResource(u32 resType, const char* name, u32* pSize)
 {
     return m_Reader.m_ArcResourceAccessor.GetResource(resType, name, pSize);
@@ -94,6 +104,11 @@ nw::lyt::TextureInfo LayoutFile::GetTexture(const char* name)
         if (accessor.GetResource(nw::lyt::RESOURCE_TYPE_TEXTURE, name, NULL) != NULL) {
             return accessor.GetTexture(name);
         }
+    }
+    // (an archive of the game has its textures itself)
+    ssys::ma::lyt::ArcResourceAccessorVRAM& accessor = m_Reader.m_ArcResourceAccessor;
+    if (accessor.GetResource(nw::lyt::RESOURCE_TYPE_TEXTURE, name, NULL) != NULL) {
+        return accessor.GetTexture(name);
     }
     return nw::lyt::TextureInfo();
 }

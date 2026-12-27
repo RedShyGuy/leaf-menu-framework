@@ -1,0 +1,18 @@
+{
+    "materials": {
+        "arrow": {"texture": "im_cmn_arrow32_00", "black": "0A8C9600", "white": "FFFFFFFF"},
+        "button_shadow": {"texture": "my_cbn_btn", "black": "00303F00", "white": "00303FFF"},
+        "value_normal": {"texture": "my_cbn_btn", "black": "00C8C300", "white": "EBFFFFFF"},
+        "value_changed": {"texture": "my_cbn_btn", "black": "F0820000", "white": "FFF5D2FF"}
+    },
+    "panes": [
+        {"name": "N_back", "pos": [-96, -103], "children": [
+            {"type": "picture", "name": "P_back_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [128, 32]},
+            {"type": "picture", "name": "P_back", "material": "value_normal", "size": [128, 32]},
+            {"type": "picture", "name": "P_back_sel", "material": "value_changed", "size": [128, 32], "alpha": 0},
+            {"type": "picture", "name": "P_back_arr", "material": "arrow", "pos": [-34, 0], "scale": [-1, 1], "size": [20, 20]},
+            {"type": "text", "name": "T_back", "size": [104, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
+            {"type": "bounding", "name": "B_back", "size": [120, 34]}
+        ]}
+    ]
+}

@@ -1,12 +1,17 @@
-/* The place of the patch (the memory PATCH) comes from config/<title>/version.json, by framework/tools/module.py. */
+/* The places of the patch (the memories PATCH and PATCH_DATA) come from config/<title>/version.json, by framework/tools/module.py. */
 SECTIONS
 {
     .patch :
     {
         KEEP(*(.text.LeafMenuLoader))
-        *(.text .text.* .rodata .rodata.*)
+        *(.text .text.*)
         . = ALIGN(4);
     } > PATCH
+    .patch_data :
+    {
+        *(.rodata .rodata.*)
+        . = ALIGN(4);
+    } > PATCH_DATA
     .forbidden :
     {
         *(.data .data.* .bss .bss.* COMMON .init_array*)

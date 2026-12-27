@@ -3,11 +3,6 @@
     "font": "Garden_msg_size16",
     "pill": {"cap": "im_cmn_crl64_00", "fill": "im_cmn_base_00"},
     "materials": {
-        "sky": {"texture": "tc_plt_bg", "black": "14970800", "white": "6BB81EFF", "wrap": ["repeat", "repeat"], "scale": [20, 1]},
-        "hill_back": {"texture": "ny_plt_grs", "white": "F2FF00FF", "wrap": ["repeat", "repeat"], "translate": [0, 0.2]},
-        "hill_front": {"texture": "ny_plt_grs", "black": "FFFFFF00", "wrap": ["repeat", "repeat"], "scale": [1, 0.8]},
-        "tag": {"texture": "my_cmn_base_00", "black": "E1B90F00", "white": "FFFABEFF", "wrap": ["mirror", "clamp"], "translate": [0.5, 0], "scale": [2, 1]},
-        "tag_shadow": {"texture": "my_cmn_base_00", "black": "00001E00", "white": "00001EFF", "wrap": ["mirror", "clamp"], "translate": [0.5, 0], "scale": [2, 1]},
         "arrow": {"texture": "im_cmn_arrow32_00", "black": "0A8C9600", "white": "FFFFFFFF"},
         "arrow_white": {"texture": "im_cmn_arrow32_00", "black": "FFFFFF00", "white": "FFFFFFFF"},
         "icon_leaf": {"texture": "ny_pct_leaf", "black": "FFFFFF00"},
@@ -15,18 +10,11 @@
         "value_changed": {"texture": "my_cbn_btn", "black": "F0820000", "white": "FFF5D2FF"},
         "button_shadow": {"texture": "my_cbn_btn", "black": "00303F00", "white": "00303FFF"},
         "pen": {"texture": "ny_pct_pen", "black": "FFFFFF00", "white": "FFFFFFFF"},
-        "flat": {"texture": "im_cmn_base_00", "black": "FFFFFF00", "white": "FFFFFFFF"},
-        "msg_info": {"texture": "my_cmn_ballon_XXL", "black": "6AEADB00", "white": "6AEADBFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
-        "msg_warning": {"texture": "my_cmn_ballon_XXL", "black": "FFC81E00", "white": "FFC81EFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
-        "msg_error": {"texture": "my_cmn_ballon_XXL", "black": "E6463C00", "white": "E6463CFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
-        "msg_paper": {"texture": "my_cmn_ballon_XXL", "black": "F3E0A200", "white": "F3E0A2FF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
-        "msg_light": {"texture": "my_cmn_ballon_XXL", "black": "FFFFFF00", "white": "FFFFFFFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]}
+        "flat": {"texture": "im_cmn_base_00", "black": "FFFFFF00", "white": "FFFFFFFF"}
     },
     "panes": [
         {"name": "N_all", "children": [
-            {"type": "picture", "name": "P_sky", "material": "sky", "size": [320, 240]},
-            {"type": "picture", "name": "P_hill_back", "material": "hill_back", "alpha": 75, "scale": [-1, 1], "size": [320, 240], "uv": [0, 0, 2, 2]},
-            {"type": "picture", "name": "P_hill_front", "material": "hill_front", "alpha": 150, "size": [320, 240], "uv": [0, 0, 2.5, 2], "gradient": ["70E650C6", "5DDA4673"]},
+            {"include": "background"},
 
             {"type": "text", "name": "T_version", "pos": [130, 108], "size": [52, 18], "align": "center", "font_size": [11.25, 15], "color": "0A320F"},
 
@@ -46,11 +34,7 @@
                     {"type": "picture", "name": "P_mark_00", "material": "icon_leaf", "alpha": 90, "pos": [120, -50], "size": [60, 60]},
                     {"type": "picture", "name": "P_mark_01", "material": "icon_leaf", "alpha": 90, "pos": [-108, 44], "scale": [-1, 1], "size": [56, 56]}
                 ]},
-                {"name": "N_title", "pos": [0, 101], "children": [
-                    {"type": "picture", "name": "P_tag_sh", "material": "tag_shadow", "alpha": 80, "pos": [1, -3], "size": [196, 34]},
-                    {"type": "picture", "name": "P_tag", "material": "tag", "size": [196, 34]},
-                    {"type": "text", "name": "T_title", "size": [164, 24], "align": "center", "font_size": [16.2, 21.6], "color": "5A1E00"}
-                ]},
+                {"include": "title"},
 
                 {"name": "N_list", "children": [
                     {"name": "N_holes", "children": [
@@ -125,14 +109,6 @@
                     {"type": "text", "name": "T_max_over", "base": "right", "pos": [133, 0], "size": [104, 22], "align": "right", "font_size": [13.2, 17.6], "color": "C82800"}
                 ]},
 
-                {"name": "N_ok", "pos": [96, -103], "children": [
-                    {"type": "picture", "name": "P_ok_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [128, 32]},
-                    {"type": "picture", "name": "P_ok", "material": "value_normal", "size": [128, 32]},
-                    {"type": "picture", "name": "P_ok_sel", "material": "value_changed", "size": [128, 32], "alpha": 0},
-                    {"type": "text", "name": "T_ok", "size": [104, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
-                    {"type": "bounding", "name": "B_ok", "size": [120, 34]}
-                ]},
-
                 {"name": "N_info", "pos": [124, -103], "children": [
                     {"type": "picture", "name": "P_info_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [68, 32]},
                     {"type": "picture", "name": "P_info", "material": "value_normal", "size": [68, 32]},
@@ -156,61 +132,51 @@
                     {"type": "bounding", "name": "B_info", "size": [72, 36]}
                 ]},
 
-                {"name": "N_back", "pos": [-96, -103], "children": [
-                    {"type": "picture", "name": "P_back_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [128, 32]},
-                    {"type": "picture", "name": "P_back", "material": "value_normal", "size": [128, 32]},
-                    {"type": "picture", "name": "P_back_sel", "material": "value_changed", "size": [128, 32], "alpha": 0},
-                    {"type": "picture", "name": "P_back_arr", "material": "arrow", "pos": [-34, 0], "scale": [-1, 1], "size": [20, 20]},
-                    {"type": "text", "name": "T_back", "size": [104, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
-                    {"type": "bounding", "name": "B_back", "size": [120, 34]}
-                ]}
+                {"name": "N_shield", "pos": [52, -103], "children": [
+                    {"type": "picture", "name": "P_shield_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [68, 32]},
+                    {"type": "picture", "name": "P_shield", "material": "value_normal", "size": [68, 32]},
+                    {"type": "picture", "name": "P_shield_sel", "material": "value_changed", "size": [68, 32], "alpha": 0},
+                    {"name": "N_safe", "children": [
+                        {"type": "panel", "name": "N_safee_top", "pos": [0, 7.0], "size": [24, 8], "radius": 3, "parts": "T", "color": "1EA5A5"},
+                        {"type": "picture", "name": "P_safee_m", "material": "flat", "pos": [0, 5.5], "size": [24, 5], "color": "1EA5A5"},
+                        {"type": "picture", "name": "P_safee_l", "material": "$cap", "pos": [-6.0, -4.5], "size": [12.0, 15], "uv": [0, 0.5, 0.333, 0.971], "gradient": ["1EA5A5", "148C91"]},
+                        {"type": "picture", "name": "P_safee_r", "material": "$cap", "pos": [6.0, -4.5], "size": [12.0, 15], "uv": [0.667, 0.5, 1, 0.971], "gradient": ["1EA5A5", "148C91"]},
+                        {"type": "panel", "name": "N_safeb_top", "pos": [0, 5.75], "size": [19, 5.5], "radius": 3, "parts": "T", "color": "FFFFFF"},
+                        {"type": "picture", "name": "P_safeb_m", "material": "flat", "pos": [0, 4.25], "size": [19, 2.5], "color": "FFFFFF"},
+                        {"type": "picture", "name": "P_safeb_l", "material": "$cap", "pos": [-4.75, -3.0], "size": [9.5, 12], "uv": [0, 0.5, 0.328, 0.969], "gradient": ["FFFFFF", "FFF3D0"]},
+                        {"type": "picture", "name": "P_safeb_r", "material": "$cap", "pos": [4.75, -3.0], "size": [9.5, 12], "uv": [0.672, 0.5, 1, 0.969], "gradient": ["FFFFFF", "FFF3D0"]},
+                        {"type": "picture", "name": "P_safe_c0", "material": "flat", "pos": [-3, -1.5], "size": [6, 2.6], "rotate": -45, "color": "148C91"},
+                        {"type": "picture", "name": "P_safe_c1", "material": "flat", "pos": [1.6, 0.2], "size": [10, 2.6], "rotate": 50, "color": "148C91"}
+                    ]},
+                    {"name": "N_warn", "children": [
+                        {"type": "panel", "name": "N_warne_top", "pos": [0, 7.0], "size": [24, 8], "radius": 3, "parts": "T", "color": "F0821E"},
+                        {"type": "picture", "name": "P_warne_m", "material": "flat", "pos": [0, 5.5], "size": [24, 5], "color": "F0821E"},
+                        {"type": "picture", "name": "P_warne_l", "material": "$cap", "pos": [-6.0, -4.5], "size": [12.0, 15], "uv": [0, 0.5, 0.333, 0.971], "gradient": ["F0821E", "D25F0A"]},
+                        {"type": "picture", "name": "P_warne_r", "material": "$cap", "pos": [6.0, -4.5], "size": [12.0, 15], "uv": [0.667, 0.5, 1, 0.971], "gradient": ["F0821E", "D25F0A"]},
+                        {"type": "panel", "name": "N_warnb_top", "pos": [0, 5.75], "size": [19, 5.5], "radius": 3, "parts": "T", "color": "FFF0A0"},
+                        {"type": "picture", "name": "P_warnb_m", "material": "flat", "pos": [0, 4.25], "size": [19, 2.5], "color": "FFF0A0"},
+                        {"type": "picture", "name": "P_warnb_l", "material": "$cap", "pos": [-4.75, -3.0], "size": [9.5, 12], "uv": [0, 0.5, 0.328, 0.969], "gradient": ["FFF0A0", "FFD74B"]},
+                        {"type": "picture", "name": "P_warnb_r", "material": "$cap", "pos": [4.75, -3.0], "size": [9.5, 12], "uv": [0.672, 0.5, 1, 0.969], "gradient": ["FFF0A0", "FFD74B"]},
+                        {"type": "picture", "name": "P_warn_c0", "material": "flat", "pos": [0, 2], "size": [3, 7], "rotate": 0, "color": "C8460A"},
+                        {"type": "picture", "name": "P_warn_c1", "material": "flat", "pos": [0, -4.5], "size": [3, 3], "rotate": 0, "color": "C8460A"}
+                    ]},
+                    {"type": "bounding", "name": "B_shield", "size": [72, 36]}
+                ]},
+
+                {"type": "picture", "name": "P_talk_black", "material": "flat", "size": [320, 240], "color": "140000", "alpha": 150},
+
+                {"name": "N_ok", "pos": [96, -103], "children": [
+                    {"type": "picture", "name": "P_ok_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [128, 32]},
+                    {"type": "picture", "name": "P_ok", "material": "value_normal", "size": [128, 32]},
+                    {"type": "picture", "name": "P_ok_sel", "material": "value_changed", "size": [128, 32], "alpha": 0},
+                    {"type": "text", "name": "T_ok", "size": [104, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
+                    {"type": "bounding", "name": "B_ok", "size": [120, 34]}
+                ]},
+
+                {"include": "back"}
             ]}
         ]},
 
-        {"name": "N_msg", "children": [
-            {"type": "picture", "name": "P_msg_black", "material": "flat", "size": [320, 240], "color": "140000", "alpha": 150},
-            {"name": "N_msg_win", "children": [
-                {"type": "picture", "name": "P_msg_info", "material": "msg_info", "size": [312, 224]},
-                {"type": "picture", "name": "P_msg_warning", "material": "msg_warning", "size": [312, 224]},
-                {"type": "picture", "name": "P_msg_error", "material": "msg_error", "size": [312, 224]},
-                {"type": "picture", "name": "P_msg_paper", "material": "msg_paper", "size": [288, 214]},
-                {"type": "picture", "name": "P_msg_light", "material": "msg_light", "size": [288, 214], "gradient": ["FFFFFFC8", "FFFFFF00"]},
-                {"name": "N_sign_warning", "pos": [0, 82], "children": [
-                    {"type": "pill", "name": "N_siw", "size": [26, 26], "color": "FFC81E"},
-                    {"type": "picture", "name": "P_siw_bar", "material": "flat", "pos": [0, 3], "size": [4, 11], "color": "5A1E00"},
-                    {"type": "picture", "name": "P_siw_dot", "material": "flat", "pos": [0, -7], "size": [4, 4], "color": "5A1E00"}
-                ]},
-                {"name": "N_sign_error", "pos": [0, 82], "children": [
-                    {"type": "pill", "name": "N_sie", "size": [26, 26], "color": "D2322D"},
-                    {"type": "picture", "name": "P_sie_bar", "material": "flat", "pos": [0, 3], "size": [4, 11], "color": "FFFFFF"},
-                    {"type": "picture", "name": "P_sie_dot", "material": "flat", "pos": [0, -7], "size": [4, 4], "color": "FFFFFF"}
-                ]},
-                {"type": "text", "name": "T_msg", "pos": [0, 11], "size": [256, 124], "align": "center", "font_size": [18, 24], "color": "5A1E00", "children": [
-                    {"type": "text", "name": "R_msg", "pos": [0, 13], "size": [256, 124], "align": "center", "font": "Garden_ruby", "font_size": [7, 7], "char_space": 1, "line_space": 23, "color": "5A1E00"}
-                ]},
-                {"type": "text", "name": "T_msg_undo", "pos": [0, -29], "size": [256, 26], "align": "center", "font_size": [16.8, 22.4], "color": "BE3200"},
-                {"name": "N_msgok", "pos": [0, -73], "children": [
-                    {"type": "picture", "name": "P_msgok_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [128, 32]},
-                    {"type": "picture", "name": "P_msgok", "material": "value_normal", "size": [128, 32]},
-                    {"type": "picture", "name": "P_msgok_sel", "material": "value_changed", "size": [128, 32], "alpha": 0},
-                    {"type": "text", "name": "T_msgok", "size": [104, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
-                    {"type": "bounding", "name": "B_msgok", "size": [120, 34]}
-                ]},
-                {"name": "N_msgno", "pos": [-60, -62], "children": [
-                    {"type": "picture", "name": "P_msgno_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [112, 32]},
-                    {"type": "picture", "name": "P_msgno", "material": "value_normal", "size": [112, 32]},
-                    {"type": "picture", "name": "P_msgno_sel", "material": "value_changed", "size": [112, 32], "alpha": 0},
-                    {"type": "text", "name": "T_msgno", "size": [96, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
-                    {"type": "bounding", "name": "B_msgno", "size": [118, 34]}
-                ]},
-                {"name": "N_msgyes", "pos": [60, -62], "children": [
-                    {"type": "picture", "name": "P_msgyes_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [112, 32]},
-                    {"type": "picture", "name": "P_msgyes", "material": "value_normal", "size": [112, 32]},
-                    {"type": "picture", "name": "P_msgyes_sel", "material": "value_changed", "size": [112, 32], "alpha": 0},
-                    {"type": "text", "name": "T_msgyes", "size": [96, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
-                    {"type": "bounding", "name": "B_msgyes", "size": [118, 34]}
-                ]}
-            ]}
-        ]}
+        {"include": "message"}
     ]
 }

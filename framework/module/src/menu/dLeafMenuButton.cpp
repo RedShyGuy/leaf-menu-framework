@@ -40,6 +40,11 @@ void LeafMenuButton::SetShown(bool isShown)
     SetEnabled(isShown);
 }
 
+bool LeafMenuButton::IsShown() const
+{
+    return (m_pRoot->m_Flag & nw::lyt::Pane::FLAG_VISIBLE) != 0;
+}
+
 void LeafMenuButton::SetEnabled(bool isEnabled)
 {
     if (isEnabled) {

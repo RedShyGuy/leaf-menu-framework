@@ -16,6 +16,7 @@ public:
     void Setup(ssys::ma::lyt::Layout* layout, const char* hitPane, const char* root, const char* highlight, s32 index,
                u32 input, SeID okSound);
     void SetShown(bool isShown);
+    bool IsShown() const;
     // it can be used; the panes stay visible
     void SetEnabled(bool isEnabled);
     // without the bounce, e.g. when the line shows another entry
@@ -26,6 +27,8 @@ public:
     // It acts at once and bounces meanwhile. (The control takes no input while a button bounces, so a cursor key right
     // after the A button would get lost.)
     void SetImmediate(bool isImmediate) { m_IsImmediate = isImmediate; }
+    // the keys that press it from everywhere (BsMenuMgr::INPUT_...)
+    void SetInput(u32 input) { m_Input = input; }
     // It keeps its size while it is touched or under the cursor. (For the lines: the selected one is yellow, also when
     // another button is touched.)
     void SetFixedSize() { m_IsGrowing = false; }

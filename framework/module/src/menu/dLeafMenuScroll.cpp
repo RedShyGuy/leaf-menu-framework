@@ -9,16 +9,14 @@
 namespace leaf {
 namespace menu {
 namespace {
-// The length of the bar. The game has three (scrl_bar_kind.bclan), the small one is too short for the board and the next
-// one too long; the parts have the same distances as there.
-const f32 HALF_LENGTH = 61.0f;
-const f32 ARROW_Y = HALF_LENGTH + 13.0f;
-const f32 THUMB_Y = HALF_LENGTH - 8.0f;
+// The game has bars of three lengths (scrl_bar_kind.bclan), none fits a board; the parts have the same distances as there.
+const f32 ARROW_DISTANCE = 13.0f;
+const f32 THUMB_DISTANCE = 8.0f;
 // (the texture of a half is repeated: its height)
 const f32 TEXTURE_HEIGHT = 16.0f;
 } // namespace
 
-void LeafMenuScroll::Setup(nw::lyt::Pane* parent, f32 rowSpace)
+void LeafMenuScroll::Setup(nw::lyt::Pane* parent, f32 rowSpace, f32 halfLength)
 {
     // (the bar counts a line more than are shown: the lists of the game have one that comes into view. It starts with
     // enough lines to scroll, because it calculates the size of its thumb only then.)
@@ -26,7 +24,7 @@ void LeafMenuScroll::Setup(nw::lyt::Pane* parent, f32 rowSpace)
         SCROLL_BAR_SIZE_SMALL, rowSpace, m_RowNum + 1, m_RowNum + 1, 0, NULL, NULL,
     };
     m_Bar.Initialize(desc);
-    SetLength();
+    SetLength(halfLength);
     m_Bar.m_IsPadEnabled = false;
     // (else the circle pad would bring the hand cursor)
     m_Bar.m_Control.m_Flags2 = ButtonActionControl::ENABLE_TOUCH;
@@ -34,23 +32,23 @@ void LeafMenuScroll::Setup(nw::lyt::Pane* parent, f32 rowSpace)
     m_IsReady = true;
 }
 
-void LeafMenuScroll::SetLength()
+void LeafMenuScroll::SetLength(f32 halfLength)
 {
     ::Layout& layout = m_Bar.m_Layout;
     const char* const halves[] = {"P_barT_00", "P_barB_00"};
     for (const char* half : halves) {
         nw::lyt::Pane* pane = layout.FindPane(half);
-        pane->m_Size.height = HALF_LENGTH;
+        pane->m_Size.height = halfLength;
         nw::lyt::TexSRT* srt = pane->GetMaterial(0)->GetTexSRTAry();
-        srt->scale.y = HALF_LENGTH / TEXTURE_HEIGHT;
+        srt->scale.y = halfLength / TEXTURE_HEIGHT;
         srt->translate.y = (srt->scale.y - 1.0f) * 0.5f;
     }
-    layout.FindPane("B_bar_00")->m_Size.height = 2.0f * HALF_LENGTH;
-    layout.FindPane("N_triT_00")->SetTranslate(nn::math::VEC3(0.0f, ARROW_Y, 0.0f));
-    layout.FindPane("N_triB_00")->SetTranslate(nn::math::VEC3(0.0f, -ARROW_Y, 0.0f));
+    layout.FindPane("B_bar_00")->m_Size.height = 2.0f * halfLength;
+    layout.FindPane("N_triT_00")->SetTranslate(nn::math::VEC3(0.0f, halfLength + ARROW_DISTANCE, 0.0f));
+    layout.FindPane("N_triB_00")->SetTranslate(nn::math::VEC3(0.0f, -halfLength - ARROW_DISTANCE, 0.0f));
     // (SetItemNum calculates the thumb with these)
-    m_Bar.m_BarTop = THUMB_Y;
-    m_Bar.m_BarBottom = -THUMB_Y;
+    m_Bar.m_BarTop = halfLength - THUMB_DISTANCE;
+    m_Bar.m_BarBottom = -m_Bar.m_BarTop;
 }
 
 void LeafMenuScroll::Finalize()

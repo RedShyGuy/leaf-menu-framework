@@ -85,7 +85,6 @@ void LeafMenuRow::Setup(::Layout* layout, s32 index)
     m_Name.Setup(layout->FindTextBox(name.getCString()));
     name.format("T_val_%02d", index);
     m_Button.Setup(layout->FindTextBox(name.getCString()));
-    m_Button.Set(MESSAGE_FILE, LABEL_START);
     name.format("T_sw_%02d", index);
     m_Switch.Setup(layout->FindTextBox(name.getCString()));
     name.format("T_edit_%02d", index);
@@ -157,7 +156,7 @@ void LeafMenuRow::ShowControl(Entry::Kind kind)
     const bool isChoice = kind == Entry::KIND_CHOICE;
     const bool isInput = kind == Entry::KIND_NUMBER || kind == Entry::KIND_TEXT;
     SetVisible("N_switch_%02d", kind == Entry::KIND_SWITCH);
-    SetVisible("N_val_%02d", kind == Entry::KIND_BUTTON);
+    SetVisible("N_val_%02d", kind == Entry::KIND_BUTTON || kind == Entry::KIND_CATALOG || kind == Entry::KIND_PAINTER);
     SetVisible("N_edit_%02d", isInput || isChoice);
     SetVisible("P_editpen_%02d", isInput);
     SetVisible("T_edit_%02d", isInput);
@@ -191,9 +190,13 @@ f32 LeafMenuRow::SetupValue(const Entry& entry)
     switch (entry.kind) {
     case Entry::KIND_SWITCH:
         return SetupSwitch(entry);
-    case Entry::KIND_CHOICE:
-        m_Choice.Set(GetPlugin().messageFile, entry.valueLabels[entry::GetChoice(entry)], CHOICE_TEXT_X, CHOICE_TEXT_WIDTH);
+    case Entry::KIND_CHOICE: {
+        const s32 value = entry::GetChoice(entry);
+        // (without a value: no text)
+        m_Choice.Set(GetPlugin().messageFile, value != CHOICE_NONE ? entry.valueLabels[value] : "", CHOICE_TEXT_X,
+                     CHOICE_TEXT_WIDTH);
         return INPUT_RIGHT + m_Choice.GetWidth();
+    }
     case Entry::KIND_NUMBER:
         m_Input.SetNumber(entry::GetValue(entry));
         return INPUT_RIGHT + m_Input.GetWidth();
@@ -204,6 +207,15 @@ f32 LeafMenuRow::SetupValue(const Entry& entry)
         return INPUT_RIGHT + m_Input.GetWidth();
     }
     case Entry::KIND_BUTTON:
+        if (entry.verbLabel != NULL) {
+            m_Button.Set(GetPlugin().messageFile, entry.verbLabel);
+        } else {
+            m_Button.Set(MESSAGE_FILE, LABEL_START);
+        }
+        return BUTTON_RIGHT + BUTTON_WIDTH;
+    case Entry::KIND_CATALOG:
+    case Entry::KIND_PAINTER:
+        m_Button.Set(MESSAGE_FILE, LABEL_OPEN);
         return BUTTON_RIGHT + BUTTON_WIDTH;
     case Entry::KIND_FOLDER:
         break;

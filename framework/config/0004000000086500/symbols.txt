@@ -44,6 +44,7 @@
 0034B908 _ZN2nn2ro6Module11GetSizeInfoEPNS0_8SizeInfoEPKv # nn::ro::Module::GetSizeInfo(nn::ro::SizeInfo*, void const*)
 0034BAB4 _ZN2nn2ro6Module12DoInitializeEv # nn::ro::Module::DoInitialize()
 0034B7AC _ZN2nn2ro6Module4LoadEPKvjPvjbjj # nn::ro::Module::Load(void const*, unsigned int, void*, unsigned int, bool, unsigned int, unsigned int)
+0011F42C _ZN2nn3svc11QueryMemoryEPNS0_10MemoryInfoEPNS0_8PageInfoEj # nn::svc::QueryMemory(nn::svc::MemoryInfo*, nn::svc::PageInfo*, unsigned int)
 0013EEE8 _ZN2nw2ut8internal12LinkListImpl6insertENS2_8iteratorEPNS0_12LinkListNodeE # nw::ut::internal::LinkListImpl::insert(nw::ut::internal::LinkListImpl::iterator, nw::ut::LinkListNode*)
 004B48D8 _ZN2nw3lyt16ResourceAccessor11LoadTextureEPKc # nw::lyt::ResourceAccessor::LoadTexture(char const*)
 004B4974 _ZN2nw3lyt16ResourceAccessor8LoadFontEPKc # nw::lyt::ResourceAccessor::LoadFont(char const*)
@@ -55,6 +56,7 @@
 004B57C0 _ZN2nw3lyt19ArcResourceAccessor6AttachEPvPKc # nw::lyt::ArcResourceAccessor::Attach(void*, char const*)
 004B5824 _ZN2nw3lyt19ArcResourceAccessor7GetFontEPKc # nw::lyt::ArcResourceAccessor::GetFont(char const*)
 00137B04 _ZN2nw3lyt6Layout18UnbindAllAnimationEv # nw::lyt::Layout::UnbindAllAnimation()
+004B96F0 _ZN2nw3lyt6TexMap6UpdateEv # nw::lyt::TexMap::Update()
 004BB748 _ZN2nw3lyt8Material12GetTexSRTAryEv # nw::lyt::Material::GetTexSRTAry()
 0050AD14 _ZN3lyt9AnmObject10ApplyFrameEf # lyt::AnmObject::ApplyFrame(float)
 0096E2B0 _ZN3oml9framework14ProcessManager12s_pFactoriesE # oml::framework::ProcessManager::s_pFactories
@@ -86,6 +88,8 @@
 0052B39C _ZN4demo14EndPlayerThinkEv # demo::EndPlayerThink()
 0052AD20 _ZN4demo20MakeOrderPlayerThinkEh # demo::MakeOrderPlayerThink(unsigned char)
 0094B9C8 _ZN4font3Mgr11s_pInstanceE # font::Mgr::s_pInstance
+0053D548 _ZN4sead10FileDevice7trySeekEPNS_10FileHandleEiNS0_10SeekOriginE # sead::FileDevice::trySeek(sead::FileHandle*, int, sead::FileDevice::SeekOrigin)
+0053D80C _ZN4sead10FileHandleD1Ev # sead::FileHandle::~FileHandle()
 0096E2F8 _ZN4sead13FileDeviceMgr11s_pInstanceE # sead::FileDeviceMgr::s_pInstance
 002FFA9C _ZN4sead13FileDeviceMgr6unloadEPh # sead::FileDeviceMgr::unload(unsigned char*)
 008C318C _ZN4sead14SafeStringBaseIcE10s_NullCharE # sead::SafeStringBase<char>::s_NullChar
@@ -103,6 +107,7 @@
 00133A0C _ZN4ssys2ma3lyt15ArcResAccReader5ClearEv # ssys::ma::lyt::ArcResAccReader::Clear()
 00567030 _ZN4ssys2ma3lyt15ArcResAccReaderD1Ev # ssys::ma::lyt::ArcResAccReader::~ArcResAccReader()
 00568F04 _ZN4ssys2ma3lyt18GetDeviceAllocatorEv # ssys::ma::lyt::GetDeviceAllocator()
+005673E8 _ZN4ssys2ma3lyt23ArcResourceAccessorVRAM16LoadTextureImageEPKvjj # ssys::ma::lyt::ArcResourceAccessorVRAM::LoadTextureImage(void const*, unsigned int, unsigned int)
 00567BC0 _ZN4ssys2ma3lyt6Layout11FindTextBoxEPKc # ssys::ma::lyt::Layout::FindTextBox(char const*)
 005682C4 _ZN4ssys2ma3lyt6Layout5BuildEPKcPKNS1_15ArcResAccReaderEj # ssys::ma::lyt::Layout::Build(char const*, ssys::ma::lyt::ArcResAccReader const*, unsigned int)
 00567D50 _ZN4ssys2ma3lyt6Layout7AnimateEv # ssys::ma::lyt::Layout::Animate()
@@ -110,13 +115,20 @@
 00568BF8 _ZN4ssys2ma3lyt9ArcResAccC2Ev # ssys::ma::lyt::ArcResAcc::ArcResAcc()
 0096EC38 _ZN4ssys2ma3lyt9LayoutMgr11s_pInstanceE # ssys::ma::lyt::LayoutMgr::s_pInstance
 00568FAC _ZN4ssys2ma3lyt9LayoutMgr8RegisterEPNS1_6Base2DEb # ssys::ma::lyt::LayoutMgr::Register(ssys::ma::lyt::Base2D*, bool)
+005696CC _ZN4ssys2ma4File4OpenERKN4sead14SafeStringBaseIcEE # ssys::ma::File::Open(sead::SafeStringBase<char> const&)
+0056973C _ZN4ssys2ma4File4ReadEPhj # ssys::ma::File::Read(unsigned char*, unsigned int)
 0012623C _ZN4ssys2ma8FileData4LoadEPKcPN4sead4HeapEi # ssys::ma::FileData::Load(char const*, sead::Heap*, int)
 00569ADC _ZN4ssys2ma9LoadSplit4ReadERKN4sead14SafeStringBaseIcEEPNS2_4HeapEjj # ssys::ma::LoadSplit::Read(sead::SafeStringBase<char> const&, sead::Heap*, unsigned int, unsigned int)
 00ACE6B0 _ZN4time13s_CurrentDateE # time::s_CurrentDate
 00949654 _ZN5BsSkb11s_pInstanceE # BsSkb::s_pInstance
+005B0854 _ZN5libms7Message10InitializeEPKv # libms::Message::Initialize(void const*)
+00159DC4 _ZN5libms7Message14GetTextByLabelEPKc # libms::Message::GetTextByLabel(char const*)
+001397C8 _ZN5libms7Message8FinalizeEv # libms::Message::Finalize()
 0012653C _ZN6LayoutC1Ev # Layout::Layout()
 005BE820 _ZN6LayoutD1Ev # Layout::~Layout()
+009473D8 _ZN6applet10ErrEulaMgr11s_pInstanceE # applet::ErrEulaMgr::s_pInstance
 005CD7B8 _ZN6applet10ErrEulaMgr14IsInputBlockedEv # applet::ErrEulaMgr::IsInputBlocked()
+005CD4AC _ZN6applet10ErrEulaMgr7RequestEib # applet::ErrEulaMgr::Request(int, bool)
 005F5EC0 _ZN6script12NumberFormat6FormatEPNS_5IWordEiihh # script::NumberFormat::Format(script::IWord*, int, int, unsigned char, unsigned char)
 005F624C _ZN6script12NumberFormatC1Ev # script::NumberFormat::NumberFormat()
 005E1FA4 _ZN6script12RenderGarden10CommitTextEv # script::RenderGarden::CommitText()
@@ -128,13 +140,17 @@
 005D5D48 _ZN6script13RenderRubySet10CommitTextEv # script::RenderRubySet::CommitText()
 005D59DC _ZN6script13RenderRubySet12SetTextBoxesEPN2nw3lyt7TextBoxES4_S4_S4_ # script::RenderRubySet::SetTextBoxes(nw::lyt::TextBox*, nw::lyt::TextBox*, nw::lyt::TextBox*, nw::lyt::TextBox*)
 005D5CE0 _ZN6script13RenderRubySet7SetTextEPKNS_5IWordE # script::RenderRubySet::SetText(script::IWord const*)
+005D5FCC _ZN6script13RenderRubySetC1Ejj # script::RenderRubySet::RenderRubySet(unsigned int, unsigned int)
 005D5FCC _ZN6script13RenderRubySetC2Ejj # script::RenderRubySet::RenderRubySet(unsigned int, unsigned int)
+005D605C _ZN6script13RenderRubySetD1Ev # script::RenderRubySet::~RenderRubySet()
 005D605C _ZN6script13RenderRubySetD2Ev # script::RenderRubySet::~RenderRubySet()
 00889950 _ZN6script14WORD_NULL_CHARE # script::WORD_NULL_CHAR
+00603600 _ZN6script17CharToSpeechSoundEj # script::CharToSpeechSound(unsigned int)
 005D6AAC _ZN6script3Tag6GetTagEPKPKw # script::Tag::GetTag(wchar_t const* const*)
 005E90B8 _ZN6script4Chip12MeasureWidthEPKN2nw3lyt7TextBoxEPKPKwS9_ # script::Chip::MeasureWidth(nw::lyt::TextBox const*, wchar_t const* const*, wchar_t const* const*)
 00956EE4 _ZN6script5UiMgr11s_pInstanceE # script::UiMgr::s_pInstance
 005E97AC _ZN6script5UiMgr15ReadWordByLabelEPNS_5IWordEPKcS4_j # script::UiMgr::ReadWordByLabel(script::IWord*, char const*, char const*, unsigned int)
+005EB74C _ZN6script5UiSeq3RunEPNS_5IWordEPKS1_j # script::UiSeq::Run(script::IWord*, script::IWord const*, unsigned int)
 005F0144 _ZN6script6Loader9LoadSplitD1Ev # script::Loader::LoadSplit::~LoadSplit()
 005F0148 _ZN6script6LoaderC1Eb # script::Loader::Loader(bool)
 00956ED4 _ZN6script6StrMgr11s_pInstanceE # script::StrMgr::s_pInstance
@@ -160,6 +176,7 @@
 00948718 _ZN8BsMenuBg11s_pInstanceE # BsMenuBg::s_pInstance
 00693A90 _ZN8BsMenuBg8ChangeBgEl # BsMenuBg::ChangeBg(long)
 0094BCB4 _ZN8HeapInit10s_pDLLHeapE # HeapInit::s_pDLLHeap
+006A9A8C _ZN8MenuBase10InitializeEv # MenuBase::Initialize()
 006A9A50 _ZN8MenuBase12FUN_006ab3d8Ev # MenuBase::FUN_006ab3d8()
 006A9A58 _ZN8MenuBase12FUN_006ab3e0Eb # MenuBase::FUN_006ab3e0(bool)
 006A9A64 _ZN8MenuBase12FUN_006ab3ecEv # MenuBase::FUN_006ab3ec()
@@ -171,9 +188,16 @@
 006A9A54 _ZN8MenuBase16HandleCalcResultEN3oml9framework6ResultE # MenuBase::HandleCalcResult(oml::framework::Result)
 006A9A18 _ZN8MenuBase24HandleFinalizationResultEN3oml9framework6ResultE # MenuBase::HandleFinalizationResult(oml::framework::Result)
 006A9A14 _ZN8MenuBase26HandleInitializationResultEN3oml9framework6ResultE # MenuBase::HandleInitializationResult(oml::framework::Result)
+006A9AC0 _ZN8MenuBase4CalcEv # MenuBase::Calc()
+006A9A84 _ZN8MenuBase4DrawEv # MenuBase::Draw()
 006A9A60 _ZN8MenuBase7OnCloseEv # MenuBase::OnClose()
+006A9AD0 _ZN8MenuBase8FinalizeEv # MenuBase::Finalize()
 006A9B20 _ZN8MenuBaseC2Ev # MenuBase::MenuBase()
 006A9B80 _ZN8MenuBaseD2Ev # MenuBase::~MenuBase()
+00581EF4 _ZN8SoundMgr14SSetSpeechMoodEj # SoundMgr::SSetSpeechMood(unsigned int)
+0058C5EC _ZN8SoundMgr16SQueueSpeechCharEti # SoundMgr::SQueueSpeechChar(unsigned short, int)
+00581F10 _ZN8SoundMgr16SSetSpeechVoicesERKN4sead12CheckedArrayIhLi4EEE # SoundMgr::SSetSpeechVoices(sead::CheckedArray<unsigned char, 4> const&)
+005825D4 _ZN8SoundMgr20SSetSpeechCharFramesEj # SoundMgr::SSetSpeechCharFrames(unsigned int)
 0058C4A8 _ZN8SoundMgr9PlaySoundE4SeIDf # SoundMgr::PlaySound(SeID, float)
 00948C30 _ZN9BsMenuMap10s_IsLoadedE # BsMenuMap::s_IsLoaded
 006D162C _ZN9BsMenuMgr10Func6D32A0Ev # BsMenuMgr::Func6D32A0()
@@ -201,6 +225,7 @@
 0071BE3C _ZNK16ButtonActionNode7IsTouchEv # ButtonActionNode::IsTouch() const
 007227DC _ZNK19ButtonActionControl14IsSelectOkDoneEv # ButtonActionControl::IsSelectOkDone() const
 007224F4 _ZNK19ButtonActionControl15GetPressedIndexEv # ButtonActionControl::GetPressedIndex() const
+00746ABC _ZNK3oml9framework14ProcessManager11FindProcessEtPKNS0_7ProcessE # oml::framework::ProcessManager::FindProcess(unsigned short, oml::framework::Process const*) const
 00528AA4 _ZNK4Base11CanFinalizeEv # Base::CanFinalize() const
 00528A90 _ZNK4Base13CanInitializeEv # Base::CanInitialize() const
 005289F8 _ZNK4Base7CanCalcEv # Base::CanCalc() const
@@ -226,10 +251,14 @@
 002FD268 _ZnwjPN4sead4HeapEi # operator new(unsigned int, sead::Heap*, int)
 001328C4 _ZnwjPN4sead4HeapEiRKSt9nothrow_t # operator new(unsigned int, sead::Heap*, int, std::nothrow_t const&)
 002F9DD0 __aeabi_idiv # __aeabi_idiv
+002F9DD0 __aeabi_idivmod # __aeabi_idivmod
 002F8600 __aeabi_memcpy # __aeabi_memcpy
+00A7D13C g_NpcSpTable # g_NpcSpTable
 00ACE6E0 g_TouchState # g_TouchState
 009768D8 g_Unknown97E8E0 # nn::hid: SELECT is not reported as START
 00985508 g_Unknown98D508 # g_Unknown98D508
 00100D29 memcmp # memcmp
 00151134 memset # memset
 001358F8 nndbgPanic # nndbgPanic
+00143B54 nngxGetPhysicalAddr # nngxGetPhysicalAddr
+007B047C nngxUpdateBuffer # nngxUpdateBuffer

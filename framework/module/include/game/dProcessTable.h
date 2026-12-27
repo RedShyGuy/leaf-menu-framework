@@ -9,12 +9,19 @@ class Heap;
 
 namespace leaf {
 namespace game {
+// a class of the game
+const oml::framework::ProcessIndex PROC_BS_TITLE = 530;
+
 // the process classes of the module: their indices follow those of the game
 enum ProcName
 {
     PROC_LEAF_BEGIN = 0x29D, // PROC_NAME_COUNT of the game (Other/dProcMgr.h)
     PROC_BS_LEAF_MENU_MGR = PROC_LEAF_BEGIN,
     PROC_BS_LEAF_MENU,
+    PROC_BS_LEAF_CATALOG,
+    PROC_BS_LEAF_BUILDER,
+    PROC_BS_LEAF_PAINTER,
+    PROC_BS_LEAF_TITLE,
     PROC_LEAF_END,
 };
 

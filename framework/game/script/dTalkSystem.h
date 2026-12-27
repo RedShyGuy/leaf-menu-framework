@@ -10,4 +10,6 @@ struct TalkFile
     // the language of the file per region
     static const u8 s_RegionLanguages[10];
 };
+// the letter for SoundMgr::SQueueSpeechChar
+u16 CharToSpeechSound(u32 letter);
 } // namespace script

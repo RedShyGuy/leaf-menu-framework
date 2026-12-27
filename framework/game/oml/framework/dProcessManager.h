@@ -31,6 +31,9 @@ public:
     // a process of the class without a parent / as a child (NULL for a stopped or stopping parent)
     Process* CreateProcess(ProcessIndex index, u32 arg, u8 type);
     Process* CreateProcess(ProcessIndex index, Process* parent, u32 arg, u8 type);
+    // the first process of the class after parent (NULL: from the top)
+    Process* FindProcess(ProcessIndex index, const Process* parent) const;
+
     static const ProcessInfo* s_pInfos;
     static const ProcessFactory* s_pFactories;
 };

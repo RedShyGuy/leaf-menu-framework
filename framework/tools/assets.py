@@ -109,6 +109,8 @@ def make_messages(args):
 #   fade          the children fade with the pane
 #   repeat, step  copies of the pane; # in the names becomes 00, 01...
 #
+# {"include": "name"} in the place of a pane: the panes and the materials of parts/name.json, which several layouts share.
+#
 # "materials" are a texture (without .bclim), the colors that its black and white become, wrap and scale.
 
 LAYOUT_VERSION = 0x02020000
@@ -133,6 +135,27 @@ def name_bytes(name, size):
     if len(data) > size:
         raise LayoutError(f'the name {name} is longer than {size} characters')
     return data.ljust(size, b'\0')
+
+
+def read_layout(path):
+    """the description of a layout with its parts"""
+    source = json.loads(path.read_text(encoding='utf-8'))
+    materials = {}
+
+    def expand(panes):
+        result = []
+        for pane in panes:
+            if 'include' in pane:
+                part = json.loads((path.parent / 'parts' / (pane['include'] + '.json')).read_text(encoding='utf-8'))
+                materials.update(part['materials'])
+                result += expand(part['panes'])
+            else:
+                result.append({**pane, 'children': expand(pane['children'])} if 'children' in pane else pane)
+        return result
+
+    source['panes'] = expand(source['panes'])
+    source['materials'] = {**materials, **source['materials']}
+    return source
 
 
 def color(text):
@@ -332,7 +355,7 @@ def archive(directories):
 
 def make_layout(args):
     try:
-        layout = Builder(json.loads(args.input.read_text(encoding='utf-8'))).build()
+        layout = Builder(read_layout(args.input)).build()
     except LayoutError as error:
         raise SystemExit(f'{args.input}: {error}')
     args.output.write_bytes(archive({'blyt': {args.input.stem + '.bclyt': layout}}))

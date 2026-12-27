@@ -3,17 +3,40 @@
 namespace leaf {
 namespace menu {
 // the message file of the framework (assets/Str/LEAF_MENU.json) and its labels
-const char* const MESSAGE_FILE = "LEAF_MENU";
-const char* const LABEL_VERSION = "Version"; // that of the project
-const char* const LABEL_OFF = "Off";
-const char* const LABEL_ON = "On";
-const char* const LABEL_START = "Start";
-const char* const LABEL_CLOSE = "Close";
-const char* const LABEL_BACK = "Back";
-const char* const LABEL_OK = "Ok";
-const char* const LABEL_CANCEL = "Cancel";
-const char* const LABEL_NO_UNDO = "NoUndo";
-const char* const LABEL_MAX = "Max";
-const char* const LABEL_NOT_SAVED = "NotSaved_Text";
+constexpr const char* MESSAGE_FILE = "LEAF_MENU";
+constexpr const char* LABEL_VERSION = "Version"; // that of the project
+constexpr const char* LABEL_OFF = "Off";
+constexpr const char* LABEL_ON = "On";
+constexpr const char* LABEL_START = "Start";
+constexpr const char* LABEL_OPEN = "Open";
+constexpr const char* LABEL_CLOSE = "Close";
+constexpr const char* LABEL_BACK = "Back";
+constexpr const char* LABEL_OK = "Ok";
+constexpr const char* LABEL_CANCEL = "Cancel";
+constexpr const char* LABEL_NO_UNDO = "NoUndo";
+constexpr const char* LABEL_NEXT = "Next";
+constexpr const char* LABEL_SKIP = "Skip";
+constexpr const char* LABEL_MAX = "Max";
+constexpr const char* LABEL_SEARCH = "Search"; // (above the keyboard)
+constexpr const char* LABEL_RESULTS = "Results";
+constexpr const char* LABEL_NOTHING_FOUND = "NothingFound";
+constexpr const char* LABEL_FAVORITES = "Favorites";
+constexpr const char* LABEL_NO_FAVORITES = "NoFavorites";
+constexpr const char* LABEL_FAVORITES_FULL = "FavoritesFull_Text";
+constexpr const char* LABEL_FAVORITES_SELECT = "FavoritesSelect_Text";
+constexpr const char* LABEL_FAVORITES_NONE = "FavoritesNone_Text";
+constexpr const char* LABEL_BUILD = "Build";
+constexpr const char* LABEL_BUILD_SIZE_1 = "BuildSize_1"; // (the units of the square)
+constexpr const char* LABEL_BUILD_SIZE_3 = "BuildSize_3";
+constexpr const char* LABEL_BUILD_SIZE_5 = "BuildSize_5";
+constexpr const char* LABEL_PLACE = "Place";
+constexpr const char* LABEL_COPY = "Copy";
+constexpr const char* LABEL_REMOVE = "Remove";
+constexpr const char* LABEL_REPLACE = "Replace";
+constexpr const char* LABEL_NEXT_FAVORITE = "NextFavorite";
+constexpr const char* LABEL_PAINT = "Paint";
+constexpr const char* LABEL_VERSION_NUMBER = "VersionNumber"; // (on the title screen)
+constexpr const char* LABEL_PLUGIN = "Plugin_Text";
+constexpr const char* LABEL_NOT_SAVED = "NotSaved_Text";
 } // namespace menu
 } // namespace leaf

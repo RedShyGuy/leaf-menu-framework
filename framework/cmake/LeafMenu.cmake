@@ -4,7 +4,7 @@
 #     [INCLUDES <folders ...>]  a header of the game in one of them is taken instead of the one in framework/game
 #     MESSAGES <.json ...>      the texts, made into Script/Str/<file name>.umsbt; @VERSION@ in them is the version
 #     [CONFIG <folder>]         <title>/symbols.txt in it: the addresses of the functions of the game that only the project
-#                               uses, for every version of the game
+#                               uses, for every version of the game; <title>/hooks.json: its hooks and changes of code.bin
 # )
 # Makes ModuleLeafMenu.cro of the framework and the sources for every version of the game (LEAF_TITLES), and
 # <name>-<version>.zip with all of them for the SD card in the build folder.
@@ -31,12 +31,13 @@ function(leaf_add_menu name)
     file(MAKE_DIRECTORY "${layout_folder}")
     set(layouts)
     file(GLOB sources CONFIGURE_DEPENDS "${framework}/assets/Layout/*.json")
+    file(GLOB parts CONFIGURE_DEPENDS "${framework}/assets/Layout/parts/*.json")
     foreach(source IN LISTS sources)
         get_filename_component(file_name "${source}" NAME_WE)
         set(output "${layout_folder}/${file_name}.arc")
         add_custom_command(OUTPUT "${output}"
             COMMAND "${Python3_EXECUTABLE}" "${tools}/assets.py" layout --input "${source}" --output "${output}"
-            DEPENDS "${source}" "${tools}/assets.py" VERBATIM)
+            DEPENDS "${source}" ${parts} "${tools}/assets.py" VERBATIM)
         list(APPEND layouts "${output}")
     endforeach()
 
@@ -69,14 +70,19 @@ macro(leaf_add_title)
         list(APPEND symbols "${project_config}/${title}/symbols.txt")
     endif()
     list(TRANSFORM symbols PREPEND "--symbols=" OUTPUT_VARIABLE symbol_options)
+    set(hooks)
+    if(ARG_CONFIG AND EXISTS "${project_config}/${title}/hooks.json")
+        set(hooks "${project_config}/${title}/hooks.json")
+    endif()
+    list(TRANSFORM hooks PREPEND "--hooks=" OUTPUT_VARIABLE hook_option)
 
     # --- ModuleLeafMenu.cro: only the addresses in it differ
     set(objects "$<TARGET_OBJECTS:framework_objects>" "$<TARGET_OBJECTS:${name}_objects>")
     set(imports "${CMAKE_CURRENT_BINARY_DIR}/${name}_${title}.s")
     add_custom_command(OUTPUT "${imports}"
-        COMMAND "${Python3_EXECUTABLE}" "${tools}/module.py" imports --version "${config}/version.json" ${symbol_options}
+        COMMAND "${Python3_EXECUTABLE}" "${tools}/module.py" imports --version "${config}/version.json" ${symbol_options} ${hook_option}
                 --format module --output "${imports}" ${objects}
-        DEPENDS framework_objects ${name}_objects ${objects} ${symbols} "${config}/version.json" "${tools}/module.py"
+        DEPENDS framework_objects ${name}_objects ${objects} ${symbols} ${hooks} "${config}/version.json" "${tools}/module.py"
         COMMAND_EXPAND_LISTS VERBATIM)
     set(script "${framework}/module/ld/module.ld")
     set(module ${name}_module_${title})
@@ -97,8 +103,8 @@ macro(leaf_add_title)
     set(ips "${sd}/code.ips")
     add_custom_command(OUTPUT "${ips}"
         COMMAND "${Python3_EXECUTABLE}" "${tools}/module.py" ips --input "$<TARGET_FILE:patch_${title}>"
-                --version "${config}/version.json" --output "${ips}"
-        DEPENDS patch_${title} "${config}/version.json" "${tools}/module.py" VERBATIM)
+                --version "${config}/version.json" ${hook_option} --output "${ips}"
+        DEPENDS patch_${title} ${hooks} "${config}/version.json" "${tools}/module.py" VERBATIM)
     list(APPEND files "${ips}")
 
     # --- the texts, in the languages of the version

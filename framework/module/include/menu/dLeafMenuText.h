@@ -16,6 +16,18 @@ void ReadText(script::IWord* word, const char* file, const char* label);
 // the layouts, and when that is full the text is just missing. So every text has only the room it needs.
 void SetupTextBox(script::RenderGarden* render, nw::lyt::TextBox* textBox);
 
+// letters of the font of the game that are pictures
+enum Symbol : char16
+{
+    SYMBOL_KEY_A = 0xE000,
+    SYMBOL_KEY_B = 0xE001,
+    SYMBOL_KEY_X = 0xE002,
+    SYMBOL_KEY_Y = 0xE003,
+    SYMBOL_KEY_L = 0xE004,
+    SYMBOL_KEY_R = 0xE005,
+    SYMBOL_STAR = 0xE030,
+};
+
 // A text of one line that is made narrower when it does not fit (as script::RenderGardenFit, which always has 41 letters).
 class LeafMenuLabel : public script::RenderGarden
 {
@@ -25,6 +37,7 @@ public:
     void Setup(nw::lyt::TextBox* textBox);
     void Set(const char* file, const char* label);
     void SetNumber(s32 value);
+    void SetSymbol(Symbol symbol);
     // a text and the number behind it
     void SetNumber(const char* file, const char* label, s32 value);
     void SetWord(const script::IWord& word);

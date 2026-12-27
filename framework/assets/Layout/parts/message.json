@@ -1,0 +1,60 @@
+{
+    "materials": {
+        "msg_info": {"texture": "my_cmn_ballon_XXL", "black": "6AEADB00", "white": "6AEADBFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
+        "msg_warning": {"texture": "my_cmn_ballon_XXL", "black": "FFC81E00", "white": "FFC81EFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
+        "msg_error": {"texture": "my_cmn_ballon_XXL", "black": "E6463C00", "white": "E6463CFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
+        "msg_paper": {"texture": "my_cmn_ballon_XXL", "black": "F3E0A200", "white": "F3E0A2FF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
+        "msg_light": {"texture": "my_cmn_ballon_XXL", "black": "FFFFFF00", "white": "FFFFFFFF", "wrap": ["mirror", "mirror"], "translate": [0.5, 0.5], "scale": [2, 2]},
+        "button_shadow": {"texture": "my_cbn_btn", "black": "00303F00", "white": "00303FFF"},
+        "value_normal": {"texture": "my_cbn_btn", "black": "00C8C300", "white": "EBFFFFFF"},
+        "value_changed": {"texture": "my_cbn_btn", "black": "F0820000", "white": "FFF5D2FF"},
+        "flat": {"texture": "im_cmn_base_00", "black": "FFFFFF00", "white": "FFFFFFFF"}
+    },
+    "panes": [
+        {"name": "N_msg", "children": [
+            {"type": "picture", "name": "P_msg_black", "material": "flat", "size": [320, 240], "color": "140000", "alpha": 150},
+            {"name": "N_msg_win", "children": [
+                {"type": "picture", "name": "P_msg_info", "material": "msg_info", "size": [312, 224]},
+                {"type": "picture", "name": "P_msg_warning", "material": "msg_warning", "size": [312, 224]},
+                {"type": "picture", "name": "P_msg_error", "material": "msg_error", "size": [312, 224]},
+                {"type": "picture", "name": "P_msg_paper", "material": "msg_paper", "size": [288, 214]},
+                {"type": "picture", "name": "P_msg_light", "material": "msg_light", "size": [288, 214], "gradient": ["FFFFFFC8", "FFFFFF00"]},
+                {"name": "N_sign_warning", "pos": [0, 82], "children": [
+                    {"type": "pill", "name": "N_siw", "size": [26, 26], "color": "FFC81E"},
+                    {"type": "picture", "name": "P_siw_bar", "material": "flat", "pos": [0, 3], "size": [4, 11], "color": "5A1E00"},
+                    {"type": "picture", "name": "P_siw_dot", "material": "flat", "pos": [0, -7], "size": [4, 4], "color": "5A1E00"}
+                ]},
+                {"name": "N_sign_error", "pos": [0, 82], "children": [
+                    {"type": "pill", "name": "N_sie", "size": [26, 26], "color": "D2322D"},
+                    {"type": "picture", "name": "P_sie_bar", "material": "flat", "pos": [0, 3], "size": [4, 11], "color": "FFFFFF"},
+                    {"type": "picture", "name": "P_sie_dot", "material": "flat", "pos": [0, -7], "size": [4, 4], "color": "FFFFFF"}
+                ]},
+                {"type": "text", "name": "T_msg", "pos": [0, 11], "size": [256, 124], "align": "center", "font_size": [18, 24], "color": "5A1E00", "children": [
+                    {"type": "text", "name": "R_msg", "pos": [0, 13], "size": [256, 124], "align": "center", "font": "Garden_ruby", "font_size": [7, 7], "char_space": 1, "line_space": 23, "color": "5A1E00"}
+                ]},
+                {"type": "text", "name": "T_msg_undo", "pos": [0, -29], "size": [256, 26], "align": "center", "font_size": [16.8, 22.4], "color": "BE3200"},
+                {"name": "N_msgok", "pos": [0, -73], "children": [
+                    {"type": "picture", "name": "P_msgok_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [128, 32]},
+                    {"type": "picture", "name": "P_msgok", "material": "value_normal", "size": [128, 32]},
+                    {"type": "picture", "name": "P_msgok_sel", "material": "value_changed", "size": [128, 32], "alpha": 0},
+                    {"type": "text", "name": "T_msgok", "size": [104, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
+                    {"type": "bounding", "name": "B_msgok", "size": [120, 34]}
+                ]},
+                {"name": "N_msgno", "pos": [-60, -62], "children": [
+                    {"type": "picture", "name": "P_msgno_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [112, 32]},
+                    {"type": "picture", "name": "P_msgno", "material": "value_normal", "size": [112, 32]},
+                    {"type": "picture", "name": "P_msgno_sel", "material": "value_changed", "size": [112, 32], "alpha": 0},
+                    {"type": "text", "name": "T_msgno", "size": [96, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
+                    {"type": "bounding", "name": "B_msgno", "size": [118, 34]}
+                ]},
+                {"name": "N_msgyes", "pos": [60, -62], "children": [
+                    {"type": "picture", "name": "P_msgyes_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [112, 32]},
+                    {"type": "picture", "name": "P_msgyes", "material": "value_normal", "size": [112, 32]},
+                    {"type": "picture", "name": "P_msgyes_sel", "material": "value_changed", "size": [112, 32], "alpha": 0},
+                    {"type": "text", "name": "T_msgyes", "size": [96, 22], "align": "center", "font_size": [16.2, 21.6], "gradient": ["692D14", "230A00"]},
+                    {"type": "bounding", "name": "B_msgyes", "size": [118, 34]}
+                ]}
+            ]}
+        ]}
+    ]
+}

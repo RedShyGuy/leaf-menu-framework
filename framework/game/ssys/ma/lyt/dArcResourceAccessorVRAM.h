@@ -14,6 +14,7 @@ public:
     ArcResourceAccessorVRAM() : m_Area(0x02010000) {}
     virtual ~ArcResourceAccessorVRAM();
     nw::lyt::TextureInfo LoadTexture(const char* name);
+    nw::lyt::TextureInfo LoadTextureImage(const void* data, u32 size, u32 area);
 
     u32 m_Area;               // 0x13C the memory area of nngx (with flag bits 24-25)
     TexBufList m_TexBufList;  // 0x140

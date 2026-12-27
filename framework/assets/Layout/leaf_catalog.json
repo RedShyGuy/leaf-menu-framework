@@ -1,0 +1,102 @@
+{
+    "size": [320, 240],
+    "font": "Garden_msg_size16",
+    "pill": {"cap": "im_cmn_crl64_00", "fill": "im_cmn_base_00"},
+    "materials": {
+        "tile": {"texture": "my_min_Postman_01", "black": "FFFFFF00", "white": "FFFFFFFF"},
+        "item": {"texture": "my_cmn_bell"},
+        "flat": {"texture": "im_cmn_base_00", "black": "FFFFFF00", "white": "FFFFFFFF"},
+        "value_normal": {"texture": "my_cbn_btn", "black": "00C8C300", "white": "EBFFFFFF"},
+        "value_changed": {"texture": "my_cbn_btn", "black": "F0820000", "white": "FFF5D2FF"},
+        "button_shadow": {"texture": "my_cbn_btn", "black": "00303F00", "white": "00303FFF"}
+    },
+    "panes": [
+        {"name": "N_all", "children": [
+            {"include": "background"},
+            {"name": "N_panel", "pos": [0, 5], "children": [
+                {"type": "panel", "name": "N_panelsh", "pos": [1, -3], "size": [312, 182], "radius": 16, "color": "0A4614", "alpha": 80, "fade": true},
+                {"type": "panel", "name": "N_paneledge", "size": [312, 182], "radius": 16, "gradient": ["FFFFFF", "FFF8DC"]},
+                {"type": "panel", "name": "N_panelbg", "size": [304, 174], "radius": 13, "gradient": ["F8E3A5", "EBC878"]}
+            ]},
+            {"include": "title"},
+
+            {"name": "N_tabs", "children": [
+                {"name": "N_tab_#", "pos": [-131.4, 64], "repeat": 10, "step": [29.2, 0], "children": [
+                    {"type": "picture", "name": "P_tabedge_#", "material": "tile", "size": [30.5, 33], "color": "C8A05F"},
+                    {"type": "picture", "name": "P_tabbg_#", "material": "tile", "size": [27.5, 30], "color": "FAF0D7"},
+                    {"type": "picture", "name": "P_tabedges_#", "material": "tile", "size": [30.5, 33], "color": "FF963C"},
+                    {"type": "picture", "name": "P_tabbgs_#", "material": "tile", "size": [27.5, 30], "color": "FFEC78"},
+                    {"type": "picture", "name": "P_tabpic_#", "material": "item", "pos": [0, 0], "size": [26, 26]},
+                    {"type": "picture", "name": "P_tabadd_#", "material": "item", "pos": [5, -4], "size": [17, 17]},
+                    {"type": "bounding", "name": "B_tab_#", "size": [29.2, 34]}
+                ]},
+                {"type": "text", "name": "T_tabstar", "pos": [-131.4, 64], "size": [28, 28], "align": "center", "font_size": [21, 28], "gradient": ["FFC81E", "E67800"]}
+            ]},
+
+            {"type": "panel", "name": "N_field", "pos": [-5, -16], "size": [286, 126], "radius": 9, "color": "D6B06C"},
+            {"name": "N_holes", "children": [
+                {"name": "N_hrow_#", "pos": [0, 24], "repeat": 3, "step": [0, -40], "children": [
+                    {"type": "picture", "name": "P_hole0_#", "material": "tile", "pos": [-125, 0], "size": [40, 40], "color": "C8A05F"},
+                    {"type": "picture", "name": "P_hole1_#", "material": "tile", "pos": [-85, 0], "size": [40, 40], "color": "C8A05F"},
+                    {"type": "picture", "name": "P_hole2_#", "material": "tile", "pos": [-45, 0], "size": [40, 40], "color": "C8A05F"},
+                    {"type": "picture", "name": "P_hole3_#", "material": "tile", "pos": [-5, 0], "size": [40, 40], "color": "C8A05F"},
+                    {"type": "picture", "name": "P_hole4_#", "material": "tile", "pos": [35, 0], "size": [40, 40], "color": "C8A05F"},
+                    {"type": "picture", "name": "P_hole5_#", "material": "tile", "pos": [75, 0], "size": [40, 40], "color": "C8A05F"},
+                    {"type": "picture", "name": "P_hole6_#", "material": "tile", "pos": [115, 0], "size": [40, 40], "color": "C8A05F"}
+                ]}
+            ]},
+            {"name": "N_cells", "children": [
+                {"name": "N_cell_#", "pos": [0, 0], "repeat": 21, "children": [
+                    {"type": "picture", "name": "P_edge_#", "material": "tile", "size": [40, 40], "color": "EBD7AA"},
+                    {"type": "picture", "name": "P_bg_#", "material": "tile", "size": [37, 37], "color": "FFFCF0"},
+                    {"type": "picture", "name": "P_edges_#", "material": "tile", "size": [40, 40], "color": "FF8228"},
+                    {"type": "picture", "name": "P_bgs_#", "material": "tile", "size": [36, 36], "color": "FFF078"},
+                    {"name": "N_pic_#", "children": [
+                        {"type": "picture", "name": "P_pic_#", "material": "item", "size": [32, 32]},
+                        {"type": "picture", "name": "P_add_#", "material": "item", "pos": [7, -6], "size": [22, 22]}
+                    ]},
+                    {"type": "text", "name": "T_star_#", "pos": [12, 12], "size": [18, 18], "align": "center", "font_size": [13.5, 18], "gradient": ["FFC81E", "E67800"]},
+                    {"type": "bounding", "name": "B_cell_#", "size": [40, 40]}
+                ]}
+            ]},
+            {"type": "text", "name": "T_empty", "pos": [-5, -16], "size": [260, 28], "align": "center", "font_size": [16.2, 21.6], "color": "5A1E00"},
+            {"name": "N_scroll", "pos": [146, -16]},
+
+            {"name": "N_star", "pos": [2, -103], "children": [
+                {"type": "picture", "name": "P_star_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [68, 32]},
+                {"type": "picture", "name": "P_star", "material": "value_normal", "size": [68, 32]},
+                {"type": "picture", "name": "P_star_sel", "material": "value_changed", "size": [68, 32], "alpha": 0},
+                {"type": "text", "name": "T_star_off", "pos": [0, 0], "size": [28, 28], "align": "center", "font_size": [18.9, 25.2], "color": "143C46"},
+                {"type": "text", "name": "T_star_on", "pos": [0, 0], "size": [28, 28], "align": "center", "font_size": [18.9, 25.2], "gradient": ["FFC81E", "E67800"]},
+                {"type": "bounding", "name": "B_star", "size": [72, 36]}
+            ]},
+            {"name": "N_build", "pos": [63, -103], "children": [
+                {"type": "picture", "name": "P_build_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [68, 32]},
+                {"type": "picture", "name": "P_build", "material": "value_normal", "size": [68, 32]},
+                {"type": "picture", "name": "P_build_sel", "material": "value_changed", "size": [68, 32], "alpha": 0},
+                {"type": "picture", "name": "P_grid0", "material": "flat", "pos": [-5, 5], "size": [8, 8], "color": "143C46"},
+                {"type": "picture", "name": "P_grid1", "material": "flat", "pos": [5, 5], "size": [8, 8], "color": "143C46"},
+                {"type": "picture", "name": "P_grid2", "material": "flat", "pos": [-5, -5], "size": [8, 8], "color": "143C46"},
+                {"type": "picture", "name": "P_grid3", "material": "flat", "pos": [5, -5], "size": [8, 8], "color": "F08200"},
+                {"type": "bounding", "name": "B_build", "size": [60, 36]}
+            ]},
+            {"name": "N_search", "pos": [124, -103], "children": [
+                {"type": "picture", "name": "P_search_sh", "material": "button_shadow", "alpha": 60, "pos": [1, -2], "size": [68, 32]},
+                {"type": "picture", "name": "P_search", "material": "value_normal", "size": [68, 32]},
+                {"type": "picture", "name": "P_search_sel", "material": "value_changed", "size": [68, 32], "alpha": 0},
+                {"type": "picture", "name": "P_lens_grip", "material": "flat", "pos": [6.5, -6.5], "size": [10, 4], "rotate": -45, "color": "143C46"},
+                {"type": "picture", "name": "P_lens_edge", "material": "$cap", "pos": [-2, 2], "size": [16, 16], "color": "143C46"},
+                {"type": "picture", "name": "P_lens_glass", "material": "$cap", "pos": [-2, 2], "size": [10, 10], "color": "FFFFFF"},
+                {"type": "bounding", "name": "B_search", "size": [72, 36]}
+            ]},
+            {"include": "back"},
+
+            {"name": "N_name", "children": [
+                {"type": "picture", "name": "P_name_tail", "material": "flat", "pos": [0, -9], "size": [8, 8], "rotate": 45, "color": "FFFFFF"},
+                {"type": "pill", "name": "N_namebg", "size": [120, 20], "color": "FFFFFF"},
+                {"type": "text", "name": "T_name", "size": [220, 20], "align": "center", "font_size": [13.5, 18], "color": "6E370A"}
+            ]}
+        ]},
+        {"include": "message"}
+    ]
+}

@@ -13,8 +13,8 @@ public:
     // rowNum: the lines that are shown
     explicit LeafMenuScroll(s32 rowNum) : m_Bar(NULL), m_RowNum(rowNum), m_IsReady(false) {}
 
-    // parent: where the bar is shown
-    void Setup(nw::lyt::Pane* parent, f32 rowSpace);
+    // parent: where the bar is shown, halfLength: of the bar without its arrows
+    void Setup(nw::lyt::Pane* parent, f32 rowSpace, f32 halfLength);
     // (before the layout of the parent ends)
     void Finalize();
     void SetEntryNum(s32 entryNum, s32 scroll);
@@ -25,7 +25,7 @@ public:
     s32 GetScroll() const { return m_Bar.GetScroll(); }
 
 private:
-    void SetLength();
+    void SetLength(f32 halfLength);
 
     ::CommonScrollBar m_Bar;
     s32 m_RowNum;

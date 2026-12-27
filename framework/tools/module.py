@@ -5,6 +5,8 @@
     module.py cro       makes ModuleLeafMenu.cro of the linked module
     module.py ips       makes code.ips of the linked loader, the hooks and the changes
 
+A project can have hooks and changes of its own (config/<title>/hooks.json, README.md).
+
 The build calls it (cmake/LeafMenu.cmake).
 """
 import argparse
@@ -29,6 +31,11 @@ class Version:
         # the place of the loader; "replaces": a function that the game never calls and that is overwritten
         patch = data['patch']
         self.patch_address, self.patch_size = int(patch['address'], 16), int(patch['size'], 16)
+        # its constants lie at the end of the last page of .rodata: Luma3DS writes the path for LayeredFS right behind
+        # .rodata, after code.ips is applied
+        self.patch_data = align(self.segments[1][1], PAGE) - PATCH_DATA_SIZE
+        if self.patch_data < self.segments[1][1] + LAYERED_FS_PATH_SIZE:
+            sys.exit(f'{self.name}: there is no room for the constants of the loader behind the path of Luma3DS')
         self.hooks = [(int(hook['address'], 16), hook['target']) for hook in data['hooks']]
         # single words of code.bin that get another value
         self.changes = [(int(change['address'], 16), int(change['value'], 16)) for change in data['changes']]
@@ -36,6 +43,34 @@ class Version:
     def is_code(self, address):
         begin, end = self.segments[0]
         return begin <= address < end
+
+
+class Hook:
+    """calls of a function of the game that go to a function of the project as soon as the module sets it (leaf/dHook.h)"""
+
+    def __init__(self, data, slot):
+        self.name, self.slot = data['name'], slot
+        self.calls = [(int(call['address'], 16), int(call['original'], 16)) for call in data['calls']]
+        targets = {branch_target(*call) for call in self.calls}
+        if len(targets) != 1:
+            sys.exit(f'{self.name}: the calls do not go to the same function')
+        self.function, = targets    # (bit 0 is set for a Thumb function)
+
+
+class Project:
+    """config/<title>/hooks.json of the project"""
+
+    def __init__(self, path, version):
+        self.hooks, self.changes = [], []
+        if path:
+            with open(path, encoding='utf-8') as file:
+                data = json.load(file)
+            # the words for the functions lie behind .bss: the rest of its last page is there, zero, and nothing uses it
+            slots = align(version.segments[-1][1], 4)
+            if len(data['hooks']) * 4 > align(slots, PAGE) - slots:
+                sys.exit('there is no room for the words of the hooks')
+            self.hooks = [Hook(hook, slots + 4 * i) for i, hook in enumerate(data['hooks'])]
+            self.changes = [(int(change['address'], 16), int(change['value'], 16)) for change in data['changes']]
 
 
 def load_symbols(paths):
@@ -99,6 +134,8 @@ class Elf:
 
 # defined by the linker script
 LINKER_SYMBOLS = {'__init_array_start', '__init_array_end'}
+# leaf/dHook.h
+HOOK_PREFIX = 'LeafHook_'
 
 
 def make_imports(args):
@@ -107,20 +144,27 @@ def make_imports(args):
     loader: a linker script with the plain addresses, because the loader is a part of code.bin, and with its place."""
     version = Version(args.version)
     known = load_symbols(args.symbols)
+    slots = {HOOK_PREFIX + hook.name: hook.slot for hook in Project(args.hooks, version).hooks}
     needed, defined = set(), set()
     for path in args.objects:
         for symbol in Elf(path).symbols:
             (needed if symbol.section == SHN_UNDEF else defined).add(symbol.name)
     needed = sorted(needed - defined - LINKER_SYMBOLS - {''})
-    missing = [symbol for symbol in needed if symbol not in known]
+    missing = [symbol for symbol in needed if symbol not in known and symbol not in slots]
     if missing:
         sys.exit(f'{version.name}: these need an address in symbols.txt (README.md, "Functions of the game"):\n    '
                  + '\n    '.join(missing))
 
     lines = []
     if args.format == 'loader':
-        lines.append(f'MEMORY {{ PATCH (rx) : ORIGIN = 0x{version.patch_address:08X}, LENGTH = 0x{version.patch_size:X} }}')
+        lines.append(f'MEMORY {{ PATCH (rx) : ORIGIN = 0x{version.patch_address:08X}, LENGTH = 0x{version.patch_size:X}')
+        lines.append(f'         PATCH_DATA (r) : ORIGIN = 0x{version.patch_data:08X}, LENGTH = 0x{PATCH_DATA_SIZE:X} }}')
     for symbol in needed:
+        if symbol in slots:
+            # (a plain number: the word lies behind the segments, so it cannot be imported)
+            lines += [f'.section .rodata.{symbol}, "a", %progbits', '.align 2', f'.global {symbol}', f'{symbol}:',
+                      f'    .word 0x{slots[symbol]:08X}', '']
+            continue
         address = known[symbol]
         if args.format == 'loader':
             if address & 1 and version.is_code(address):
@@ -141,6 +185,8 @@ def make_imports(args):
 # relocation is an import from the static module (code.bin) by segment and offset, everything else is an internal relocation
 
 PAGE = 0x1000
+PATCH_DATA_SIZE = 0x40
+LAYERED_FS_PATH_SIZE = 39   # findLayeredFsPayloadOffset in patcher.c of Luma3DS
 HEADER_SIZE = 0x180
 SEGMENTS = ('.text', '.rodata', '.data', '.bss')
 TEXT, RODATA, DATA, BSS = range(4)
@@ -312,11 +358,48 @@ CODE_BASE = 0x00100000
 EOF_OFFSET = 0x454F46       # a record at this offset looks like the end of the file
 
 
-def branch_link(source, target):
+def branch(source, target, instruction=0xEB):
     distance = target - (source + 8)
     if not -0x2000000 <= distance < 0x2000000 or distance & 3:
         sys.exit(f'0x{source:08X} cannot call 0x{target:08X}')
-    return 0xEB000000 | distance >> 2 & 0xFFFFFF
+    return instruction << 24 | distance >> 2 & 0xFFFFFF
+
+
+def branch_target(source, word):
+    """the function that an ARM bl, b or blx calls (bit 0 is set for a Thumb function)"""
+    if word >> 25 & 7 != 5:
+        sys.exit(f'0x{source:08X}: 0x{word:08X} is not a call')
+    distance = (word & 0xFFFFFF ^ 0x800000) - 0x800000 << 2
+    if word >> 28 == 0xF:
+        return source + 8 + distance + (word >> 23 & 2) | 1
+    return source + 8 + distance
+
+
+def make_stub(hook, address, slots, pool):
+    """calls the function in the word of the hook, or the original one as long as there is none.
+    slots: the first word of all hooks, pool: where this address lies"""
+    code = [0xE59FC000 | pool - (address + 8),      # ldr ip, =slots
+            0xE59CC000 | hook.slot - slots,         # ldr ip, [ip, #...]
+            0xE35C0000,                             # cmp ip, #0
+            0x112FFF1C]                             # bxne ip
+    if hook.function & 1:
+        code += [0xE51FF004, hook.function]         # ldr pc, =function
+    else:
+        code += [branch(address + 16, hook.function, 0xEA)]
+    return struct.pack(f'<{len(code)}I', *code)
+
+
+def make_stubs(hooks, begin):
+    """(the code of all hooks, the address of each)"""
+    if not hooks:
+        return b'', []
+    slots = hooks[0].slot
+    addresses, pool = [], begin
+    for hook in hooks:
+        addresses.append(pool)
+        pool += 24 if hook.function & 1 else 20
+    stubs = [make_stub(hook, address, slots, pool) for hook, address in zip(hooks, addresses)]
+    return b''.join(stubs) + struct.pack('<I', slots), addresses
 
 
 def record(address, data):
@@ -330,13 +413,24 @@ def make_ips(args):
     version = Version(args.version)
     elf = Elf(args.input)
     _, loader = elf.section('.patch')
-    changes = [(loader.address, loader.data)]
+    _, constants = elf.section('.patch_data')
+    project = Project(args.hooks, version)
+    stubs, addresses = make_stubs(project.hooks, loader.address + len(loader.data))
+    patch = bytes(loader.data) + stubs
+    changes = [(constants.address, constants.data)]
+    for hook, stub in zip(project.hooks, addresses):
+        for address, original in hook.calls:
+            # (blx becomes bl: the code here is ARM)
+            changes.append((address, struct.pack('<I', branch(address, stub, 0xEB if original >> 28 == 0xF else original >> 24))))
+    if len(patch) > version.patch_size:
+        sys.exit(f'the loader with the hooks needs 0x{len(patch):X} bytes, more than the 0x{version.patch_size:X} of its place')
+    changes.append((loader.address, patch))
     for address, name in version.hooks:
         target = elf.by_name.get(name)
         if not target:
             sys.exit(f'{name} is not in the loader')
-        changes.append((address, struct.pack('<I', branch_link(address, target.value))))
-    changes += [(address, struct.pack('<I', value)) for address, value in version.changes]
+        changes.append((address, struct.pack('<I', branch(address, target.value))))
+    changes += [(address, struct.pack('<I', value)) for address, value in version.changes + project.changes]
     with open(args.output, 'wb') as file:
         file.write(b'PATCH' + b''.join(record(*change) for change in sorted(changes)) + b'EOF')
 
@@ -350,6 +444,7 @@ def main():
         result.set_defaults(function=function)
         result.add_argument('--version', required=True)
         result.add_argument('--output', required=True)
+        result.add_argument('--hooks', help='hooks.json of the project')
         return result
 
     imports = command('imports', make_imports)

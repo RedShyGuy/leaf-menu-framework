@@ -1,9 +1,8 @@
 #include "game/dMessageFile.h"
 
 #include "dRomFile.h"
-#include "Other/dRegion.h"
+#include "game/dLanguage.h"
 #include "script/dStrMgr.h"
-#include "script/dTalkSystem.h"
 #include "sead/seadHeap.h"
 #include "sead/seadNew.h"
 #include "ssys/ma/dFileData.h"
@@ -13,21 +12,11 @@ namespace game {
 namespace {
 const s32 FILE_ALIGNMENT = 16;
 const s32 LIST_ALIGNMENT = 4;
-const s32 REGION_NUM = 10;
-
-// the message binary of a language: the file starts with one of these per language
-struct LanguageEntry
-{
-    u32 offset;
-    u32 size;
-};
 
 // the message binary of the console's language as a list of its own (NULL: no memory)
 script::StrMgr::File* CreateList(const char* name, const u8* file, sead::Heap* heap)
 {
-    const s32 region = GetRegion();
-    const s32 language = static_cast<u32>(region) < REGION_NUM ? script::TalkFile::s_RegionLanguages[region] : 0;
-    const LanguageEntry& entry = reinterpret_cast<const LanguageEntry*>(file)[language];
+    const LanguageEntry& entry = reinterpret_cast<const LanguageEntry*>(file)[GetLanguage()];
 
     // (the game deletes the list and frees the copy with m_pHeap)
     script::StrMgr::File* list = new (heap, LIST_ALIGNMENT) script::StrMgr::File();

@@ -33,6 +33,14 @@ struct Plugin
         plugin.settingsSize = sizeof(T);
         return plugin;
     }
+    // A page of switches that protect the player. It belongs to no cheat, so a button with a shield opens it from the first page;
+    // the shield warns while one of the switches is off. folder: leaf::Folder("Protection", ENTRIES)
+    constexpr Plugin Protection(const Entry& folder) const
+    {
+        Plugin plugin = *this;
+        plugin.protection = folder;
+        return plugin;
+    }
     // called once when the game starts
     constexpr Plugin OnStart(void (*function)()) const
     {
@@ -51,6 +59,7 @@ struct Plugin
     // --- for the framework
     const char* messageFile;
     Entry root;
+    Entry protection; // (without entries: there is none)
     void* settings = NULL;
     u32 settingsSize = 0;
     void (*onStart)() = NULL;

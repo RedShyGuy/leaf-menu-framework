@@ -16,12 +16,16 @@ You write a list of entries and what they do. The framework does the rest, up to
 | `Number` | the number pad of the game |
 | `Text` | the keyboard of the game, with your title and one of 38 pictures |
 | `Button` | starts something; it can ask first and show a message (info, warning, error) |
+| `OpenCatalog` | many things as pictures, in groups and with a search; with favorites and a window for building, if you want |
+| `OpenPainter` | a square on the ground that paints with up to five values, e.g. the grass |
 | `Folder` | a page with more entries, up to 8 deep |
 
 - **Help texts** on the upper screen for every entry
 - **Settings are saved** on the SD card, in a file of their own
 - **7 languages:** English, Spanish, French, Italian, German, Japanese (with readings above the kanji) and Korean
 - **All 8 versions of the game** in one .zip: America, Europe, Japan and Korea, each with update 1.5 and as *Welcome amiibo*
+- **The title screen shows** that the menu is there: its name and version, below left
+- **A message at the start** advises against another plugin (.3gx) that runs at the same time
 - **Works everywhere** the game lets you open a menu, also online
 - **Easy to install:** unpack the .zip to the SD card and turn on *Enable game patching* in Luma3DS
 
@@ -36,7 +40,7 @@ cmake --build --preset default
 ```
 
 This makes the test menu, `build/default/leaf-testmenu-0.1.0.zip`. It has every building block once and changes nothing in the
-game. In the game, **SELECT** opens the menu.
+game. In the game, **SELECT** opens the menu, or the window with pictures again if everything was closed from there.
 
 If a menu does not start, build with the preset `diagnose` instead of `default`: the game then stops with a crash dump at the
 step that failed.
@@ -105,9 +109,13 @@ const leaf::Plugin& leaf::GetPlugin() { return PLUGIN; }
 
 Then build it: `cmake -S . -B build -G Ninja` and `cmake --build build`. The result is `build/my-menu-1.0.0.zip`.
 
-Everything an entry can do is explained in [dEntry.h](framework/api/include/leaf/dEntry.h) and
-[dPlugin.h](framework/api/include/leaf/dPlugin.h).
+Everything an entry can do is explained in [dEntry.h](framework/api/include/leaf/dEntry.h),
+[dCatalog.h](framework/api/include/leaf/dCatalog.h), [dPainter.h](framework/api/include/leaf/dPainter.h) and [dPlugin.h](framework/api/include/leaf/dPlugin.h).
 
+- A button can ask first (`leaf::Question`), open a list (`leaf::Pick`), let somebody of the game talk (`leaf::Say`) or close the
+  menu (`leaf::Close`). One can lead to the next.
+- `Protection(folder)` in the plugin puts a shield on the first page. It opens the folder and warns while one of its switches is
+  off.
 - `EachFrame` also runs before the town is loaded: check the pointers of the game for `NULL`.
 - Add new settings at the end of the structure. 0 should mean "as in the original game".
 - Only one menu can be on the SD card at a time.
@@ -121,6 +129,9 @@ To change something in the game, call its functions:
 2. **Add its address** for each version of the game: `CONFIG config` in `leaf_add_menu`, and a file
    `config/<title ID>/symbols.txt` with lines like `002FBA40 _Z18SvGetCurrentPlayerv`. If one is missing, the build stops and
    tells you its name.
+
+If a function of the game has to do something else, a function of yours can be called instead: `config/<title ID>/hooks.json` and
+[dHook.h](framework/api/include/leaf/dHook.h). That is the last resort.
 
 A wrong address crashes the game, so check each one. To build for one version only while you try things:
 `-DLEAF_TITLES=0004000000086300`.

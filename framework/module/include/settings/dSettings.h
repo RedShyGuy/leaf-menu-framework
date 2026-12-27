@@ -10,7 +10,8 @@ namespace settings {
 struct MenuSettings
 {
     // (0 is how it starts)
-    u8 isInfoHidden; // no texts about the entries on the upper screen
+    u8 isInfoHidden;  // no texts about the entries on the upper screen
+    u8 isPluginKnown; // the player has been told of the plugin that is loaded beside the menu
 };
 extern MenuSettings g_MenuSettings;
 

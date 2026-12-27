@@ -1,7 +1,11 @@
 #include "game/dProcessTable.h"
 
-#include "menu/dBsLeafMenuMgr.h"
+#include "menu/dBsLeafBuilder.h"
+#include "menu/dBsLeafCatalog.h"
 #include "menu/dBsLeafMenu.h"
+#include "menu/dBsLeafMenuMgr.h"
+#include "menu/dBsLeafPainter.h"
+#include "menu/dBsLeafTitle.h"
 #include "sead/seadHeap.h"
 
 namespace leaf {
@@ -18,12 +22,23 @@ struct ProcessClass
     ProcessFactory factory;
 };
 
-// (the priorities are behind those of the game: the menus calculate and draw last)
+// The priorities are behind those of the game: the menus calculate and draw last. Only the catalog and the windows
+// with a square calculate as early as the menus of the game (BsMenuItem): what a press puts into the field has to be there before BsFgProc (623) goes through its
+// objects, else it is drawn once at its end before it starts to move.
+const u16 CALC_PRIORITY_GAME_MENU = 544;
 const ProcessClass s_Classes[] = {
     {{PROC_BS_LEAF_MENU_MGR, "BsLeafMenuMgr", 0x1000, 0x1000},
      {&Process::Create<menu::BsLeafMenuMgr>, &Process::Destroy}},
     {{PROC_BS_LEAF_MENU, "BsLeafMenu", 0x1001, 0x1001},
      {&Process::Create<menu::BsLeafMenu>, &Process::Destroy}},
+    {{PROC_BS_LEAF_CATALOG, "BsLeafCatalog", CALC_PRIORITY_GAME_MENU, 0x1001},
+     {&Process::Create<menu::BsLeafCatalog>, &Process::Destroy}},
+    {{PROC_BS_LEAF_BUILDER, "BsLeafBuilder", CALC_PRIORITY_GAME_MENU, 0x1001},
+     {&Process::Create<menu::BsLeafBuilder>, &Process::Destroy}},
+    {{PROC_BS_LEAF_PAINTER, "BsLeafPainter", CALC_PRIORITY_GAME_MENU, 0x1001},
+     {&Process::Create<menu::BsLeafPainter>, &Process::Destroy}},
+    {{PROC_BS_LEAF_TITLE, "BsLeafTitle", 0x1001, 0x1001},
+     {&Process::Create<menu::BsLeafTitle>, &Process::Destroy}},
 };
 const s32 CLASS_NUM = sizeof(s_Classes) / sizeof(s_Classes[0]);
 static_assert(CLASS_NUM == PROC_LEAF_END - PROC_LEAF_BEGIN, "a process class without a table entry");

@@ -12,9 +12,9 @@ namespace {
 const f32 TEXT_WIDTH = 256.0f;
 const s32 TEXT_LINES = 4;
 const f32 TEXT_Y = 11.0f;
-// a question: the line below it says that it cannot be undone
-const s32 QUESTION_LINES = 3;
-const f32 QUESTION_Y = 24.0f;
+// when the line below it says that it cannot be undone
+const s32 UNDO_LINES = 3;
+const f32 UNDO_Y = 24.0f;
 const f32 YES_WIDTH = 96.0f; // (the bubble is narrow at the bottom)
 // how dark the board gets behind it
 const s32 BLACK_ALPHA = 150;
@@ -49,22 +49,21 @@ void LeafMenuMessage::Setup(::Layout* layout)
     SetFrame(0);
 }
 
-void LeafMenuMessage::Open(const char* file, const Message& message)
+void LeafMenuMessage::Open(const char* file, const Message& message, bool canUndo)
 {
-    m_Text.SetLineMax(TEXT_LINES);
+    m_Text.SetLineMax(canUndo ? TEXT_LINES : UNDO_LINES);
     m_Text.Set(file, message.label);
-    Show(message.kind, false);
+    pane::SetVisible(*m_pLayout, "T_msg_undo", !canUndo);
+    m_pLayout->FindPane("T_msg")->SetTranslate(nn::math::VEC3(0.0f, canUndo ? TEXT_Y : UNDO_Y, 0.0f));
+    if (message.kind == Message::KIND_QUESTION) {
+        m_Yes.Set(file, message.yesLabel, 0.0f, YES_WIDTH);
+        Show(Message::KIND_WARNING);
+    } else {
+        Show(message.kind);
+    }
 }
 
-void LeafMenuMessage::OpenQuestion(const char* file, const Entry& entry)
-{
-    m_Text.SetLineMax(QUESTION_LINES);
-    m_Text.Set(file, entry.confirmLabel);
-    m_Yes.Set(file, entry.label, 0.0f, YES_WIDTH);
-    Show(Message::KIND_WARNING, true);
-}
-
-void LeafMenuMessage::Show(Message::Kind kind, bool isQuestion)
+void LeafMenuMessage::Show(Message::Kind kind)
 {
     for (s32 i = 0; i < Message::KIND_NUM; i++) {
         pane::SetVisible(*m_pLayout, LOOKS[i].edge, i == kind);
@@ -72,8 +71,6 @@ void LeafMenuMessage::Show(Message::Kind kind, bool isQuestion)
             pane::SetVisible(*m_pLayout, LOOKS[i].sign, i == kind);
         }
     }
-    pane::SetVisible(*m_pLayout, "T_msg_undo", isQuestion);
-    m_pLayout->FindPane("T_msg")->SetTranslate(nn::math::VEC3(0.0f, isQuestion ? QUESTION_Y : TEXT_Y, 0.0f));
     m_IsOpen = true;
     SoundMgr::PlaySound(LOOKS[kind].sound, 0.0f);
 }

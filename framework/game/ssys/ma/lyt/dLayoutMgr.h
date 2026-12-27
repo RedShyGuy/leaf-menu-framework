@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "nw/lyt/lyt_GraphicsResource.h"
+#include "ssys/st/dList.h"
 
 namespace ssys::ma::lyt {
 class Base2D;
@@ -15,8 +16,11 @@ public:
 
     static LayoutMgr* s_pInstance;
 
-    alignas(4) u8 m_DrawListA[0xC];                        // 0x04 the upper screen, LayoutList
-    alignas(4) u8 m_DrawListB[0xC];                        // 0x10 the lower screen, LayoutList
+    virtual ~LayoutMgr();
+
+    st::List m_DrawListA;                          // 0x04 the layouts of the upper screen in this frame
+    st::List m_DrawListB;                          // 0x10 the lower screen
     nw::lyt::GraphicsResource m_Resource;          // 0x1C
 };
+static_assert(offsetof(LayoutMgr, m_Resource) == 0x1C);
 } // namespace ssys::ma::lyt

@@ -11,10 +11,13 @@
     "Off": {"en": "Off", "es": "No", "fr": "Non", "it": "No", "de": "Aus", "ja": "オフ", "ko": "끔"},
     "On": {"en": "On", "es": "Sí", "fr": "Oui", "it": "Sì", "de": "An", "ja": "オン", "ko": "켬"},
     "Start": {"en": "Start", "es": "Iniciar", "fr": "Lancer", "it": "Avvia", "de": "Start", "ja": "スタート", "ko": "시작"},
+    "Open": {"en": "Open", "es": "Abrir", "fr": "Ouvrir", "it": "Apri", "de": "Öffnen", "ja": "ひらく", "ko": "열기"},
     "Close": {"en": "Close", "es": "Cerrar", "fr": "Fermer", "it": "Chiudi", "de": "Schließen", "ja": "とじる", "ko": "닫기"},
     "Back": {"en": "Back", "es": "Volver", "fr": "Retour", "it": "Indietro", "de": "Zurück", "ja": "もどる", "ko": "뒤로"},
     "Ok": {"en": "OK", "es": "Aceptar", "fr": "OK", "it": "OK", "de": "OK", "ja": "OK", "ko": "확인"},
     "Cancel": {"en": "Cancel", "es": "Cancelar", "fr": "Annuler", "it": "Annulla", "de": "Abbrechen", "ja": "やめる", "ko": "취소"},
+    "Next": {"en": "Next", "es": "Seguir", "fr": "Suite", "it": "Avanti", "de": "Weiter", "ja": "つぎへ", "ko": "다음"},
+    "Skip": {"en": "Skip", "es": "Saltar", "fr": "Passer", "it": "Salta", "de": "Überspringen", "ja": "とばす", "ko": "건너뛰기"},
     "NoUndo": {
         "en": "You cannot undo this.",
         "es": "No se puede deshacer.",
@@ -25,6 +28,98 @@
         "ko": "되돌릴 수 없습니다."
     },
     "Max": {"en": "Max.", "es": "Máx.", "fr": "Max.", "it": "Max.", "de": "Max.", "ja": "さいだい", "ko": "최대"},
+    "Search": {
+        "en": "What are you looking for?",
+        "es": "¿Qué buscas?",
+        "fr": "Que cherches-tu ?",
+        "it": "Cosa cerchi?",
+        "de": "Wonach suchst du?",
+        "ja": "なにを さがしますか？",
+        "ko": "무엇을 찾나요?"
+    },
+    "Results": {
+        "en": "Results",
+        "es": "Resultados",
+        "fr": "Résultats",
+        "it": "Risultati",
+        "de": "Ergebnisse",
+        "ja": "みつかったもの",
+        "ko": "검색 결과"
+    },
+    "NothingFound": {
+        "en": "Nothing found.",
+        "es": "No hay resultados.",
+        "fr": "Aucun résultat.",
+        "it": "Nessun risultato.",
+        "de": "Nichts gefunden.",
+        "ja": "みつかりませんでした。",
+        "ko": "찾지 못했습니다."
+    },
+    "Favorites": {
+        "en": "Favorites",
+        "es": "Favoritos",
+        "fr": "Favoris",
+        "it": "Preferiti",
+        "de": "Favoriten",
+        "ja": "おきにいり",
+        "ko": "즐겨찾기"
+    },
+    "NoFavorites": {
+        "en": "Select one and press .",
+        "es": "Elige algo y pulsa .",
+        "fr": "Choisis puis appuie sur .",
+        "it": "Scegli e premi .",
+        "de": "Etwas auswählen, dann .",
+        "ja": "えらんで を おしてね。",
+        "ko": "고른 다음 를 누르세요."
+    },
+    "FavoritesFull_Text": {
+        "en": "There is no room for more\nfavorites. Take the star\nfrom another one first.",
+        "es": "No caben más favoritos.\nQuita antes la estrella\na otro.",
+        "fr": "Il n'y a plus de place pour\ndes favoris. Enlève d'abord\nune étoile.",
+        "it": "Non c'è più posto per altri\npreferiti. Togli prima una\nstella.",
+        "de": "Mehr Favoriten passen nicht.\nNimm zuerst einem anderen\nden Stern weg.",
+        "ja": "おきにいりが いっぱいです。\nさきに ほかの ほしを\nはずしてください。",
+        "ko": "즐겨찾기가 가득 찼습니다.\n먼저 다른 별을\n빼 주세요."
+    },
+    "FavoritesSelect_Text": {
+        "en": "Select something first.\nThen it gets the star.",
+        "es": "Primero elige algo. Luego\nrecibirá la estrella.",
+        "fr": "Choisis d'abord quelque\nchose. Il recevra alors\nl'étoile.",
+        "it": "Prima scegli qualcosa. Poi\nriceverà la stella.",
+        "de": "Wähle zuerst etwas aus.\nDann bekommt es den Stern.",
+        "ja": "さきに どれか えらんでね。\nほしが つきます。",
+        "ko": "먼저 하나를 고르세요.\n그러면 별이 붙습니다."
+    },
+    "FavoritesNone_Text": {
+        "en": "You have no favorites yet.\nSelect something in the list\nand give it the star.",
+        "es": "Aún no tienes favoritos.\nElige algo en la lista\ny ponle la estrella.",
+        "fr": "Tu n'as pas encore de\nfavoris. Choisis dans la\nliste et mets l'étoile.",
+        "it": "Non hai ancora preferiti.\nScegli dalla lista e metti\nla stella.",
+        "de": "Du hast noch keine Favoriten.\nWähle etwas in der Liste aus\nund gib ihm den Stern.",
+        "ja": "おきにいりが まだ ありません。\nリストで えらんで\nほしを つけてください。",
+        "ko": "아직 즐겨찾기가 없습니다.\n목록에서 골라\n별을 붙여 주세요."
+    },
+    "Build": {"en": "Build", "es": "Construir", "fr": "Construire", "it": "Costruisci", "de": "Bauen", "ja": "まちづくり", "ko": "꾸미기"},
+    "BuildSize_1": {"en": "1×1", "es": "1×1", "fr": "1×1", "it": "1×1", "de": "1×1", "ja": "1×1", "ko": "1×1"},
+    "BuildSize_3": {"en": "3×3", "es": "3×3", "fr": "3×3", "it": "3×3", "de": "3×3", "ja": "3×3", "ko": "3×3"},
+    "BuildSize_5": {"en": "5×5", "es": "5×5", "fr": "5×5", "it": "5×5", "de": "5×5", "ja": "5×5", "ko": "5×5"},
+    "Place": {"en": "Place", "es": "Poner", "fr": "Poser", "it": "Metti", "de": "Setzen", "ja": "おく", "ko": "놓기"},
+    "Copy": {"en": "Copy", "es": "Copiar", "fr": "Copier", "it": "Copia", "de": "Kopieren", "ja": "コピー", "ko": "복사"},
+    "Remove": {"en": "Remove", "es": "Quitar", "fr": "Enlever", "it": "Togli", "de": "Entfernen", "ja": "けす", "ko": "지우기"},
+    "Replace": {"en": "Replace", "es": "Reemplazar", "fr": "Remplacer", "it": "Sostituisci", "de": "Ersetzen", "ja": "おきかえ", "ko": "바꾸기"},
+    "NextFavorite": {"en": "Next Favorite", "es": "Siguiente favorito", "fr": "Favori suivant", "it": "Prossimo preferito", "de": "Nächster Favorit", "ja": "つぎの おきにいり", "ko": "다음 즐겨찾기"},
+    "Paint": {"en": "Paint", "es": "Pintar", "fr": "Peindre", "it": "Dipingi", "de": "Malen", "ja": "ぬる", "ko": "칠하기"},
+    "VersionNumber": {"en": "@VERSION@", "es": "@VERSION@", "fr": "@VERSION@", "it": "@VERSION@", "de": "@VERSION@", "ja": "@VERSION@", "ko": "@VERSION@"},
+    "Plugin_Text": {
+        "en": "Leaf Menu:\nA plugin (3GX) is running as well.\n\nBoth change the game, and together\nthey can make it crash. Please use\nonly one of them.\n\nYou do not need a plugin to play\nonline with Pretendo.",
+        "es": "Leaf Menu:\nTambién hay un plugin (3GX) activo.\n\nAmbos modifican el juego y juntos\npueden bloquearlo. Usa solo uno\nde los dos.\n\nPara jugar en línea con Pretendo\nno necesitas ningún plugin.",
+        "fr": "Leaf Menu :\nUn plugin (3GX) est aussi actif.\n\nTous deux modifient le jeu et peuvent\nle faire planter ensemble. Utilise\nseulement l'un des deux.\n\nPour jouer en ligne avec Pretendo,\ntu n'as pas besoin de plugin.",
+        "it": "Leaf Menu:\nÈ attivo anche un plugin (3GX).\n\nEntrambi modificano il gioco e insieme\npossono bloccarlo. Usa solo uno\ndei due.\n\nPer giocare online con Pretendo\nnon serve alcun plugin.",
+        "de": "Leaf Menu:\nEs läuft auch ein Plugin (3GX).\n\nBeide verändern das Spiel, zusammen\nkann es abstürzen. Benutze bitte\nnur eins von beiden.\n\nFür das Online-Spiel mit Pretendo\nbrauchst du kein Plugin.",
+        "ja": "Leaf Menu：\nほかの プラグイン（3GX）も\nうごいています。\n\nいっしょに つかうと ゲームが\nとまることが あります。\nどちらか ひとつだけ\nつかってください。\n\nPretendoの オンラインに\nプラグインは いりません。",
+        "ko": "Leaf Menu:\n다른 플러그인(3GX)도 실행 중입니다.\n\n함께 사용하면 게임이 멈출 수\n있습니다. 둘 중 하나만\n사용해 주세요.\n\nPretendo 온라인 플레이에는\n플러그인이 필요 없습니다."
+    },
     "NotSaved_Text": {
         "en": "Your changes could not be\nsaved. They are gone when\nyou close the game. Is the\nSD card full or locked?",
         "es": "No se pudo guardar.\nPerderás tus cambios al\ncerrar el juego. ¿Está llena\no bloqueada la tarjeta SD?",

@@ -6,8 +6,13 @@
 #include "game/dGameScreen.h"
 #include "game/dMessageFile.h"
 #include "game/dProcessTable.h"
+#include "leaf/dPainter.h"
 #include "leaf/dPlugin.h"
+#include "menu/dBsLeafBuilder.h"
+#include "menu/dBsLeafCatalog.h"
 #include "menu/dBsLeafMenu.h"
+#include "menu/dBsLeafPainter.h"
+#include "menu/dBsLeafTitle.h"
 #include "menu/dLeafMenuEntry.h"
 #include "menu/dLeafMenuInput.h"
 #include "menu/dLeafMenuKeyboard.h"
@@ -56,24 +61,62 @@ void BsLeafMenuMgr::RequestMenu()
     }
 }
 
-bool BsLeafMenuMgr::CreateMenu()
+bool BsLeafMenuMgr::CreateWindow(game::ProcName name)
 {
     // (the heap of the menus, as BsMenuMgr::UpdateRequest)
     sead::ScopedCurrentHeapSetter setter(ssys::ma::lyt::GetAllocator()->m_pHeap);
-    if (oml::framework::ProcessManager::Get()->CreateProcess(game::PROC_BS_LEAF_MENU, this,
-                                                             BsMenuMgr::MENU_NO_PROCESS, 0) == NULL) {
+    if (oml::framework::ProcessManager::Get()->CreateProcess(name, this, BsMenuMgr::MENU_NO_PROCESS, 0) ==
+        NULL) {
         Diagnose(DIAGNOSE_MENU);
         return false;
     }
-    m_State = STATE_MENU;
     return true;
+}
+
+void BsLeafMenuMgr::OpenWindow(game::ProcName name, State state)
+{
+    if (!m_IsStageEnded && CreateWindow(name)) {
+        m_State = state;
+    } else {
+        ReturnToGame();
+    }
+}
+
+void BsLeafMenuMgr::OpenKeyboard(const char* file, const Entry& entry)
+{
+    m_pTextEntry = &entry;
+    if (keyboard::Open(file, entry)) {
+        m_State = STATE_KEYBOARD;
+    } else {
+        OpenWindow(game::PROC_BS_LEAF_MENU, STATE_MENU);
+    }
+}
+
+BsLeafMenuMgr::State BsLeafMenuMgr::GetNextState() const
+{
+    // (this may be another place, where building or painting does not work)
+    if (m_pEntry != NULL && m_pEntry->kind == Entry::KIND_PAINTER && m_pEntry->painter->check().IsNone()) {
+        return STATE_PAINTER;
+    }
+    if (m_pEntry == NULL || m_pEntry->kind != Entry::KIND_CATALOG) {
+        return STATE_MENU;
+    }
+    return m_IsBuilding && m_pEntry->catalog->builder->check().IsNone() ? STATE_BUILDER : STATE_CATALOG;
 }
 
 void BsLeafMenuMgr::OpenMenu()
 {
     m_IsStageEnded = false;
-    if (!game::IsStageEnding() && CreateMenu()) {
+    BsLeafCatalog::SetPicking(false);
+    BsLeafBuilder::SetReplacing(false);
+    const State next = GetNextState();
+    const game::ProcName name = next == STATE_BUILDER   ? game::PROC_BS_LEAF_BUILDER
+                                : next == STATE_PAINTER ? game::PROC_BS_LEAF_PAINTER
+                                : next == STATE_CATALOG ? game::PROC_BS_LEAF_CATALOG
+                                                        : game::PROC_BS_LEAF_MENU;
+    if (!game::IsStageEnding() && CreateWindow(name)) {
         game::HideGameScreen();
+        m_State = next;
     } else {
         demo::EndPlayerThink();
         m_State = STATE_IDLE;
@@ -99,6 +142,9 @@ void BsLeafMenuMgr::UpdateIdle()
     if (!m_IsReady) {
         m_IsReady = Prepare(&missing);
     }
+    if (m_IsReady) {
+        BsLeafTitle::Update();
+    }
     if (!IsOpenTrig()) {
         return;
     }
@@ -114,21 +160,83 @@ void BsLeafMenuMgr::UpdateMenu()
     if (BsLeafMenu::s_pInstance != NULL) {
         return;
     }
-    m_pTextEntry = BsLeafMenu::TakeTextEntry();
-    if (m_pTextEntry == NULL || m_IsStageEnded) {
+    m_pEntry = BsLeafMenu::TakeNextEntry();
+    m_CloseFunction = BsLeafMenu::TakeCloseFunction();
+    if (m_pEntry == NULL || m_IsStageEnded) {
         ReturnToGame();
-    } else if (keyboard::Open(*m_pTextEntry)) {
-        m_State = STATE_KEYBOARD;
-    } else if (!CreateMenu()) {
+    } else if (m_pEntry->kind == Entry::KIND_CATALOG) {
+        BsLeafCatalog::SetEntry(*m_pEntry);
+        OpenWindow(game::PROC_BS_LEAF_CATALOG, STATE_CATALOG);
+    } else if (m_pEntry->kind == Entry::KIND_PAINTER) {
+        BsLeafPainter::SetEntry(*m_pEntry);
+        OpenWindow(game::PROC_BS_LEAF_PAINTER, STATE_PAINTER);
+    } else {
+        OpenKeyboard(GetPlugin().messageFile, *m_pEntry);
+    }
+}
+
+void BsLeafMenuMgr::UpdateCatalog()
+{
+    if (BsLeafCatalog::s_pInstance != NULL) {
+        return;
+    }
+    m_CloseFunction = BsLeafCatalog::TakeCloseFunction();
+    m_IsBuilding = BsLeafCatalog::IsPicking();
+    if (BsLeafCatalog::GetResult() == BsLeafCatalog::RESULT_CLOSE || m_IsStageEnded) {
         ReturnToGame();
+    } else if (BsLeafCatalog::GetResult() == BsLeafCatalog::RESULT_SEARCH) {
+        OpenKeyboard(MESSAGE_FILE, BsLeafCatalog::GetSearchEntry());
+    } else if (BsLeafCatalog::GetResult() == BsLeafCatalog::RESULT_BUILD) {
+        BsLeafBuilder::SetEntry(*m_pEntry, BsLeafCatalog::GetSelectedItem());
+        OpenWindow(game::PROC_BS_LEAF_BUILDER, STATE_BUILDER);
+    } else if (BsLeafCatalog::IsPicking()) {
+        // (nothing was picked: the last thing stays)
+        OpenWindow(game::PROC_BS_LEAF_BUILDER, STATE_BUILDER);
+    } else {
+        OpenWindow(game::PROC_BS_LEAF_MENU, STATE_MENU);
+    }
+}
+
+void BsLeafMenuMgr::UpdateBuilder()
+{
+    if (BsLeafBuilder::s_pInstance != NULL) {
+        return;
+    }
+    if (BsLeafBuilder::GetResult() == BsLeafBuilder::RESULT_CLOSE || m_IsStageEnded) {
+        m_IsBuilding = true;
+        ReturnToGame();
+        return;
+    }
+    const bool isPicking = BsLeafBuilder::GetResult() == BsLeafBuilder::RESULT_PICK;
+    BsLeafCatalog::SetPicking(isPicking);
+    if (!isPicking) {
+        BsLeafBuilder::SetReplacing(false);
+    }
+    OpenWindow(game::PROC_BS_LEAF_CATALOG, STATE_CATALOG);
+}
+
+void BsLeafMenuMgr::UpdatePainter()
+{
+    if (BsLeafPainter::s_pInstance != NULL) {
+        return;
+    }
+    if (BsLeafPainter::GetResult() == BsLeafPainter::RESULT_CLOSE || m_IsStageEnded) {
+        ReturnToGame();
+    } else {
+        OpenWindow(game::PROC_BS_LEAF_MENU, STATE_MENU);
     }
 }
 
 void BsLeafMenuMgr::UpdateKeyboard()
 {
     // (the map is still away)
-    if (keyboard::Update(*m_pTextEntry) && (m_IsStageEnded || !CreateMenu())) {
-        ReturnToGame();
+    if (!keyboard::Update(*m_pTextEntry)) {
+        return;
+    }
+    if (m_pEntry->kind == Entry::KIND_CATALOG) {
+        OpenWindow(game::PROC_BS_LEAF_CATALOG, STATE_CATALOG);
+    } else {
+        OpenWindow(game::PROC_BS_LEAF_MENU, STATE_MENU);
     }
 }
 
@@ -136,13 +244,23 @@ void BsLeafMenuMgr::UpdateReturn()
 {
     // the tabs end the order when they are back
     if (!demo::CheckOrder(demo::PLAYER_THINK, false)) {
-        m_State = STATE_IDLE;
+        EndReturn();
         return;
     }
     if (--m_Timer == 0) {
         // (the tabs did not do it)
         demo::EndPlayerThink();
-        m_State = STATE_IDLE;
+        EndReturn();
+    }
+}
+
+void BsLeafMenuMgr::EndReturn()
+{
+    void (*function)() = m_CloseFunction;
+    m_CloseFunction = NULL;
+    m_State = STATE_IDLE;
+    if (function != NULL && !m_IsStageEnded) {
+        function();
     }
 }
 
@@ -161,6 +279,7 @@ oml::framework::Result BsLeafMenuMgr::Calc()
         GetPlugin().onFrame();
     }
     entry::UpdateFolder(GetPlugin().root);
+    entry::UpdateFolder(GetPlugin().protection);
     // (kept: the next place may be there before the end of the menu is seen)
     m_IsStageEnded = m_IsStageEnded || game::IsStageEnding();
     switch (m_State) {
@@ -176,6 +295,15 @@ oml::framework::Result BsLeafMenuMgr::Calc()
         break;
     case STATE_MENU:
         UpdateMenu();
+        break;
+    case STATE_CATALOG:
+        UpdateCatalog();
+        break;
+    case STATE_BUILDER:
+        UpdateBuilder();
+        break;
+    case STATE_PAINTER:
+        UpdatePainter();
         break;
     case STATE_KEYBOARD:
         UpdateKeyboard();

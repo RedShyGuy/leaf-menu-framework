@@ -1,0 +1,9 @@
+{
+    "size": [320, 240],
+    "font": "Garden_msg_size16",
+    "pill": {"cap": "im_cmn_crl64_00", "fill": "im_cmn_base_00"},
+    "materials": {},
+    "panes": [
+        {"type": "text", "name": "T_name", "pos": [-152, 108], "base": "left", "size": [200, 20], "align": "left", "font_size": [14.4, 19.2], "color": "3A9EB7"}
+    ]
+}

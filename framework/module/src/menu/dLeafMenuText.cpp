@@ -127,6 +127,14 @@ void LeafMenuLabel::Set(const char* file, const char* label)
     SetWord(word);
 }
 
+void LeafMenuLabel::SetSymbol(Symbol symbol)
+{
+    script::WordFix<2> word;
+    word.GetWord()[0] = symbol;
+    word.GetWord()[1] = 0;
+    SetWord(word);
+}
+
 void LeafMenuLabel::SetNumber(s32 value)
 {
     script::WordFix<NUMBER_LENGTH> word;

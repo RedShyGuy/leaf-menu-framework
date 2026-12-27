@@ -3,7 +3,6 @@
 #include "Bs/dBsMenuMgr.h"
 #include "Bs/dBsSkb.h"
 #include "dDiagnose.h"
-#include "leaf/dPlugin.h"
 #include "lyt/dAnmObject.h"
 #include "lyt/dTextAreaOneLineComTitle.h"
 #include "menu/dLeafMenuEntry.h"
@@ -50,6 +49,7 @@ enum State
 };
 State s_State;
 BsSkb* s_pKeyboard;
+const char* s_pFile;
 char16 s_Text[TEXT_SIZE_MAX];
 
 const FieldLength& GetFieldLength()
@@ -89,7 +89,7 @@ void SetTitle(const Entry& entry)
     lyt::TextAreaOneLineComTitle* window = static_cast<lyt::TextAreaOneLineComTitle*>(s_pKeyboard->m_pTextArea);
     script::RenderRubySet& title = window->m_Title;
     script::WordFix<TITLE_LENGTH> word;
-    ReadText(&word, GetPlugin().messageFile, entry.titleLabel != NULL ? entry.titleLabel : entry.label);
+    ReadText(&word, s_pFile, entry.titleLabel != NULL ? entry.titleLabel : entry.label);
     FitLine(title.m_pText, title.m_pText->m_FontSize, TITLE_LENGTH - 1, &word);
     title.m_pText2->SetFontSize(title.m_pText->m_FontSize); // (its shadow)
     title.SetText(&word);
@@ -99,7 +99,7 @@ void SetTitle(const Entry& entry)
 }
 } // namespace
 
-bool Open(const Entry& entry)
+bool Open(const char* file, const Entry& entry)
 {
     if (ssys::ma::lyt::GetAllocator()->m_pHeap->getFreeSize() < MEMORY_MIN) {
         Diagnose(DIAGNOSE_MEMORY);
@@ -115,6 +115,7 @@ bool Open(const Entry& entry)
         return false;
     }
     s_pKeyboard->m_IsResultUsed = false;
+    s_pFile = file;
     s_State = STATE_OPENING;
     return true;
 }

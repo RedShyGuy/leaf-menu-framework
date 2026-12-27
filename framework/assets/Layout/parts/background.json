@@ -1,0 +1,14 @@
+{
+    "materials": {
+        "sky": {"texture": "tc_plt_bg", "black": "14970800", "white": "6BB81EFF", "wrap": ["repeat", "repeat"], "scale": [20, 1]},
+        "teeth": {"texture": "im_cmn_toge_00", "black": "238C0F00", "white": "6AB81EFF", "wrap": ["repeat", "clamp"], "scale": [20, 1]},
+        "hill_back": {"texture": "ny_plt_grs", "white": "F2FF00FF", "wrap": ["repeat", "repeat"], "translate": [0, 0.2]},
+        "hill_front": {"texture": "ny_plt_grs", "black": "FFFFFF00", "wrap": ["repeat", "repeat"], "scale": [1, 0.8]}
+    },
+    "panes": [
+        {"type": "picture", "name": "P_teeth", "material": "teeth", "pos": [0, 126], "size": [320, 12]},
+        {"type": "picture", "name": "P_sky", "material": "sky", "size": [320, 240]},
+        {"type": "picture", "name": "P_hill_back", "material": "hill_back", "alpha": 75, "scale": [-1, 1], "size": [320, 240], "uv": [0, 0, 2, 2]},
+        {"type": "picture", "name": "P_hill_front", "material": "hill_front", "alpha": 150, "size": [320, 240], "uv": [0, 0, 2.5, 2], "gradient": ["70E650C6", "5DDA4673"]}
+    ]
+}
