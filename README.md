@@ -38,7 +38,7 @@ cmake --preset default
 cmake --build --preset default
 ```
 
-This makes the test menu, `build/default/leaf-testmenu-1.0.0.zip`. It has every building block once and changes nothing in the
+This makes the test menu, `build/default/leaf-testmenu-1.1.0.zip`. It has every building block once and changes nothing in the
 game. In the game, **SELECT** opens the menu, or the window with pictures again if everything was closed from there.
 
 If a menu does not start, build with the preset `diagnose` instead of `default`: the game then stops with a crash dump at the
@@ -54,7 +54,7 @@ Make a folder with these three files. (Or copy [testmenu](testmenu) and look at 
 cmake_minimum_required(VERSION 3.24)
 
 # the framework: from the folder beside this one, or else its release from GitHub
-set(LEAF_FRAMEWORK_VERSION 1.0.0)
+set(LEAF_FRAMEWORK_VERSION 1.1.0)
 set(LEAF_FRAMEWORK "${CMAKE_CURRENT_SOURCE_DIR}/../leaf-menu-framework")
 if(NOT EXISTS "${LEAF_FRAMEWORK}")
     include(FetchContent)

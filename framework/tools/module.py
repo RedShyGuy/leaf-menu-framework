@@ -32,8 +32,11 @@ class Version:
         # the place of the loader; "replaces": a function that the game never calls and that is overwritten
         patch = data['patch']
         self.patch_address, self.patch_size = int(patch['address'], 16), int(patch['size'], 16)
-        # its constants lie at the end of the last page of .rodata: Luma3DS writes the path for LayeredFS right behind
-        # .rodata, after code.ips is applied
+        # the place of the code for the hooks of the project, a function that the game never calls as well
+        hook_patch = data['hook_patch']
+        self.hook_address, self.hook_size = int(hook_patch['address'], 16), int(hook_patch['size'], 16)
+        # the constants of the loader lie at the end of the last page of .rodata: Luma3DS writes the path for LayeredFS
+        # right behind .rodata, after code.ips is applied
         self.patch_data = align(self.segments[1][1], PAGE) - PATCH_DATA_SIZE
         if self.patch_data < self.segments[1][1] + LAYERED_FS_PATH_SIZE:
             sys.exit(f'{self.name}: there is no room for the constants of the loader behind the path of Luma3DS')
@@ -425,16 +428,17 @@ def make_ips(args):
     _, loader = elf.section('.patch')
     _, constants = elf.section('.patch_data')
     project = Project(args.hooks, version)
-    stubs, addresses = make_stubs(project.hooks, loader.address + len(loader.data))
-    patch = bytes(loader.data) + stubs
+    stubs, addresses = make_stubs(project.hooks, version.hook_address)
     changes = [(constants.address, constants.data)]
     for hook, stub in zip(project.hooks, addresses):
         for address, original in hook.calls:
             # (blx becomes bl: the code here is ARM)
             changes.append((address, struct.pack('<I', branch(address, stub, 0xEB if original >> 28 == 0xF else original >> 24))))
-    if len(patch) > version.patch_size:
-        sys.exit(f'the loader with the hooks needs 0x{len(patch):X} bytes, more than the 0x{version.patch_size:X} of its place')
-    changes.append((loader.address, patch))
+    if len(stubs) > version.hook_size:
+        sys.exit(f'the hooks need 0x{len(stubs):X} bytes, more than the 0x{version.hook_size:X} of their place')
+    if stubs:
+        changes.append((version.hook_address, stubs))
+    changes.append((loader.address, bytes(loader.data)))
     for address, name in version.hooks:
         target = elf.by_name.get(name)
         if not target:

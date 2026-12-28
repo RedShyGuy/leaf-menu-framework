@@ -2,7 +2,7 @@
 # and of the code of a project (README.md).
 cmake_minimum_required(VERSION 3.21)
 # the version of the framework (git tag v<version>). A project asks for the one it needs with leaf_require_framework.
-project(leaf-menu-framework VERSION 1.0.0 LANGUAGES C CXX ASM)
+project(leaf-menu-framework VERSION 1.1.0 LANGUAGES C CXX ASM)
 set_property(GLOBAL PROPERTY LEAF_FRAMEWORK_VERSION ${PROJECT_VERSION})
 
 file(GLOB titles RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/config" CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/config/*")

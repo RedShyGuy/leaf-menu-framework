@@ -3,6 +3,7 @@
     "languages": ["en", "es", "fr"],
     "segments": [["0x00100000", "0x008398A0"], ["0x0083A000", "0x00945D2C"], ["0x00946000", "0x00AF9694"]],
     "patch": {"address": "0x00839C00", "size": "0x400"},
+    "hook_patch": {"address": "0x0014EB34", "size": "0x250", "replaces": "nw::gfx::internal::FastWordCopyAsm_28, which nothing calls"},
     "hooks": [
         {"address": "0x001B7080", "original": "0xEB115777", "target": "LeafMenuLoader", "comment": "SystemTask::enter: bl Caution::Initialize"}
     ],
