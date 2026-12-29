@@ -51,8 +51,8 @@ public:
     static Result GetResult() { return s_Result; }
     // the selected thing (CATALOG_GAP: none)
     static u16 GetSelectedItem() { return s_SelectedItem; }
-    // the function the window was closed for (leaf::Close, NULL: none), only once
-    static void (*TakeCloseFunction())();
+    // what the window was closed for (as BsLeafMenu::TakeClosing), only once
+    static Message TakeClosing();
     // the text of the search, for the keyboard
     static const Entry& GetSearchEntry();
 
@@ -189,7 +189,7 @@ private:
     static Result s_Result;
     static u16 s_SelectedItem;
     static bool s_IsPicking;
-    static void (*s_CloseFunction)();
+    static Message s_Closing;
 };
 } // namespace menu
 } // namespace leaf

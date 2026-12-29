@@ -125,6 +125,16 @@ void BsLeafMenuMgr::OpenMenu()
     }
 }
 
+void BsLeafMenuMgr::EndWindows()
+{
+    if (!m_IsStageEnded && m_Closing.gameMenu != Message::MENU_NONE &&
+        BsMenuMgr::OpenMenuForResult(static_cast<BsMenuMgr::Menu>(m_Closing.gameMenu))) {
+        m_State = STATE_GAME_MENU;
+    } else {
+        ReturnToGame();
+    }
+}
+
 void BsLeafMenuMgr::ReturnToGame()
 {
     if (!m_IsStageEnded) {
@@ -167,9 +177,9 @@ void BsLeafMenuMgr::UpdateMenu()
         return;
     }
     m_pEntry = BsLeafMenu::TakeNextEntry();
-    m_CloseFunction = BsLeafMenu::TakeCloseFunction();
+    m_Closing = BsLeafMenu::TakeClosing();
     if (m_pEntry == NULL || m_IsStageEnded) {
-        ReturnToGame();
+        EndWindows();
     } else if (m_pEntry->kind == Entry::KIND_CATALOG) {
         BsLeafCatalog::SetEntry(*m_pEntry);
         OpenWindow(game::PROC_BS_LEAF_CATALOG, STATE_CATALOG);
@@ -186,10 +196,10 @@ void BsLeafMenuMgr::UpdateCatalog()
     if (BsLeafCatalog::s_pInstance != NULL) {
         return;
     }
-    m_CloseFunction = BsLeafCatalog::TakeCloseFunction();
+    m_Closing = BsLeafCatalog::TakeClosing();
     m_IsBuilding = BsLeafCatalog::IsPicking();
     if (BsLeafCatalog::GetResult() == BsLeafCatalog::RESULT_CLOSE || m_IsStageEnded) {
-        ReturnToGame();
+        EndWindows();
     } else if (BsLeafCatalog::GetResult() == BsLeafCatalog::RESULT_SEARCH) {
         OpenKeyboard(MESSAGE_FILE, BsLeafCatalog::GetSearchEntry());
     } else if (BsLeafCatalog::GetResult() == BsLeafCatalog::RESULT_BUILD) {
@@ -246,6 +256,14 @@ void BsLeafMenuMgr::UpdateKeyboard()
     }
 }
 
+void BsLeafMenuMgr::UpdateGameMenu()
+{
+    // (with the place the game ends its menus itself)
+    if (m_IsStageEnded || BsMenuMgr::IsIdle()) {
+        ReturnToGame();
+    }
+}
+
 void BsLeafMenuMgr::UpdateReturn()
 {
     // the tabs end the order when they are back
@@ -262,8 +280,8 @@ void BsLeafMenuMgr::UpdateReturn()
 
 void BsLeafMenuMgr::EndReturn()
 {
-    void (*function)() = m_CloseFunction;
-    m_CloseFunction = NULL;
+    void (*function)() = m_Closing.function;
+    m_Closing = NULL;
     m_State = STATE_IDLE;
     if (function != NULL && !m_IsStageEnded) {
         function();
@@ -320,6 +338,9 @@ oml::framework::Result BsLeafMenuMgr::Calc()
         break;
     case STATE_KEYBOARD:
         UpdateKeyboard();
+        break;
+    case STATE_GAME_MENU:
+        UpdateGameMenu();
         break;
     case STATE_RETURN:
         UpdateReturn();

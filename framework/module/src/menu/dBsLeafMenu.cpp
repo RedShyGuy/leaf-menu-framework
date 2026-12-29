@@ -48,11 +48,11 @@ typedef sead::FixedSafeString<17> PaneName;
 BsLeafMenu* BsLeafMenu::s_pInstance = NULL;
 BsLeafMenu::Place BsLeafMenu::s_Place;
 const Entry* BsLeafMenu::s_pNextEntry = NULL;
-void (*BsLeafMenu::s_CloseFunction)() = NULL;
+Message BsLeafMenu::s_Closing = NULL;
 
 BsLeafMenu::BsLeafMenu()
     : BsLeafBoard(m_Buttons, BUTTON_NUM), m_Scroll(ROW_NUM), m_pTalk(NULL), m_State(STATE_WAIT), m_Depth(0), m_ShownScroll(0),
-      m_Selected(INDEX_NONE), m_Answer(NULL), m_TalkNext(NULL), m_IsTalkShown(false), m_CloseFunction(NULL),
+      m_Selected(INDEX_NONE), m_Answer(NULL), m_TalkNext(NULL), m_IsTalkShown(false), m_Closing(NULL),
       m_pNextNumber(NULL), m_pNumberEntry(NULL), m_pNextEntry(NULL), m_OpenRow(0)
 {
     s_pInstance = this;
@@ -727,7 +727,7 @@ void BsLeafMenu::KeepPlace()
     s_Place.isSelected = isSelected;
     s_Place.isKept = true;
     s_pNextEntry = m_pNextEntry;
-    s_CloseFunction = m_CloseFunction;
+    s_Closing = m_Closing;
 }
 
 bool BsLeafMenu::RestorePlace()
@@ -749,11 +749,11 @@ const Entry* BsLeafMenu::TakeNextEntry()
     return entry;
 }
 
-void (*BsLeafMenu::TakeCloseFunction())()
+Message BsLeafMenu::TakeClosing()
 {
-    void (*function)() = s_CloseFunction;
-    s_CloseFunction = NULL;
-    return function;
+    const Message closing = s_Closing;
+    s_Closing = NULL;
+    return closing;
 }
 
 void BsLeafMenu::OpenNumber(const Entry& entry, s32 row)
@@ -835,7 +835,8 @@ void BsLeafMenu::UpdateNumber()
         return;
     }
     if (button == BUTTON_OK) {
-        entry::SetValue(*m_pNumberEntry, m_Number.GetValue());
+        // (its message comes when the lines are back)
+        m_Answer = entry::SetValue(*m_pNumberEntry, m_Number.GetValue());
     }
     m_Number.Close();
     StartLeave();
@@ -876,7 +877,7 @@ bool BsLeafMenu::OpenAnswer()
         OpenTalk(answer);
         break;
     case Message::KIND_CLOSE:
-        m_CloseFunction = answer.function;
+        m_Closing = answer;
         Close();
         break;
     default:

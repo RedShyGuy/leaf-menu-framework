@@ -27,6 +27,7 @@ class BsMenuMgr : public ::Base, public ::state::Mode<BsMenuMgr>
 public:
     enum Menu : u8 // (only what is used)
     {
+        MENU_SETUP_TIME_CLOCK = 46, // the date and the time of the game
         MENU_NO_PROCESS = 139,
     };
     enum Input
@@ -71,6 +72,8 @@ public:
 
     // whether no menu is open or requested
     static bool IsIdle();
+    // requests a menu that has no argument (false: another one is open or no menu is allowed now)
+    static bool OpenMenuForResult(Menu menu);
     static void Func6D32A0();
     static u8 s_Unknown950D24;
     static u8 s_Unknown950D25;     // the state of the map: 0 shown, 1 created, 2 nothing to do

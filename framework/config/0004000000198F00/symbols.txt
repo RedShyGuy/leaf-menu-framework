@@ -229,6 +229,7 @@
 0094FD24 _ZN9BsMenuMgr15s_Unknown950D24E # BsMenuMgr::s_Unknown950D24
 0094FD25 _ZN9BsMenuMgr15s_Unknown950D25E # BsMenuMgr::s_Unknown950D25
 005C3B4C _ZN9BsMenuMgr16CanOpenMenuThinkEv # BsMenuMgr::CanOpenMenuThink()
+006D1A18 _ZN9BsMenuMgr17OpenMenuForResultENS_4MenuE # BsMenuMgr::OpenMenuForResult(BsMenuMgr::Menu)
 006D41A4 _ZN9BsMenuMgr6IsIdleEv # BsMenuMgr::IsIdle()
 006D3C1C _ZN9BsMenuMgr9IsPressedEm # BsMenuMgr::IsPressed(unsigned long)
 0094FD68 _ZN9BsMenuTab7s_FlagsE # BsMenuTab::s_Flags

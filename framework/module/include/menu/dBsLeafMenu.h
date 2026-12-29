@@ -38,8 +38,8 @@ public:
 
     // the entry whose keyboard or catalog the menu has ended for (NULL: none), only once
     static const Entry* TakeNextEntry();
-    // the function the menu was closed for (leaf::Close, NULL: none), only once
-    static void (*TakeCloseFunction())();
+    // what the menu was closed for (leaf::Close, leaf::OpenGameMenu; Message::IsNone: nothing), only once
+    static Message TakeClosing();
 
     static BsLeafMenu* s_pInstance; // the open menu (NULL: none)
 
@@ -205,10 +205,10 @@ private:
     s32 m_Depth; // the index of the open page in m_Levels
     s32 m_ShownScroll;
     s32 m_Selected; // the index of the yellow line (INDEX_NONE: none)
-    Message m_Answer; // what a button or a choice has returned, until it is shown (label NULL: nothing)
+    Message m_Answer; // what a button or a value has returned, until it is shown (label NULL: nothing)
     Message::Next m_TalkNext; // what comes after the talk
     bool m_IsTalkShown; // (false: it is being loaded)
-    void (*m_CloseFunction)();
+    Message m_Closing;
     const Entry* m_pNextNumber; // the number pad opens for this entry when the board is down (NULL: the lines come)
     const Entry* m_pNumberEntry; // the entry of the number pad (NULL: it is not there)
     const Entry* m_pNextEntry; // the entry of the keyboard or of the catalog
@@ -216,7 +216,7 @@ private:
 
     static Place s_Place;
     static const Entry* s_pNextEntry;
-    static void (*s_CloseFunction)();
+    static Message s_Closing;
 };
 } // namespace menu
 } // namespace leaf

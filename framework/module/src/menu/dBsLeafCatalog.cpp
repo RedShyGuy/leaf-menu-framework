@@ -57,7 +57,7 @@ BsLeafCatalog::Place BsLeafCatalog::s_Place;
 BsLeafCatalog::Result BsLeafCatalog::s_Result;
 u16 BsLeafCatalog::s_SelectedItem = CATALOG_GAP;
 bool BsLeafCatalog::s_IsPicking = false;
-void (*BsLeafCatalog::s_CloseFunction)() = NULL;
+Message BsLeafCatalog::s_Closing = NULL;
 
 BsLeafCatalog::BsLeafCatalog()
     : BsLeafBoard(m_Buttons, BUTTON_NUM), m_Scroll(ROW_NUM), m_Pictures(m_PicturePlaces, PICTURE_NUM), m_State(STATE_WAIT),
@@ -86,11 +86,11 @@ void BsLeafCatalog::SetEntry(const Entry& entry)
     s_SearchText[0] = 0;
 }
 
-void (*BsLeafCatalog::TakeCloseFunction())()
+Message BsLeafCatalog::TakeClosing()
 {
-    void (*function)() = s_CloseFunction;
-    s_CloseFunction = NULL;
-    return function;
+    const Message closing = s_Closing;
+    s_Closing = NULL;
+    return closing;
 }
 
 const Entry& BsLeafCatalog::GetSearchEntry()
@@ -633,7 +633,7 @@ bool BsLeafCatalog::OpenAnswer()
     m_Answer = NULL;
     switch (answer.kind) {
     case Message::KIND_CLOSE:
-        s_CloseFunction = answer.function;
+        s_Closing = answer;
         Close(RESULT_CLOSE);
         break;
     case Message::KIND_PICK:

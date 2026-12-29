@@ -128,8 +128,9 @@ has to be adapted, from 1.0 on only the first one does.
 Everything an entry can do is explained in [dEntry.h](framework/api/include/leaf/dEntry.h),
 [dCatalog.h](framework/api/include/leaf/dCatalog.h), [dPainter.h](framework/api/include/leaf/dPainter.h) and [dPlugin.h](framework/api/include/leaf/dPlugin.h).
 
-- A button can ask first (`leaf::Question`), open a list (`leaf::Pick`), let somebody of the game talk (`leaf::Say`) or close the
-  menu (`leaf::Close`). One can lead to the next.
+- A button can ask first (`leaf::Question`), open a list (`leaf::Pick`), let somebody of the game talk (`leaf::Say`), close the
+  menu (`leaf::Close`) or open one of the game (`leaf::OpenGameMenu`). One can lead to the next. A switch, a choice and a number can
+  do the same when the player changes them.
 - `Protection(folder)` in the plugin puts a shield on the first page. It opens the folder and warns while one of its switches is
   off.
 - `EachFrame` also runs before the town is loaded: check the pointers of the game for `NULL`.

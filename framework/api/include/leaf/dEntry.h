@@ -31,7 +31,7 @@ struct Talk;
 struct Catalog;
 struct Painter;
 
-// What the function of a Button, a Switch or a Choice returns: what the menu does next. Mostly a bubble over the menu that stays until
+// What the function of a Button, a Switch, a Choice or a Number returns: what the menu does next. Mostly a bubble over the menu that stays until
 // the player presses OK, or NULL for nothing:
 //
 //     return leaf::Warning("Jump_NoRoom");
@@ -67,6 +67,9 @@ struct Message
     const Entry* choice = NULL;   // KIND_PICK
     const Talk* talk = NULL;      // KIND_TALK
     void (*function)() = NULL;    // KIND_CLOSE
+    s32 gameMenu = MENU_NONE;     // KIND_CLOSE: the menu of the game that comes before the function
+
+    static const s32 MENU_NONE = -1;
 };
 // The labels are those of texts of up to 4 lines of about 24 letters. The function is called after OK, e.g. to tell the player
 // what is going to happen before the menu closes.
@@ -113,6 +116,15 @@ constexpr Message Close(void (*function)())
 {
     Message message(NULL, Message::KIND_CLOSE);
     message.function = function;
+    return message;
+}
+
+// Closes the menu and opens one of the game (BsMenuMgr::Menu), e.g. its clock, while the player waits. The function is called when it
+// is closed and the player can move again, also if it could not be opened. Only for menus that need nothing prepared.
+constexpr Message OpenGameMenu(s32 menu, void (*function)() = NULL)
+{
+    Message message = Close(function);
+    message.gameMenu = menu;
     return message;
 }
 
@@ -218,7 +230,7 @@ struct Entry
     s32* number = NULL;
     s32 (*get)() = NULL;
     void (*set)(s32 value) = NULL;
-    Message (*setWithMessage)(s32 value) = NULL; // KIND_SWITCH, KIND_CHOICE: instead of set
+    Message (*setWithMessage)(s32 value) = NULL; // KIND_SWITCH, KIND_CHOICE, KIND_NUMBER: instead of set
     s32 max = 0;
     const char* const* valueLabels = NULL;
     // KIND_TEXT: the variable or the functions
@@ -323,6 +335,13 @@ constexpr Entry Number(const char* label, s32 max, s32* value)
 constexpr Entry Number(const char* label, s32 max, s32 (*get)(), void (*set)(s32 value))
 {
     return detail::MakeValue(Entry::KIND_NUMBER, label, max, get, set);
+}
+// The same, but set returns a message like the function of a Button, e.g. why the number cannot be changed now, or NULL for none.
+constexpr Entry Number(const char* label, s32 max, s32 (*get)(), Message (*set)(s32 value))
+{
+    Entry entry = detail::MakeValue(Entry::KIND_NUMBER, label, max, get, NULL);
+    entry.setWithMessage = set;
+    return entry;
 }
 
 // A text the player types on the keyboard of the game: a name, a greeting, a code... It has room for one letter less than
