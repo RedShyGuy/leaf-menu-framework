@@ -31,8 +31,8 @@ struct Talk;
 struct Catalog;
 struct Painter;
 
-// What the function of a Button, a Switch, a Choice or a Number returns: what the menu does next. Mostly a bubble over the menu that stays until
-// the player presses OK, or NULL for nothing:
+// What the function of a Button, a Switch, a Choice or a Number returns: what the menu does next. Mostly a bubble over the menu
+// that stays until the player presses OK, or NULL for nothing:
 //
 //     return leaf::Warning("Jump_NoRoom");
 //
@@ -119,8 +119,8 @@ constexpr Message Close(void (*function)())
     return message;
 }
 
-// Closes the menu and opens one of the game (BsMenuMgr::Menu), e.g. its clock, while the player waits. The function is called when it
-// is closed and the player can move again, also if it could not be opened. Only for menus that need nothing prepared.
+// Closes the menu and opens one of the game (BsMenuMgr::Menu), e.g. its clock, while the player waits. The function is called
+// when it is closed and the player can move again, also if it could not be opened. Only for menus that need nothing prepared.
 constexpr Message OpenGameMenu(s32 menu, void (*function)() = NULL)
 {
     Message message = Close(function);
